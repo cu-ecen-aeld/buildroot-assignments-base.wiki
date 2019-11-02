@@ -1,14 +1,21 @@
 # AESD RPi Buildroot Instructions
 
-This page includes notes about setting up Beaglebone Black hardware using AESD buildroot assignments.
+This page includes notes about setting up Raspberry Pi hardware using AESD buildroot assignments.
 ## Buildroot Configuration
 1. Ensure your build scripts `build.sh`, `save_config.sh` and `shared.sh` are up to date with the versions in the [master branch](https://github.com/cu-ecen-5013/buildroot-assignments-base/tree/master).  If you are in sync with the master branch you can use:
 ```
 git remote add buildroot-base https://github.com/cu-ecen-5013/buildroot-assignments-base.git
 git fetch buildroot-base 
-git merge buildroot-base/hw-rpi
+git merge buildroot-base/master
 ```
 to merge in the changes.  If not, you can copy the content of your scripts manually.
+
+2. Make the changes to support Raspberry Pi as shown in [this merge request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/2).  If you are in sync with the master branch you can use
+```
+git fetch buildroot-base
+git merge buildroot-base/hw-rpi
+```
+to merge in the changes.  If not in sync, you can copy the changes in manually based on referencing the merge request.
 
 2. Run `clean.sh` and then `build.sh` to remove your buildroot/.config file and generate a new one based on the rpi configuration file.
 
