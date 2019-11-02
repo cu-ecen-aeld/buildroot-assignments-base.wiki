@@ -17,13 +17,13 @@ git merge buildroot-base/hw-rpi
 ```
 to merge in the changes.  If not in sync, you can copy the changes in manually based on referencing the merge request.
 
-2. Run `clean.sh` and then `build.sh` to remove your buildroot/.config file and generate a new one based on the rpi configuration file.
+3. Run `clean.sh` and then `build.sh` to remove your buildroot/.config file and generate a new one based on the rpi configuration file.
 
-3. Make any changes to the buildroot configuration necessary using `make menuconfig` in the buildroot directory to pull in your base external packages, enable dropbear and any other necessary packages, and change the root password.
+4. Make any changes to the buildroot configuration necessary using `make menuconfig` in the buildroot directory to pull in your base external packages, enable dropbear and any other necessary packages, and change the root password.
 
-4. Save configuration using `save_config.sh`
+5. Save configuration using `save_config.sh`
 
-5. Run `build.sh` to build the project.  
+6. Run `build.sh` to build the project.  
 
 # Hardware Overview for Rpi 3
 ![RPi3 Pinout](https://docs.microsoft.com/en-us/windows/iot-core/media/pinmappingsrpi/rp2_pinout.png)
