@@ -4,9 +4,9 @@ This page includes notes about setting up Beaglebone Black hardware using AESD b
 ## Buildroot Configuration
 1. Ensure your build scripts `build.sh`, `save_config.sh` and `shared.sh` are up to date with the versions in the [master branch](https://github.com/cu-ecen-5013/buildroot-assignments-base/tree/master).  If you are in sync with the master branch you can use:
 ```
-git remote add buildroot-rpi https://github.com/cu-ecen-5013/buildroot-rpi.git
-git fetch buildroot-rpi
-git merge buildroot-rpi/master
+git remote add buildroot-base https://github.com/cu-ecen-5013/buildroot-assignments-base.git
+git fetch buildroot-base 
+git merge buildroot-base/hw-rpi
 ```
 to merge in the changes.  If not, you can copy the content of your scripts manually.
 
