@@ -10,7 +10,7 @@ git merge buildroot-base/master
 ```
 to merge in the changes.  If not, you can copy the content of your scripts manually.
 
-2. Make the changes to support Beaglebone Black as shown in [this merge request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pulls).  If you are in sync with the master branch you can use
+2. Make the changes to support Beaglebone Black as shown in [this merge request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/1).  If you are in sync with the master branch you can use
 ```
 git fetch buildroot-base
 git merge buildroot-base/hw-beaglebone-black
