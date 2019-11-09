@@ -31,13 +31,10 @@ to merge in the changes.  If not in sync, you can copy the changes in manually b
 ![Hardware overview](https://www.cnx-software.com/wp-content/uploads/2016/02/Raspberry_Pi_3_Large.jpg)
 
 # Flashing to external SDCard
-## Linux Instructions
-Once the build process is finished you will have an image called "sdcard.img"
-in the output/images/ directory.
 
-Copy the bootable "sdcard.img" onto an SD card with "dd":
+See instructions in [Flashing Images to SD Card](Flashing-Images-to-SDCard) for details.
 
-  $ sudo dd if=output/images/sdcard.img of=/dev/sdX
+# Booting from SDcard
 
 Insert the SDcard into your Raspberry Pi, and power it up. Your new system
 should come up now and start command line utility as that of qemu
