@@ -24,7 +24,3 @@ where X is the disk number of the disk as shown in disk management.  Here's an e
 ![image](https://user-images.githubusercontent.com/227565/67644885-c99c2500-f8ea-11e9-8e4d-f52e845ca7e0.png)
 * Click OK at the warning steps about delting the partition after double checking that you've selected the correct device.
 
-# Booting from SDcard
-1. Insert the programmed sdcard into the card reader on the BeagleBone Black.
-2. Ensure the BeagleBone Black is powered off (reset is not enough)
-3. Follow the instructions in [this link](https://github.com/beagleboard/beaglebone-black/wiki/System-Reference-Manual#67_Boot_Configuration) to select MMC0 (microSD) boot by holding down the "Boot Switch" as shown in the hardware diagram at [this link](https://github.com/beagleboard/beaglebone-black/wiki/System-Reference-Manual#431-connectors-leds-and-switches) while applying power.  Note that you should apply power at this step, reset is not enough to force boot from sdcard.
