@@ -23,12 +23,22 @@ The BeagleBone Black supports booting from either an internal eMMC or an externa
 
 See instructions in [Flashing Images to SD Card](Flashing-Images-to-SDCard) for details.
 
+# Applying Power
+Most of the lab hardware kits don't include a power supply, so you should use a mini USB cable for power.
+
 # Booting from SDcard
 1. Insert the programmed sdcard into the card reader on the BeagleBone Black.
 2. Ensure the BeagleBone Black is powered off (reset is not enough)
-3. Follow the instructions in [this link](https://github.com/beagleboard/beaglebone-black/wiki/System-Reference-Manual#67_Boot_Configuration) to select MMC0 (microSD) boot by holding down the "Boot Switch" as shown in the hardware diagram at [this link](https://github.com/beagleboard/beaglebone-black/wiki/System-Reference-Manual#431-connectors-leds-and-switches) while applying power.  Note that you should apply power at this step, reset is not enough to force boot from sdcard.
+3. Follow the instructions in [this link](https://github.com/beagleboard/beaglebone-black/wiki/System-Reference-Manual#67_Boot_Configuration) to select MMC0 (microSD) boot by holding down the "Boot Switch" as shown in the hardware diagram at [this link](https://github.com/beagleboard/beaglebone-black/wiki/System-Reference-Manual#431-connectors-leds-and-switches) while applying power.  Note that you need to apply power at this step, reset is not enough to force boot from sdcard.  You need to do this each time you apply power.
 
-# Connecting through USB gadget Ethernet Driver
+# Connecting to the device
+
+You have several options to connect to the terminal on the device.  Many will use SSH server, such as the dropbear installation we used in previous assignments, to interact with hardware.
+
+## Connecting through Ethernet
+If you boot with the Ethernet port connected to a router, the device should obtain an address via DHCP. However, it might not be obvious which address is asigned until you can login via some other means.  If you are connected to a local router you can use the router status page to find the device labeled "beaglebone" and the corresponding IP address.  You can also use a network scanning application like 
+
+## Connecting through USB gadget Ethernet Driver
 The BeagleBone Black supports a USB "gadget" ethernet driver, which allows you to create a network connection via the USB Client port using a Mini-USB cable.  The [default configuration file](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-beaglebone-black/base_external/rootfs_overlay_beaglebone/etc/network/interfaces) uses `192.168.0.2` for this address.  To connect from your Linux host system or virtual machine, you should configure the gadget interface for an IP address on this network, for instance `192.168.0.1`
 
 When the system boots up you should see a "manufacturer ECM Gadget" listed in your VirtualBox USB passthrough options located at the bottom right of your VirtualBox VM window
@@ -36,18 +46,18 @@ When the system boots up you should see a "manufacturer ECM Gadget" listed in yo
 ![image](https://user-images.githubusercontent.com/227565/67645055-04eb2380-f8ec-11e9-82ec-0fdba28eff4a.png)
 
 Click this to pass through to the virtual machine.
-Then go to th enextork settings page inside your UbuntuVM.  You should see a USB Ethernet Option which you can turn on
+Then go to the network settings page inside your UbuntuVM.  You should see a USB Ethernet Option which you can turn on
 ![image](https://user-images.githubusercontent.com/227565/67645094-45e33800-f8ec-11e9-90cb-bf1ef78489fa.png)
 
-Click settings and go to the IPv4 section.  Click "Manual" IPv4 metod and set address and netmask to 192.168.0.1 and 255.255.255.0 respectively
+Click settings and go to the IPv4 section.  Click "Manual" IPv4 method and set address and netmask to 192.168.0.1 and 255.255.255.0 respectively
 
 ![image](https://user-images.githubusercontent.com/227565/67645117-63180680-f8ec-11e9-9472-1d2f95b99eab.png)
 
 Click apply
 
-You should now be able to ping your beaglebone black at 192.168.0.2.  If not, try disconnecting and reconnecting the USB device from the virtual machine and retry.
+You should now be able to ping your hardware at 192.168.0.2.  If not, try disconnecting and reconnecting the USB device from the virtual machine and retry.
 
-Once you are able to ping successfully, you can use ssh to login to the system.
+Once you are able to ping successfully, you can use ssh to login to the system, by adding and configuring the dropbear SSH server as done with previous assignments.
 
-# Connecting through serial terminal
+## Connecting through serial terminal
 If you aren't able to connect through network successfully, you can also connect through the TTL serial port connection.  This requires a TTL to serial converter like [this one](https://www.sparkfun.com/products/12977) which can be connected to the serial debug header as shown in [this section of the reference manual](https://github.com/beagleboard/beaglebone-black/wiki/System-Reference-Manual#figure-54-serial-debug-header).  Use a terminal emulation program like [Tera Term](https://ttssh2.osdn.jp/index.html.en) on Windows or minicom on Linux to connect with 115200 8,n,1 connection parameters.
