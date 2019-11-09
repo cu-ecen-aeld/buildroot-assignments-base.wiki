@@ -3,7 +3,7 @@
 This page includes notes about setting up Beaglebone Black hardware using AESD buildroot assignments.
 ## Buildroot Configuration
 
-Follow the instructions in [Setting up Buildroot for Hardware Builds](Setting-up-Buildroot-for-Hardware-Builds) using these instructions for step 2.
+Follow the instructions in [Setting up Buildroot for Hardware Builds](Setting-up-Buildroot-for-Hardware-Builds) using the instructions below for step 2.
 
 2. Make the changes to support Beaglebone Black as shown in [this merge request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/1).  If you are in sync with the master branch you can use
 ```
