@@ -35,6 +35,9 @@ Most of the lab hardware kits don't include a power supply, so you should use a 
 
 You have several options to connect to the terminal on the device.  Many will use SSH server, such as the dropbear installation we used in previous assignments, to interact with hardware.
 
+## Connecting through Keyboard/Monitor
+I expect the mini HDMI connection should work with a monitor and USB keyboard but have not yet verified this myself.  Please let me know if you are able to confirm this.
+
 ## Connecting through Ethernet
 If you boot with the Ethernet port connected to a router, the device should obtain an address via DHCP. However, it might not be obvious which address is asigned until you can login via some other means.  If you are connected to a local router you can use the router status page to find the device labeled "beaglebone" and the corresponding IP address.  You can also use a network scanning application like [Angry IP](https://angryip.org/download/#windows) to list the IP addresses on your current network.  You can look for an IP address which responds to ping when connected, then drops off when you unplug the network cable the device.
 
