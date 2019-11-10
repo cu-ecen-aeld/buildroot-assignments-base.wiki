@@ -31,7 +31,7 @@ should come up now and start command line utility as that of qemu
 You have several options to connect to the terminal on the device.  Many will use SSH server, such as the dropbear installation we used in previous assignments, to interact with hardware.
 
 ## Connecting through Keyboard and Monitor
-The easiest option is to connect via HDMI monitor and USB keyboard to use the terminal.  This can be especially useful to find teh IP address assigned to the system.  Use`ip addr ` after logging in to find the IP address
+The easiest option is to connect via HDMI monitor and USB keyboard to use the terminal.  This can be especially useful to find the IP address assigned to the system.  Use`ip addr` after logging in to find the IP address you can use with SSH to login and/or transfer files to the system.
 
 ## Connecting through Ethernet
 If you boot with the Ethernet port connected to a router, the device should obtain an address via DHCP. However, it might not be obvious which address is asigned until you can login via some other means.  If you are connected to a local router you can use the router status page to find the device labeled "buildroot" and the corresponding IP address.  You can also use a network scanning application like [Angry IP](https://angryip.org/download/#windows) to list the IP addresses on your current network.  You can look for an IP address which responds to ping when connected, then drops off when you unplug the network cable the device.
