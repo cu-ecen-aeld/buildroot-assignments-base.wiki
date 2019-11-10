@@ -2,13 +2,8 @@
 
 This page includes notes about setting up Raspberry Pi hardware using AESD buildroot assignments.
 ## Buildroot Configuration
-1. Ensure your build scripts `build.sh`, `save_config.sh` and `shared.sh` are up to date with the versions in the [master branch](https://github.com/cu-ecen-5013/buildroot-assignments-base/tree/master).  If you are in sync with the master branch you can use:
-```
-git remote add buildroot-base https://github.com/cu-ecen-5013/buildroot-assignments-base.git
-git fetch buildroot-base 
-git merge buildroot-base/master
-```
-to merge in the changes.  If not, you can copy the content of your scripts manually.
+
+Follow the instructions in [Setting up Buildroot for Hardware Builds](Setting-up-Buildroot-for-Hardware-Builds) using the instructions below for step 2.
 
 2. Make the changes to support Raspberry Pi as shown in [this merge request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/2).  If you are in sync with the master branch you can use
 ```
@@ -16,14 +11,6 @@ git fetch buildroot-base
 git merge buildroot-base/hw-rpi
 ```
 to merge in the changes.  If not in sync, you can copy the changes in manually based on referencing the merge request.
-
-3. Run `clean.sh` and then `build.sh` to remove your buildroot/.config file and generate a new one based on the rpi configuration file.
-
-4. Make any changes to the buildroot configuration necessary using `make menuconfig` in the buildroot directory to pull in your base external packages, enable dropbear and any other necessary packages, and change the root password.
-
-5. Save configuration using `save_config.sh`
-
-6. Run `build.sh` to build the project.  
 
 # Hardware Overview for Rpi 3
 ![RPi3 Pinout](https://docs.microsoft.com/en-us/windows/iot-core/media/pinmappingsrpi/rp2_pinout.png)
@@ -39,3 +26,12 @@ See instructions in [Flashing Images to SD Card](Flashing-Images-to-SDCard) for 
 Insert the SDcard into your Raspberry Pi, and power it up. Your new system
 should come up now and start command line utility as that of qemu
 
+# Connecting to the device
+
+You have several options to connect to the terminal on the device.  Many will use SSH server, such as the dropbear installation we used in previous assignments, to interact with hardware.
+
+## Connecting through Keyboard and Monitor
+The easiest option is to connect via HDMI monitor and USB keyboard to use the terminal.  This can be especially useful to find teh IP address assigned to the system.  Use`ip addr ` after logging in to find the IP address
+
+## Connecting through Ethernet
+If you boot with the Ethernet port connected to a router, the device should obtain an address via DHCP. However, it might not be obvious which address is asigned until you can login via some other means.  If you are connected to a local router you can use the router status page to find the device labeled "buildroot" and the corresponding IP address.  You can also use a network scanning application like [Angry IP](https://angryip.org/download/#windows) to list the IP addresses on your current network.  You can look for an IP address which responds to ping when connected, then drops off when you unplug the network cable the device.
