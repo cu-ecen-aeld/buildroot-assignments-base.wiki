@@ -5,7 +5,8 @@ If you have a USB card reader or are using a physical linux machine with sdcard 
 ```
 sudo dd if=buildroot/output/images/sdcard.img of=/dev/sdX bs=1M
 ```
-where /dev/sdX is replaced with the device listed in your system log when you insert your sdcard.  Be very careful with this command, if you choose the wrong device you could corrupt your root filesystem partition.
+where /dev/sdX is replaced with the [a-z] value of the device listed in your system log when you insert your sdcard.  Be very careful with this command, if you choose the wrong device you could corrupt your root filesystem partition.
+ * Be sure to use the the /dev/sd[a-z] without the partition reference like /dev/sd[a-z]1.  The 1 references the first partition.  Boot won't work if you dd to the partition since you need to write the boot sector on the first block of the card.
 
 ## Windows Instructions
 You can use [Rufus](https://rufus.ie/) on Windows to transfer the sdcard.img file to your sdcard.
