@@ -53,3 +53,4 @@ modprobe spi_bcm2835
 modprobe spidev
 ```
 where the "brcm,bcm2835-spi" string matches the [spi_bcm2835 driver](https://github.com/raspberrypi/linux/blob/5eeff139ea9135db6e01a58ef613338f1d0899d8/drivers/spi/spi-bcm2835.c#L797).
+You should make module loading automatic as a part of your custom software startup scripts.
