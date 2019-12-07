@@ -19,6 +19,9 @@ You'll need to reboot after changing config.txt.
 You should ultimately deploy config.txt changes with your buildroot project source code through a custom post-build step.
 
 ## SPI Devices
+ 
+This section was last tested on Buildroot release 2019.05
+
 You need to enable SPI in the device overlay by adding this line to config.txt:
 ```
 dtparam=spi=on
