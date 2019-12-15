@@ -7,7 +7,7 @@ Location:
 -> Toolchain  
 ```
 This change should be done first before you can continue to make changes shown below.  
-After makeing this change, you may want to run the clean.sh and do a clean build in order to create the new toolchanin
+After makeing this change, you may want to run the clean.sh and do a clean build in order to create the new toolchanin.
 ## Include bluez5-util 
 ```
 Prompt: bluez-utils 5.x                                                
