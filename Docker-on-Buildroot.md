@@ -2,7 +2,7 @@
   * docker-engine
     * Requires changing toolchain from rpi default to glibc
   * docker-cli
-  * openssl & ca-certificate
+  * ca-certificate
     * Docker daemon requires ssl certificates to fetch images from docker-hub.
   * ntp
     * docker daemon will give an error due to the date set as Jan 1, 1970, 00:00:00. This package helps avoid setting the date every time on start-up.
