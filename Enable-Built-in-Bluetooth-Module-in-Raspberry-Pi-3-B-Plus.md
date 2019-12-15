@@ -38,8 +38,16 @@ Location:
 -> bluez-utils 5.x
 -> build CLI client
 ```
+## Include the RPI BT fireware
+```
+Prompt: rpi-bt-firmware 
+Location: 
+-> Target packages 
+-> Hardware handling 
+-> Firmware  
+```
 # Redirect Buildroot to the customized post-image script
-Type in the relative directoy of the post-image script to your buildroot root directoy  
+Type in the relative directory of the post-image script to your buildroot root directory  
 Or you can just put the script under the base_exteranl folder and type in the directory as `../base_external/post-image.sh`
 ```
 Prompt: Custom scripts to run after creating filesystem images
