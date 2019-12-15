@@ -64,3 +64,9 @@ Location:
 ```
 # Initialization script
 Set the root file system overlay as `../rootfs_overlay`
+# Verificaiton
+After bootup, the command `bt-adapter -l` should list available BT controllers as shown below.
+```
+Available adapters:
+BlueZ 5.50 (<MAC address>)
+```
