@@ -1,6 +1,6 @@
 **(The following changes should be made based on the raspberrypi3_defconfig)**
 # Settings in menuconfig:
-## E nable Wchar support
+## Enable Wchar support
 ```
 Prompt: Enable WCHAR support                                                
 Location:                                                              
