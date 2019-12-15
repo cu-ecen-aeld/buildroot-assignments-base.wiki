@@ -54,3 +54,5 @@ Location:
 -> System configuration 
 -> Custom scripts to run after creating filesystem images
 ```
+# Initialization script
+Set the root file system overlay as `../rootfs_overlay`
