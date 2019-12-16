@@ -74,7 +74,7 @@ BlueZ 5.50 (<MAC address>)
 ```
 [Pull request for the BT setup](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/5)
 # GATT server on PI
-## menuconfig setting
+## Settings in menuconfig:  
 Include Python
 ```
 Prompt: python3
