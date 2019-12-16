@@ -29,10 +29,10 @@ Run `build.sh` present in project root directory.
 
 ### **Proof:**
 
-Before running the patch:
+Before application of patch:
 ![](https://github.com/MohitRane8/buildroot-assignments-base/blob/hw-beaglebone-black-uart/before_uart.PNG)
 
-After running the patch:
+After application of patch:
 ![](https://github.com/MohitRane8/buildroot-assignments-base/blob/hw-beaglebone-black-uart/after_uart.PNG)
 
 ### **Other References:**
