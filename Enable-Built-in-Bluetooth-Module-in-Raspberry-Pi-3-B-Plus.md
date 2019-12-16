@@ -100,5 +100,6 @@ Location:
 ## Verification
 run `./GATT_Advertise` on pi  
 run `controller_client` on Windows  
-You may need to try client several times before it detect the PI board and receive notification.  
+You may need to try client several times before it detect the PI board and receive notification.
+    
 [Pull request for GATT server/client](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/10)
