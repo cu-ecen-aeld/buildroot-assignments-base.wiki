@@ -66,7 +66,7 @@ Location:
 ```
 ## Initialization script
 Set the root file system overlay as `../rootfs_overlay`
-## Verificaiton
+## Verification
 After bootup, the command `bt-adapter -l` should list available BT controllers as shown below.
 ```
 Available adapters:
@@ -100,6 +100,6 @@ Location:
 ## Verification
 run `./GATT_Advertise` on pi  
 run `controller_client` on Windows  
-You may need to try client several times before it detect the PI board and receive notification.
+You may need to try client several times before it detects the PI board and receives notifications.
     
 [Pull request for GATT server/client](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/10)
