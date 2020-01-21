@@ -63,7 +63,7 @@ You should make module loading automatic as a part of your custom software start
 
 ### Enable I2C using post_image.sh
 
-Here is the [pull request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/6)
+Here is the [pull request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/8)
 
 
  Include the post_image.sh script in the base_external and add the below code snippet to the post-image.sh inside the case 
@@ -91,7 +91,7 @@ __EOF__
 
 ### Enable I2C using overlay:
 
-Here is the [pull request](and for enabling SPI [overlay](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/6))
+Here is the [pull request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/6)
 
 
  We are going to configure the I2C module as a overlay, where we copy the rpi-firmware folder from buildroot/package and 
