@@ -20,7 +20,6 @@ You should ultimately deploy config.txt changes with your buildroot project sour
 
 ## SPI Devices
 
-Here are the link to the pull request for enabling SPI [post image](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/9) and for enabling SPI [overlay](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/7)
 
 This section was last tested on Buildroot release 2019.05
 
@@ -62,17 +61,19 @@ You should make module loading automatic as a part of your custom software start
 
 ## I2C
 
-Here are the link to the pull request for enabling I2C [post image](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/8) and for enabling I2C [overlay](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/6)
-
 ### Enable I2C using post_image.sh
+
+Here is the [pull request](and for enabling SPI [overlay](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/6))
+
+
  Include the post_image.sh script in the base_external and add the below code snippet to the post-image.sh inside the case 
  structure. 
 '''
-# I2C
+--I2C
 		--add-I2C)
 		if ! grep -qE '^dtparam=i2c_arm=on' "${BINARIES_DIR}/rpi-firmware/config.txt"; then
 			cat << __EOF__ >> "${BINARIES_DIR}/rpi-firmware/config.txt"
-# enable I2C
+--enable I2C
 dtparam=i2c_arm=on
 __EOF__
 		fi
@@ -89,6 +90,9 @@ __EOF__
 
 ### Enable I2C using overlay:
 
+Here is the [pull request](and for enabling SPI [overlay](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/6))
+
+
  We are going to configure the I2C module as a overlay, where we copy the rpi-firmware folder from buildroot/package and 
  add it as a overlay. Change the contig.txt to include dtparam=i2c_arm=on
  and run build.sh. 
@@ -100,15 +104,17 @@ __EOF__
 ## SPI
 
 ### Enable SPI using post-image.sh
+Here is the [pull request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/9)
+
  Include the post_image.sh script in the base_external and add the below code snippet to the post-image.sh inside the case  
  structure. 
 
 '''
-# SPI
+--SPI
 		--add-SPI)
 		if ! grep -qE '^dtparam=spi=on' "${BINARIES_DIR}/rpi-firmware/config.txt"; then
 			cat << __EOF__ >> "${BINARIES_DIR}/rpi-firmware/config.txt"
-# enable SPi
+--enable SPi
 dtparam=spi=on
 __EOF__
 		fi
@@ -124,6 +130,7 @@ __EOF__
  Check the change in this file after running build.sh, this will make sure that SPI driver is included in /dev.
 
 ### Enable SPI using overlay:
+Here is the [pull request](and for enabling SPI [overlay](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/7))
 
  We are going to configure the SPI module as a overlay, where we copy the rpi-firmware folder from buildroot/package and 
  add it as a overlay. Change the contig.txt to include dtparam=spi=on and run build.sh. 
