@@ -68,8 +68,7 @@ Here is the [pull request](https://github.com/cu-ecen-5013/buildroot-assignments
 
  Include the post_image.sh script in the base_external and add the below code snippet to the post-image.sh inside the case 
  structure. 
-
-'''
+```
 --I2C
 		--add-I2C)
 		if ! grep -qE '^dtparam=i2c_arm=on' "${BINARIES_DIR}/rpi-firmware/config.txt"; then
@@ -79,7 +78,7 @@ dtparam=i2c_arm=on
 __EOF__
 		fi
 		;;
-'''
+```
 
  Since the post-image.sh is present in the base_external directory, we need to include them in the menuconfig as 
  customized script, shown as below
@@ -111,7 +110,8 @@ Here is the [pull request](https://github.com/cu-ecen-5013/buildroot-assignments
  Include the post_image.sh script in the base_external and add the below code snippet to the post-image.sh inside the case  
  structure. 
 
-'''
+```
+
 --SPI
 		--add-SPI)
 		if ! grep -qE '^dtparam=spi=on' "${BINARIES_DIR}/rpi-firmware/config.txt"; then
@@ -121,7 +121,8 @@ dtparam=spi=on
 __EOF__
 		fi
 		;;
-''' 
+```
+
 
  Since the post-image.sh is present in the base_external directory, we need to include them in the menuconfig as 
  customized script, shown as below
