@@ -19,7 +19,9 @@ You'll need to reboot after changing config.txt.
 You should ultimately deploy config.txt changes with your buildroot project source code through a custom post-build step.
 
 ## SPI Devices
- 
+
+Here are the link to the pull request for enabling SPI [post image](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/9) and for enabling SPI [overlay](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/7)
+
 This section was last tested on Buildroot release 2019.05
 
 You need to enable SPI in the device overlay by adding this line to config.txt:
@@ -60,11 +62,22 @@ You should make module loading automatic as a part of your custom software start
 
 ## I2C
 
+Here are the link to the pull request for enabling I2C [post image](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/8) and for enabling I2C [overlay](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/6)
+
 ### Enable I2C using post_image.sh
  Include the post_image.sh script in the base_external and add the below code snippet to the post-image.sh inside the case 
  structure. 
-  ![](https://github.com/srinath-95/buildroot-assignments-base/blob/master/images/1.jpg)
-
+'''
+# I2C
+		--add-I2C)
+		if ! grep -qE '^dtparam=i2c_arm=on' "${BINARIES_DIR}/rpi-firmware/config.txt"; then
+			cat << __EOF__ >> "${BINARIES_DIR}/rpi-firmware/config.txt"
+# enable I2C
+dtparam=i2c_arm=on
+__EOF__
+		fi
+		;;
+'''
  Since the post-image.sh is present in the base_external directory, we need to include them in the menuconfig as 
  customized script, shown as below
  Got to buildroot folder -> make menuconfig -> System configuration and add the below
@@ -89,8 +102,18 @@ You should make module loading automatic as a part of your custom software start
 ### Enable SPI using post-image.sh
  Include the post_image.sh script in the base_external and add the below code snippet to the post-image.sh inside the case  
  structure. 
- 
- ![](https://github.com/srinath-95/buildroot-assignments-base/blob/master/images/3.jpg)
+
+'''
+# SPI
+		--add-SPI)
+		if ! grep -qE '^dtparam=spi=on' "${BINARIES_DIR}/rpi-firmware/config.txt"; then
+			cat << __EOF__ >> "${BINARIES_DIR}/rpi-firmware/config.txt"
+# enable SPi
+dtparam=spi=on
+__EOF__
+		fi
+		;;
+''' 
  Since the post-image.sh is present in the base_external directory, we need to include them in the menuconfig as 
  customized script, shown as below
  Go to buildroot folder -> make menuconfig -> System configuration and add the below
