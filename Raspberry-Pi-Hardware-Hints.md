@@ -63,11 +63,12 @@ You should make module loading automatic as a part of your custom software start
 
 ### Enable I2C using post_image.sh
 
-Here is the [pull request](and for enabling SPI [overlay](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/6))
+Here is the [pull request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/6)
 
 
  Include the post_image.sh script in the base_external and add the below code snippet to the post-image.sh inside the case 
  structure. 
+
 '''
 --I2C
 		--add-I2C)
@@ -79,6 +80,7 @@ __EOF__
 		fi
 		;;
 '''
+
  Since the post-image.sh is present in the base_external directory, we need to include them in the menuconfig as 
  customized script, shown as below
  Got to buildroot folder -> make menuconfig -> System configuration and add the below
@@ -120,6 +122,7 @@ __EOF__
 		fi
 		;;
 ''' 
+
  Since the post-image.sh is present in the base_external directory, we need to include them in the menuconfig as 
  customized script, shown as below
  Go to buildroot folder -> make menuconfig -> System configuration and add the below
@@ -130,7 +133,7 @@ __EOF__
  Check the change in this file after running build.sh, this will make sure that SPI driver is included in /dev.
 
 ### Enable SPI using overlay:
-Here is the [pull request](and for enabling SPI [overlay](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/7))
+Here is the [pull request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/7)
 
  We are going to configure the SPI module as a overlay, where we copy the rpi-firmware folder from buildroot/package and 
  add it as a overlay. Change the contig.txt to include dtparam=spi=on and run build.sh. 
