@@ -37,7 +37,7 @@ After application of patch:
 
 ### **Other References:**
 
-* [Pin Mux settings on Beaglebone](http://wind.cs.purdue.edu/doc/beaglebone_ubuntu.html)
+* [Pin Mux settings on Beaglebone](https://web.archive.org/web/20161217175507/http://wind.cs.purdue.edu/doc/beaglebone_ubuntu.html)
 * [TI Device Tree Overview](http://www.deyisupport.com/cfs-file.ashx/__key/communityserver-discussions-components-files/25/7635.Device-Tree-Overview.pdf)
 * [Changing hardware parameters on BeagleBone Black](http://aut.elektro.dtu.dk/staff/sh/rsewiki/BBB_guide_101v3.pdf)
 * [git format-patch](https://git-scm.com/docs/git-format-patch)
