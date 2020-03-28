@@ -12,7 +12,7 @@ to merge in the changes.  If not, you can copy the content of your scripts manua
 
 2. See your specific hardware instructions for this step.
 
-3. Run `clean.sh` and then `build.sh` to remove your buildroot/.config file and generate a new one based on the beaglebone black configuration file.
+3. Run `clean.sh` and then `build.sh` to remove your buildroot/.config file and generate a new one based on the hardware configuration file.
 
 4. Make any changes to the buildroot configuration necessary using `make menuconfig` in the buildroot directory to pull in your base external packages, enable dropbear and any other necessary packages, and change the root password.
 
