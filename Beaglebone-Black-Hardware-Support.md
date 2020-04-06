@@ -12,6 +12,8 @@ git merge buildroot-base/hw-beaglebone-black
 ```
 to merge in the changes.  If not in sync, you can copy the changes in manually based on referencing the merge request.
 
+## Test Image
+To test your hardware, you can use the known working image at [this link](https://drive.google.com/file/d/10oP35JZO3mQI9Wn-MA8HfoJvBbpZ9ild/view?usp=sharing).  This should work with the instructions below.
 
 # Hardware Overview
 See the [System Reference Manual](https://github.com/beagleboard/beaglebone-black/wiki/System-Reference-Manual) for a detailed overview of the hardware platform.
