@@ -12,6 +12,8 @@ git merge buildroot-base/hw-beaglebone-black
 ```
 to merge in the changes.  If not in sync, you can copy the changes in manually based on referencing the merge request.
 
+You can also build based on the completed buildroot implementation branch at [this link](https://github.com/cu-ecen-5013/buildroot-assignments-base/tree/hw-beaglebone-black-br-2019.05)
+
 ## Test Image
 To test your hardware, you can use the known working image at [this link](https://drive.google.com/file/d/10oP35JZO3mQI9Wn-MA8HfoJvBbpZ9ild/view?usp=sharing).  This should work with the instructions below.
 
