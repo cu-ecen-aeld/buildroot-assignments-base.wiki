@@ -20,8 +20,8 @@ Refer to the [pinout](https://www.mathworks.com/help/supportpkg/beagleboneio/ug/
 ### **Step 3:**
 
 Go into buildroot directory and run the following commands in order:
-1. `sudo make linux-dirclean`
-1. `sudo make linux-patch`
+1. `make linux-dirclean`
+1. `make linux-patch`
 
 ### **Step 4:**
 
