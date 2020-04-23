@@ -6,6 +6,8 @@ This page describes how to set up the MQTT Client-Server model on Buildroot usin
 
 The MQTT protocol is a machine-to-machine (M2M)/”Internet of Things” connectivity protocol. Designed as an extremely lightweight publish/subscribe messaging transport, it is useful for connections with remote locations where a small code footprint is required and/or network bandwidth is at a premium.
 
+[Paho-MQTT Project](https://pypi.org/project/paho-mqtt/) provides a client class which enable applications to connect to an [MQTT](http://mqtt.org/) broker to publish messages, and to subscribe to topics and receive published messages. It also provides some helper functions to make publishing one off messages to an MQTT server very straightforward.
+
 Paho is an [Eclipse Foundation](https://www.eclipse.org/paho/) project.
 
 You can learn more about the Python paho-mqtt library here : [Paho Mqtt](https://pypi.org/project/paho-mqtt/)
