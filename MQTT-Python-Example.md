@@ -58,14 +58,17 @@ You can learn more about the Python paho-mqtt library here : [Paho Mqtt](https:/
 
 10. Once the connection is established between client and server, the server will show **connection established with code 0**, and the client will ask for the data you want to send to the server-side.
 
-![](https://github.com/cu-ecen-5013/final-project-Sankalppund/blob/master/AESD%20Project%20Images/Capture3.JPG)
 
-11. In this way, you can establish communication between client and server using python paho-mqtt and same can be modified as per your application.
+11. In this way, you can establish communication between client and server using python paho-mqtt and same can be modified as per your application. The working demo is given below In demo section.
 
 12.  [WiFi Setup on Buildroot](https://github.com/cu-ecen-5013/buildroot-assignments-base/wiki/Wifi-Configuration).
 
 
+# Demo
 
+The Connection between Client and Server is established and data from client-side has been sent to server-side.
+
+![](https://github.com/cu-ecen-5013/final-project-Sankalppund/blob/master/AESD%20Project%20Images/Capture3.JPG)
 
 
 
