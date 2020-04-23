@@ -53,7 +53,7 @@ You can learn more about the Python paho-mqtt library here : [Paho Mqtt](https:/
 
            #python2.7 Server-Subscriber.py
 
-10. Once the connection is established between client and server, the server will show a connection established with code 0, and the client will ask for the data you want to send to the server-side.
+10. Once the connection is established between client and server, the server will show **connection established with code 0**, and the client will ask for the data you want to send to the server-side.
 
 11. In this way, you can establish communication between client and server using python paho-mqtt and same can be modified as per your application.
 
