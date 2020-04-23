@@ -38,7 +38,7 @@ You can learn more about the Python paho-mqtt library here : [Paho Mqtt](https:/
 
 ![rootfs_overlay](https://github.com/cu-ecen-5013/final-project-Sankalppund/blob/master/AESD%20Project%20Images/overlay%20path.JPG)
 
-5. Add Server Client scripts (give link) inside bin directory(create one if you havn't) in rootfs_overlay.
+5. Add [Server Client scripts](https://github.com/cu-ecen-5013/buildroot-assignments-base/tree/9648e6530170935479d6e8cd86a845a177529c0f/base_external/rootfs_overlay/bin/MQTT) inside bin directory(create one if you havn't) in rootfs_overlay.
 
 6. run build.sh and load the sdcard.img into sdcard and load this image into your raspberry-pi board.
 
