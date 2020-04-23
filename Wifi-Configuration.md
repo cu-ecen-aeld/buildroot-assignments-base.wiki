@@ -44,3 +44,8 @@ This branch installs the necessary firmware and packages which are necessary for
 
 The final ifconfig and iwconfig results should be as below and you should be able to ping www.google.com as below : 
 
+![](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/d2f99490983320d1300ec6cea1ac0d5c6aa39d80/Images/20200423_001910.jpg)
+
+![](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/d2f99490983320d1300ec6cea1ac0d5c6aa39d80/Images/20200423_001710.jpg)
+
+![](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/d2f99490983320d1300ec6cea1ac0d5c6aa39d80/Images/20200423_002316.jpg)
