@@ -47,11 +47,13 @@ Implementation Steps:
 
            #python2.7 Client-Publisher.py 10.0.0.185
 
-9. On the Server side, run Server-Subscriber.py script on the command line as below.
+9. On the Server-side, run Server-Subscriber.py script on the command line as below.
 
            #python2.7 Server-Subscriber.py
 
-10. Once the connection is established between client and server
+10. Once the connection is established between client and server, the server will show a connection established with code 0, and the client will ask for the data you want to send to the server-side.
+
+11. In this way, you can establish communication between client and server using python paho-mqtt and same can be modified as per your application.
 
 
 
