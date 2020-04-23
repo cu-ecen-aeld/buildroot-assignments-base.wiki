@@ -19,7 +19,7 @@ This branch installs the necessary firmware and packages which are necessary for
 *  Select the wpa_supplicant package under below path as follows : Target packages -> Networking applications -> wpa_supplicant.
 * Select the nl80211 support and  Install wpa_passphrase binary in the wpa_supplicant menu as above. 
 * The rootfs overlay has interfaces file to setup the wlan0 interface while S40network connects to the configured WiFi network through wpa_supplicant.conf file.
-* Select wireless tools package under the Networking section of Target Packages.
+* Select wireless tools and iw package under the Networking section of Target Packages.
 * Change the network structure in the wpa_supplicant.conf file with corresponding BSSID, passsword and passkey management employed. 
 
 3. After setting up the necessary packages and the files in the rootfs_external overlay directory,execute the make command in the buildroot directory. 
@@ -30,17 +30,17 @@ This branch installs the necessary firmware and packages which are necessary for
 
 6. Congrats your Raspberry Pi is connected to a WiFi Network! 
 
-modify the wpa_supplicant.conf depending on your Wifi Network as below
-------------------------------------------------------------------
-|                                                                |
-|  network = {                                                   |
-|              ssid="YouR WiFi Network Name"                     |
-|              #psk="PASSWORD"                                   |
-|              key_mgmt=NONE                                     |
-|                                                                |
-|             }                                                  |
-|                                                                |
-|                                                                |
-|                                                                |
-|                                                                |
-------------------------------------------------------------------
+7. modify the wpa_supplicant.conf depending on your Wifi Network as below:
+  
+  network={
+    ssid="YouR WiFi Network Name"
+    #psk="PASSWORD"
+    key_mgmt=NONE
+  }
+
+8. You can use ifup wlan0 or ifdown wlan0 to turn on wifi on or off. However It is turned up on startup by default. 
+
+# OUTPUT
+
+The final ifconfig and iwconfig results should be as below and you should be able to ping www.google.com as below : 
+
