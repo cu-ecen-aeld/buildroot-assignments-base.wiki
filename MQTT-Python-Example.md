@@ -15,12 +15,47 @@ Implementation Steps:
 1. This working example of MQTT Server/Client needs python2.7 or above setup on Buildroot.
 2. For setting up python2.7 follow below-mentioned steps in your Buildroot assignment base:
 
-          A. open buildroot directory.
+        A. open buildroot directory.
 
-          B. open menuconfig using "$ make menuconfig"
+        B. open menuconfig using "$ make menuconfig"
 
-          C. Go to "> Target packages > Interpreter languages and scripting" and select python package.
+        C. Go to "> Target packages > Interpreter languages and scripting" and select python package.
 
-          D. After selecting the python package go to the "core python module" and select the below-mentioned packages.
+        D. After selecting the python package go to the "core python module" and select the below-mentioned packages.
+
+          (add core module image here)
+
+        E. After selecting core-modules, Go to "> Target packages > Interpreter languages and scripting > python > 
+           External python modules" and select "python-paho-mqtt" package. You also need to have "WiFi" setup on buildroot 
+           which you can set up using this link (add wifi link). 
+
+        F. You can also add other packages from "> Target packages > Interpreter languages and scripting > python > 
+           External python modules" path as per your application requirement.
+
+3. After setting up the Python with Mqtt-paho library, create a rootfs-overlay folder in base_external directory of your Buildroot assignment base and follow steps A and B mentioned above.
+
+4. In menuconfig Go to "> System configuration" and add path of your rootfs_overlay to the users table as mentioned below:
+(add overlay image)
+
+5. Add Server Client scripts (give link) inside bin directory(create one if you havn't) in rootfs_overlay.
+
+6. run build.sh and load the sdcard.img into sdcard and load this image into your raspberry-pi board.
+
+7. After login, open bin directory where Server Client scripts are stored already.
+
+8. On the client-side, run Client-Publisher.py script on the command line to set up MQTT Client and provide IP address of the server you wish to connect with. for example:
+
+           #python2.7 Client-Publisher.py 10.0.0.185
+
+9. On the Server side, run Server-Subscriber.py script on the command line as below.
+
+           #python2.7 Server-Subscriber.py
+
+10. Once the connection is established between client and server
+
+
+
+
+
 
  
