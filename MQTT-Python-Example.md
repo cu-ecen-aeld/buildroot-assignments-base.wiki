@@ -29,7 +29,11 @@ You can learn more about the Python paho-mqtt library here : [Paho Mqtt](https:/
            External python modules" and select "python-paho-mqtt" package. You also need to have "WiFi" setup on buildroot 
            which you can set up using this link in step 12. 
 
-        F. You can also add other packages from "> Target packages > Interpreter languages and scripting > python > 
+        F. After selecting python packages, Go to "> Target packages > Networking applications " and select "mosquitto" 
+           package. Mosquitto is an open-source message broker service that uses the MQTT protocol to send and receive 
+           messages.
+ 
+        G. You can also add other packages from "> Target packages > Interpreter languages and scripting > python > 
            External python modules" path as per your application requirement.
 
 3. After setting up the Python with Mqtt-paho library, create a rootfs-overlay folder in base_external directory of your Buildroot assignment base and follow steps A and B mentioned above.
