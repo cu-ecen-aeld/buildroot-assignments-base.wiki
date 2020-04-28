@@ -22,55 +22,41 @@ All the documentation related to the nginx server can be found at - https://ngin
            key.
 
         D. There are some packages which are selected by default. If you want to add more feature support to your server 
-           you can select more modules from the list which is displayed. For example, the 'ngx_http_ssl_module' is not 
-           selected by default. If the user wants 'HTTPS' functionality, then this module should be selected. (For this 
-           example, all the modules giving extra features are selected)
-
-        E. Once all the necessary modules are selected, 'Save' and 'Exit' from the 'menuconfig'
-
-        F. 
+           you can select more modules from the list which is displayed. For example, the 'ngx_http_ssl_module' is 
+           selected if the user wants 'HTTPS' functionality, then this module should be selected. (Packages 
+           shown below are the packages selected for this example:)
+![](https://github.com/cu-ecen-5013/final-project-SaketPenurkar/blob/master/Images/m1.PNG) 
  
-        G. 
+![](https://github.com/cu-ecen-5013/final-project-SaketPenurkar/blob/master/Images/m2.PNG)  
 
-3. After setting up the Python with Mqtt-paho library, create a rootfs-overlay folder in base_external directory of your Buildroot assignment base and follow steps A and B mentioned above.
+![](https://github.com/cu-ecen-5013/final-project-SaketPenurkar/blob/master/Images/m3.PNG)     
+           
+        E. Once all the necessary modules are selected, 'Save' and 'Exit' from the 'menuconfig'. Now the 'nginx' server is 
+           set up.
 
-4. In menuconfig Go to "> System configuration" and add path of your rootfs_overlay to the users table as mentioned below:
+3. When the 'nginx' server is set up successfully, a startup script for the server is generated in /etc/init.d named as 'S50nginx'
+
+4. The rootfs_overlay folder has the sample template for html web page at /rootfs_overlay/usr/html/. This web page is displayed the server is accessed.
+
+5. In menuconfig Go to "> System configuration" and add path of your rootfs_overlay to the users table as mentioned below:
 
 ![rootfs_overlay](https://github.com/cu-ecen-5013/final-project-Sankalppund/blob/master/AESD%20Project%20Images/overlay%20path.JPG)
 
-5. Add [Server Client scripts](https://github.com/cu-ecen-5013/buildroot-assignments-base/tree/9648e6530170935479d6e8cd86a845a177529c0f/base_external/rootfs_overlay/bin/MQTT) inside bin directory(create one if you havn't) in rootfs_overlay.
-
 6. run build.sh and load the sdcard.img into sdcard and load this image into your raspberry-pi board.
 
-7. After login, open bin directory where Server Client scripts are stored already.
+7. Connect your Raspberry Pi to your local network. On boot up, the 'eth0' gets an IP address as shown in the image below:
 
-![Client-Server Scripts](https://github.com/cu-ecen-5013/final-project-Sankalppund/blob/master/AESD%20Project%20Images/Capture1.JPG)
+![](https://github.com/cu-ecen-5013/final-project-SaketPenurkar/blob/master/Images/Bootup.jpg) 
 
-8. On the client-side, run Client-Publisher.py script on the command line to set up MQTT Client and provide IP address of the server you wish to connect with. for example:
+The image shows the IP address assigned to Raspberry pi as 10.0.0.13.
 
-           # python2.7 Client-Publisher.py 10.0.0.185
+# Demo 
 
-9. On the Server-side, run Server-Subscriber.py script on the command line as below.
+ Access this address from your local network and the Web page is displayed as shown below:
 
-           # python2.7 Server-Subscriber.py
+![](https://github.com/cu-ecen-5013/final-project-SaketPenurkar/blob/master/Images/Extra%20credit%20server.PNG)
 
-![Run Scripts](https://github.com/cu-ecen-5013/final-project-Sankalppund/blob/master/AESD%20Project%20Images/Capture2.JPG)
-
-10. Once the connection is established between client and server, the server will show **connection established with code 0**, and the client will ask for the data you want to send to the server-side.
-
-
-11. In this way, you can establish communication between client and server using python paho-mqtt and same can be modified as per your application. The working demo is given below In demo section.
-
-12.  [WiFi Setup on Buildroot](https://github.com/cu-ecen-5013/buildroot-assignments-base/wiki/Wifi-Configuration).
-
-
-# Demo
-
-The Connection between Client and Server is established and data from client-side has been sent to server-side.
-
-![](https://github.com/cu-ecen-5013/final-project-Sankalppund/blob/master/AESD%20Project%20Images/Capture3.JPG)
-
-
+In this way, the nginx server is set up using Buildroot on Raspberry Pi.
 
 
 
