@@ -34,6 +34,7 @@ base_external/rootfs_overlay_beaglebone
 # How to use to CAN tools to verify bus operation  
 In one terminal run candump to receive data:  
 _candump can1_  
+  
 In another terminal run cansend to transmit data:  
 _cansend can1 01F#1122334455667788_  
 
