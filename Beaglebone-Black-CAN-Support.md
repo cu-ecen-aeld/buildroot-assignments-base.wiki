@@ -2,11 +2,13 @@ Tested on Buildroot release 2019.05
 See the pull request at:  
   https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/???  
 
-# DTS patch  
+# DTS patch
+The patch enables can0 and can1.  
 base_external/patches/0001-am335x-bone-common.dtsi.patch  
 Add the patches directory to the global patch directories.  Use a space to separate directories.  
 make menuconfig  
 Build options -> global patch directories ../base_external/patches  
+Note: There is a conflict with can0 and i2c2, so i2c2 pins are disabled.
   
 # CAN driver includes in the kernel  
 make linux-menuconfig  
