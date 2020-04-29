@@ -6,21 +6,21 @@ See the pull request at:
 The patch enables can0 and can1.  
 base_external/patches/0001-am335x-bone-common.dtsi.patch  
 Add the patches directory to the global patch directories.  Use a space to separate directories.  
-_make menuconfig  _
-_Build options -> global patch directories ../base_external/patches  _
+_make menuconfig_  
+_Build options -> global patch directories ../base_external/patches_  
 Note: There is a conflict with can0 and i2c2, so i2c2 pins are disabled.
   
 # CAN driver includes in the kernel  
-make linux-menuconfig  
-Networking support -> CAN bus subsystem support -> CAN Device Drivers -> Bosch C_CAN/D_CAN devices -> Generic Platform Bus based C_CAN/D_CAN  
+_make linux-menuconfig_  
+_Networking support -> CAN bus subsystem support -> CAN Device Drivers -> Bosch C_CAN/D_CAN devices -> Generic Platform Bus based C_CAN/D_CAN_  
   
 # CAN tool includes in the kernel  
-make menuconfig  
-Target packages -> Networking applications -> can-utils  
+_make menuconfig_  
+_Target packages -> Networking applications -> can-utils_  
   
 The ip application is a link to busybox.  This version of ip does not set the can interface bitrate correctly.  Need to use a different ip application.  Add iproute2 to the build.  
-make menuconfig  
-Target packages -> Networking applications -> iproute2  
+_make menuconfig_  
+_Target packages -> Networking applications -> iproute2_  
 
 # CAN bus diagram for connecting the ports   
   
@@ -33,12 +33,12 @@ base_external/rootfs_overlay_beaglebone
 
 # How to use to CAN tools to verify bus operation  
 In one terminal run candump to receive data:  
-candump can1  
+_candump can1_  
 In another terminal run cansend to transmit data:  
-cansend can1 01F#1122334455667788  
+_cansend can1 01F#1122334455667788_  
 
 Show can port settings:  
-ip --detail link show can0  
+_ip --detail link show can0_  
 
 Show can port status:  
-ifconfig can0  
+_ifconfig can0_  
