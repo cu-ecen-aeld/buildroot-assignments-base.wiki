@@ -1,5 +1,6 @@
 Tested on Buildroot release 2019.05  
-See the pull request at https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/???  
+See the pull request at:  
+  https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/???  
 
 # DTS patch  
 base_external/patches/0001-am335x-bone-common.dtsi.patch  
