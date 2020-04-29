@@ -1,6 +1,6 @@
 Tested on Buildroot release 2019.05  
 See the pull request at:  
-  https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/???  
+&nbsp;&nbsp;https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/???  
 
 # DTS patch
 The patch enables can0 and can1.  
@@ -26,10 +26,10 @@ Target packages -> Networking applications -> iproute2
   
 # Scripts for bringing up the interface at boot
 base_external/rootfs_overlay_beaglebone  
-  etc/init.d/S39canmodules  
-  etc/network/interface - added can0 and can1  
-  sbin/can_load  
-  sbin/can_unload  
+&nbsp;&nbsp;etc/init.d/S39canmodules  
+&nbsp;&nbsp;etc/network/interface - added can0 and can1  
+&nbsp;&nbsp;sbin/can_load  
+&nbsp;&nbsp;sbin/can_unload  
 
 # How to use to CAN tools to verify bus operation  
 In one terminal run candump to receive data:  
