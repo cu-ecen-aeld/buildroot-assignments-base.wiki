@@ -6,8 +6,8 @@ See the pull request at:
 The patch enables can0 and can1.  
 base_external/patches/0001-am335x-bone-common.dtsi.patch  
 Add the patches directory to the global patch directories.  Use a space to separate directories.  
-make menuconfig  
-Build options -> global patch directories ../base_external/patches  
+_make menuconfig  _
+_Build options -> global patch directories ../base_external/patches  _
 Note: There is a conflict with can0 and i2c2, so i2c2 pins are disabled.
   
 # CAN driver includes in the kernel  
