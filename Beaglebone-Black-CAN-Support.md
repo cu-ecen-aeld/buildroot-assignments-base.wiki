@@ -33,6 +33,7 @@ _Target packages -> Networking applications -> iproute2_
 ![CAN Bus](https://github.com/cu-ecen-5013/final-project-rmuchmore/blob/master/BBB_CAN_BUS.jpg)   
   
 # Scripts for bringing up the interface at boot
+Mastering Embedded Linux Programming - Buildroot init scripts
 base_external/rootfs_overlay_beaglebone  
 &nbsp;&nbsp;etc/init.d/S39canmodules  
 &nbsp;&nbsp;etc/network/interface - added can0 and can1  
