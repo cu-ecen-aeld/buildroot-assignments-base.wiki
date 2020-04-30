@@ -1,6 +1,6 @@
 # Overview
 
-This page describes how to set up the **NGINX server** on Buildroot for Raspberry Pi. A working example for Raspberry Pi can be found at this ---- pull request
+This page describes how to set up the **NGINX server** on Buildroot for Raspberry Pi. A working example for Raspberry Pi can be found at this [Pull Request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/17)
 
 # Introduction
 
@@ -49,6 +49,9 @@ All the documentation related to the nginx server can be found at - https://ngin
 ![](https://github.com/cu-ecen-5013/final-project-SaketPenurkar/blob/master/Images/Bootup.jpg) 
 
 The image shows the IP address assigned to Raspberry pi as 10.0.0.13.
+
+# References Used/Leverage code:
+[Reference used](https://github.com/haxxorsid/remote-temp-humidity-rpi)
 
 # Demo 
 
