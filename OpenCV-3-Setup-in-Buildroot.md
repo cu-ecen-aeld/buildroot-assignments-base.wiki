@@ -7,10 +7,10 @@ This is a guide to setup OpenCV 3 on Raspberry Pi 4, but also can be generalize 
 
 ## Requirement
 ### Hardware Requirement
-    1. Raspberry Pi 4
-    2. Keyboard
-    3. UVC camera (I used Logitech C270 webcam)
-    4. Display (Optional, you can view image directly on Raspberry Pi)
+1. Raspberry Pi 4
+2. Keyboard
+3. UVC camera (I used Logitech C270 webcam)
+4. Display (Optional, you can view image directly on Raspberry Pi)
 ### Build Environment Requirement
 Ubuntu 16.04 or +
 
@@ -97,17 +97,17 @@ Now a basic OpenCV3 is set up. You might use OpenCV2 if you want to do everythin
 #### Menuconfig: Opencv modules
 Now we need to add more modules to OpenCV3. I will recommend flann, highgui, imgcodecs, imgproc, videoio, jpeg20000, jpeg, png, ffmepg support, v4l support. These modules should fulfill your basic usage. You might want to add objdetect if you want to use it in the future. <br/>
 					
-`Target packages -> libraries-> Graphics -> opencv3 ->  flann`
-`Target packages -> libraries-> Graphics -> opencv3 -> highgui `
-`Target packages -> libraries-> Graphics -> opencv3 -> imgcodecs `
-`Target packages -> libraries-> Graphics -> opencv3 -> imgproc `
-`Target packages -> libraries-> Graphics -> opencv3 -> videoio `
-`Target packages -> libraries-> Graphics -> opencv3 -> video`
-`Target packages -> libraries-> Graphics -> opencv3 -> jpeg20000 `
-`Target packages -> libraries-> Graphics -> opencv3 -> jpeg `
-`Target packages -> libraries-> Graphics -> opencv3 -> png `
-`Target packages -> libraries-> Graphics -> opencv3 -> ffmepg support`
-`Target packages -> libraries-> Graphics -> opencv3 -> v4l support `
+`Target packages -> libraries-> Graphics -> opencv3 ->  flann` <br/>
+`Target packages -> libraries-> Graphics -> opencv3 -> highgui` <br/>
+`Target packages -> libraries-> Graphics -> opencv3 -> imgcodecs` <br/>
+`Target packages -> libraries-> Graphics -> opencv3 -> imgproc` <br/>
+`Target packages -> libraries-> Graphics -> opencv3 -> videoio` <br/>
+`Target packages -> libraries-> Graphics -> opencv3 -> video` <br/>
+`Target packages -> libraries-> Graphics -> opencv3 -> jpeg20000 ` <br/>
+`Target packages -> libraries-> Graphics -> opencv3 -> jpeg` <br/>
+`Target packages -> libraries-> Graphics -> opencv3 -> png` <br/>
+`Target packages -> libraries-> Graphics -> opencv3 -> ffmepg support` <br/>
+`Target packages -> libraries-> Graphics -> opencv3 -> v4l support` <br/>
 
 #### Menuconfig: Other Supplemental Application
 Now we can setup some useful graphics application for image/video viewing in command prompt. <br/>
