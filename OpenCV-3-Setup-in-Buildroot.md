@@ -30,6 +30,7 @@ rm base_external/configs/aesd_rpi_defconfig
 Right now you should have a basic repository set up with base_external folder
 
 ### Buildroot Setup
+#### Basic Buildroot Setup
 Buildroot Setup(I used 2020.02, feel free to use any newer version. Make sure the version you select has buildroot/configs/raspberrypi4_defconfig or other Raspberry Pi hardware you want to use):
 
 ```
@@ -51,7 +52,7 @@ Now the basic setup is finish. Lets jumps into the configuration change to the d
 cd buildroot
 make menuconfig
 ```
-
+#### Menuconfig: System Config, Image, Toolchain
 First we need to change the C library we used to glibc, because most of the packages we will use are only supported by glibc <br/>
 `Toolchain -> C library -> glibc` <br/>
 
@@ -65,7 +66,7 @@ Enter ../base_external/rootfs_overlay and hit ok <br/>
 Now go to  <br/>
 `Filesystem image -> exact size` <br/>
 Enter 500M, and hit OK, because the packages we will be installing are large. (500M is larger than what it requires)
-
+#### Menuconfig: Graphics Driver
 Before we enable Opencv Option. We need to have a graphic driver first. I select a software graphics driver for this. However, you might want to use hardware graphics driver if you want to. It is recommended to use this software driver to get the system to work first.  <br/>
 
 Enable <br/>
@@ -77,6 +78,7 @@ Gallium swrast is the software graphics driver we used. Read more options about 
 Also enable support for OpenGL <br/>
 `Target packages -> Graphic libraries and applications -> mesa3d -> OpenGL EGL` <br/>
 `Target packages -> Graphic libraries and applications -> mesa3d -> OpenGL ES` <br/>
+#### Menuconfig: OpenCV and its dependencies
 Now the basic graphics driver is setup, we need to the dependent package required by OpenCV, which is documented on this page [OpenCV Requirement](https://docs.opencv.org/master/d7/d9f/tutorial_linux_install.html) <br/>
 So what we need additionally are GTK, Python, ffmepg <br/>
 For GTK, use libgtk3 <br/>
@@ -92,6 +94,7 @@ Now, enable opencv3 <br/>
 
 Now a basic OpenCV3 is set up. You might use OpenCV2 if you want to do everything in C language instead of C++. It it recommended to use C++. However, you will need more tweak to get your makefile to work later. <br/>
 
+#### Menuconfig: Opencv modules
 Now we need to add more modules to OpenCV3. I will recommend flann, highgui, imgcodecs, imgproc, videoio, jpeg20000, jpeg, png, ffmepg support, v4l support. These modules should fulfill your basic usage. You might want to add objdetect if you want to use it in the future. <br/>
 					
 `Target packages -> libraries-> Graphics -> opencv3 ->  flann`
@@ -106,6 +109,7 @@ Now we need to add more modules to OpenCV3. I will recommend flann, highgui, img
 `Target packages -> libraries-> Graphics -> opencv3 -> ffmepg support`
 `Target packages -> libraries-> Graphics -> opencv3 -> v4l support `
 
+#### Menuconfig: Other Supplemental Application
 Now we can setup some useful graphics application for image/video viewing in command prompt. <br/>
 For image viewing, I recommend fbv. You might also want to use fswebcam if you just want to get an image directly from /dev/video0  <br/>
 `Target packages -> Graphic libraries and applications -> fbv`  <br/>
@@ -114,6 +118,8 @@ For video capturing(not viewing), you can just use ffmpeg <br/>
 For video viewing, I haven’t find anything in buildroot good for this. <br/>
 
 Now we finish menuconfig <br/>
+
+#### Linux-menuconfig: Camera Driver
 We need to edit linux-menuconfig because (USB video class)UVC drvier for the Logitech webcam is not enabled by default <br/>
 ```
 make linux-menuconfig
@@ -133,7 +139,7 @@ Change the <M> to <*> by using space on your keyboard <br/>
 For detail about GSPCA based webcams, go to [GSPCA](https://www.linuxtv.org/wiki/index.php/Gspca) <br/>
 
 
-
+#### Build your Custom Image
 After all these, you can build the system now. <br/>
 ```
 make
