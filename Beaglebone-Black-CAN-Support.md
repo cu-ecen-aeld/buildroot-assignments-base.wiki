@@ -26,6 +26,7 @@ _make menuconfig_
 _Target packages -> Networking applications -> iproute2_  
 
 # CAN bus diagram for connecting the ports   
+![CAN Bus](https://github.com/cu-ecen-5013/final-project-rmuchmore/blob/master/BBB_CAN_BUS.jpg)   
   
 # Scripts for bringing up the interface at boot
 base_external/rootfs_overlay_beaglebone  
