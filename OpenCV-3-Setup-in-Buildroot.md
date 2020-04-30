@@ -163,6 +163,11 @@ Alteranatively you can capture and view image with <br/>
 fswebcam --save fswebcam_cap.jpeg
 fbv fswebcam_cap.jpeg
 ```
+For demo, this is the image I took: <br/>
+The first image is the command I put
+![command_line](https://drive.google.com/file/d/1Hzqe1XYqtIVpdqu5c44kbL0VelKj0AO9/view?usp=sharing)
+The second image is the image taken by my Raspberry Pi 4
+![image](https://drive.google.com/file/d/1ao-GGGYBnrjrIUynbna5hGMjl4z-p9pz/view?usp=sharing)
 <br/>
 
 ## Link to Application Code and Wifi setup
