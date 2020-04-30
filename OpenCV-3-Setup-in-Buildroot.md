@@ -165,9 +165,9 @@ fbv fswebcam_cap.jpeg
 ```
 For demo, this is the image I took: <br/>
 The first image is the command I put
-![command_line](https://drive.google.com/file/d/1Hzqe1XYqtIVpdqu5c44kbL0VelKj0AO9/view?usp=sharing)
+![command_line](https://github.com/chwe3468/buildroot-assignments-base/blob/hw-rpi-opencv-br-2020.02/demo_image/implementation_p1.jpg)
 The second image is the image taken by my Raspberry Pi 4
-![image](https://drive.google.com/file/d/1ao-GGGYBnrjrIUynbna5hGMjl4z-p9pz/view?usp=sharing)
+![image](https://github.com/chwe3468/buildroot-assignments-base/blob/hw-rpi-opencv-br-2020.02/demo_image/implementation_p2.jpg)
 <br/>
 
 ## Link to Application Code and Wifi setup
