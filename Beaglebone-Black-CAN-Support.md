@@ -1,6 +1,6 @@
 Tested on Buildroot release 2019.05  
 See the pull request at:  
-&nbsp;&nbsp;https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/???  
+&nbsp;&nbsp;https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/19  
 
 # DTS patch
 The patch enables can0 and can1.  
