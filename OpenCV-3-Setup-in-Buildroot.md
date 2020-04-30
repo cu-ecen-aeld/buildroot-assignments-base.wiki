@@ -1,5 +1,5 @@
 # OpenCV in Buildroot
-[Pull Request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/20)
+[Pull Request Link](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/20)
 <br/>
 ## Overview
 This is a guide to setup OpenCV 3 on Raspberry Pi 4, but also can be generalize to other platform.
@@ -15,6 +15,8 @@ This is a guide to setup OpenCV 3 on Raspberry Pi 4, but also can be generalize 
 Ubuntu 16.04 or +
 
 ## Setup Instruction
+If you are using the platform and camera specified above, you can just clone the repository and go straight to **Test Your Image** section. <br/>
+If plan to use other platform or hardware, please follow the instruction below. <br/>
 ### Repository setup
 ```
 git clone https://github.com/cu-ecen-5013/buildroot-assignments-base
@@ -50,113 +52,116 @@ cd buildroot
 make menuconfig
 ```
 
-First we need to change the C library we used to glibc, because most of the packages we will use are only supported by glibc
-Toolchain -> C library -> glibc
+First we need to change the C library we used to glibc, because most of the packages we will use are only supported by glibc <br/>
+`Toolchain -> C library -> glibc` <br/>
 
-Optionally, you can change the password or name of the system
-System Configuration -> System Banner 
-System Configuration -> Root Password -> 
-Now we need to enable root file system overlay,
+Optionally, you can change the password or name of the system <br/>
+`System Configuration -> System Banner` <br/>
+`System Configuration -> Root Password` <br/>
+Now we need to enable root file system overlay, <br/>
 System Configuration -> Root filesystem overlay directories
-System Configuration -> 
-Enter ../base_external/rootfs_overlay and hit ok
+Enter ../base_external/rootfs_overlay and hit ok <br/>
  
-Now go to 
-Filesystem image -> exact size
+Now go to  <br/>
+`Filesystem image -> exact size` <br/>
 Enter 500M, and hit OK, because the packages we will be installing are large. (500M is larger than what it requires)
 
-Before we enable Opencv Option. We need to have a graphic driver first. I select a software graphics driver for this. However, you might want to use hardware graphics driver if you want to. It is recommended to use this software driver to get the system to work first. 
+Before we enable Opencv Option. We need to have a graphic driver first. I select a software graphics driver for this. However, you might want to use hardware graphics driver if you want to. It is recommended to use this software driver to get the system to work first.  <br/>
 
-Enable
-Target packages -> Graphic libraries and applications -> mesa3d -> 
-Also goes into mesa3d, and enable 
-Target packages -> Graphic libraries and applications -> mesa3d -> Gallium swrast driver 
+Enable <br/>
+`Target packages -> Graphic libraries and applications -> mesa3d`  <br/>
+Also goes into mesa3d, and enable  <br/>
+`Target packages -> Graphic libraries and applications -> mesa3d -> Gallium swrast driver` <br/>
 
-Gallium swrast is the software graphics driver we used. Read more options about mesa drivers [mesa driver](https://www.mesa3d.org/systems.html)
-Also enable support for OpenGL
-Target packages -> Graphic libraries and applications -> mesa3d -> OpenGL EGL 
-Target packages -> Graphic libraries and applications -> mesa3d -> OpenGL ES
-Now the basic graphics driver is setup, we need to the dependent package required by OpenCV, which is documented on this page [OpenCV Requirement](https://docs.opencv.org/master/d7/d9f/tutorial_linux_install.html)
-So what we need additionally are GTK, Python, ffmepg
-For GTK, use libgtk3
-Target packages -> libraries-> Graphics -> libgtk3
-You will see Wayland backend is enabled by default, but they are not necessary since we won’t use its desktop GUI. Go ahead and disable it.
+Gallium swrast is the software graphics driver we used. Read more options about mesa drivers [mesa driver](https://www.mesa3d.org/systems.html) <br/>
+Also enable support for OpenGL <br/>
+`Target packages -> Graphic libraries and applications -> mesa3d -> OpenGL EGL` <br/>
+`Target packages -> Graphic libraries and applications -> mesa3d -> OpenGL ES` <br/>
+Now the basic graphics driver is setup, we need to the dependent package required by OpenCV, which is documented on this page [OpenCV Requirement](https://docs.opencv.org/master/d7/d9f/tutorial_linux_install.html) <br/>
+So what we need additionally are GTK, Python, ffmepg <br/>
+For GTK, use libgtk3 <br/>
+`Target packages -> libraries-> Graphics -> libgtk3`  <br/>
+You will see Wayland backend is enabled by default, but they are not necessary since we won’t use its desktop GUI. Go ahead and disable it. <br/>
 
-For python, I chose python3
-Target packages -> Interpreter languages and scripting -> python3 
-For ffmpeg, it should be already enabled, located at
-Target packages -> Audio and video applications -> ffmepg
-Now, enable opencv3
-Target packages -> libraries-> Graphics -> opencv3
-And go to its sub-option, you will find ffmepg support and enable it
+For python, I chose python3 <br/>
+`Target packages -> Interpreter languages and scripting -> python3`  <br/>
+For ffmpeg, it should be already enabled, located at <br/>
+`Target packages -> Audio and video applications -> ffmepg`
+Now, enable opencv3 <br/>
+`Target packages -> libraries-> Graphics -> opencv3` <br/>
 
-Now a basic OpenCV3 is set up. You might use OpenCV2 if you want to do everything in C language instead of C++. It it recommended to use C++. However, you will need more tweak to get your makefile to work later.
+Now a basic OpenCV3 is set up. You might use OpenCV2 if you want to do everything in C language instead of C++. It it recommended to use C++. However, you will need more tweak to get your makefile to work later. <br/>
 
-Now we need to add more modules to OpenCV3. I will recommend flann, highgui, imgcodecs, imgproc, videoio, jpeg20000, jpeg, png, ffmepg support, v4l support. These modules should fulfill your basic usage. You might want to add objdetect if you want to use it in the future.
+Now we need to add more modules to OpenCV3. I will recommend flann, highgui, imgcodecs, imgproc, videoio, jpeg20000, jpeg, png, ffmepg support, v4l support. These modules should fulfill your basic usage. You might want to add objdetect if you want to use it in the future. <br/>
 					
-Target packages -> libraries-> Graphics -> opencv3 ->  flann
-Target packages -> libraries-> Graphics -> opencv3 -> highgui 
-Target packages -> libraries-> Graphics -> opencv3 -> imgcodecs 
-Target packages -> libraries-> Graphics -> opencv3 -> imgproc 
-Target packages -> libraries-> Graphics -> opencv3 -> videoio 
-Target packages -> libraries-> Graphics -> opencv3 -> video
-Target packages -> libraries-> Graphics -> opencv3 -> jpeg20000 
-Target packages -> libraries-> Graphics -> opencv3 -> jpeg 
-Target packages -> libraries-> Graphics -> opencv3 -> png 
-Target packages -> libraries-> Graphics -> opencv3 -> ffmepg support
-Target packages -> libraries-> Graphics -> opencv3 -> v4l support 
+`Target packages -> libraries-> Graphics -> opencv3 ->  flann`
+`Target packages -> libraries-> Graphics -> opencv3 -> highgui `
+`Target packages -> libraries-> Graphics -> opencv3 -> imgcodecs `
+`Target packages -> libraries-> Graphics -> opencv3 -> imgproc `
+`Target packages -> libraries-> Graphics -> opencv3 -> videoio `
+`Target packages -> libraries-> Graphics -> opencv3 -> video`
+`Target packages -> libraries-> Graphics -> opencv3 -> jpeg20000 `
+`Target packages -> libraries-> Graphics -> opencv3 -> jpeg `
+`Target packages -> libraries-> Graphics -> opencv3 -> png `
+`Target packages -> libraries-> Graphics -> opencv3 -> ffmepg support`
+`Target packages -> libraries-> Graphics -> opencv3 -> v4l support `
 
-Now we can setup some useful graphics application for image/video viewing in command prompt.
-For image viewing, I recommend fbv. You might also want to use fswebcam if you just want to get an image directly from /dev/video0
-Target packages -> Graphic libraries and applications -> fbv
-Target packages -> Graphic libraries and applications -> fswebcam
-For video capturing(not viewing), you can just use ffmpeg
-For video viewing, I haven’t find anything in buildroot good for this
+Now we can setup some useful graphics application for image/video viewing in command prompt. <br/>
+For image viewing, I recommend fbv. You might also want to use fswebcam if you just want to get an image directly from /dev/video0  <br/>
+`Target packages -> Graphic libraries and applications -> fbv`  <br/>
+`Target packages -> Graphic libraries and applications -> fswebcam`  <br/>
+For video capturing(not viewing), you can just use ffmpeg <br/>
+For video viewing, I haven’t find anything in buildroot good for this. <br/>
 
-Now we finish menuconfig
-We need to edit linux-menuconfig because (USB video class)UVC drvier for the webcam is not enabled by default
+Now we finish menuconfig <br/>
+We need to edit linux-menuconfig because (USB video class)UVC drvier for the Logitech webcam is not enabled by default <br/>
 ```
 make linux-menuconfig
 ```
-This should be a long process, make sure you have internet connection on your ubuntu machine. 
+This should be a long process, make sure you have internet connection on your ubuntu machine.  <br/>
 
-The following tweak is required for Logitech’s UVC camera so far as I know. If you are going to use other camera from different vendor. Please enable corresponding field.(or you can just enable all of them and have a larger image)
-Once done go to
-Device Driver -> Multimedia support 
-Change the <M> to <*> by using space on your keyboard
+The following tweak is required for Logitech’s UVC camera so far as I know. If you are going to use other camera from different vendor. Please enable corresponding field.(or you can just enable all of them and have a larger image) <br/>
+Once done go to <br/>
+`Device Driver -> Multimedia support ` <br/>
+Change the <M> to <*> by using space on your keyboard <br/>
 
-Device Driver -> Multimedia support -> Media USB Adapter -> USB Video Class (UVC)
-Change the <M> to <*> by using space on your keyboard
+`Device Driver -> Multimedia support -> Media USB Adapter -> USB Video Class (UVC)` <br/>
+Change the <M> to <*> by using space on your keyboard <br/>
 
-Device Driver -> Multimedia support -> Media USB Adapter -> GSPCA based webcams
-Change the <M> to <*> by using space on your keyboard
-For detail about GSPCA based webcams, go to [GSPCA](https://www.linuxtv.org/wiki/index.php/Gspca)
+`Device Driver -> Multimedia support -> Media USB Adapter -> GSPCA based webcams` <br/>
+Change the <M> to <*> by using space on your keyboard <br/>
+For detail about GSPCA based webcams, go to [GSPCA](https://www.linuxtv.org/wiki/index.php/Gspca) <br/>
 
-You only need to follow the Enabling Wi-Fi section of the article. AP setting is not needed
 
-After all these, you can build the system now.
+
+After all these, you can build the system now. <br/>
 ```
 make
 ```
+<br/>
 ## Test Your Image
-Once done, you can write your image to your SD card, connect keyboard and webcam to your and power it up
+Once done, you can write your image to your SD card, connect keyboard and webcam to your and power it up<br/>
 
-To run the example program
+To run the example program<br/>
 ```
 cd /home
 ./capture
 ```
-An image called cap.png should be created in the /home. To view the image use 
+An image called cap.png should be created in the /home. To view the image use <br/>
 ```
 fbv cap.png
 ```
 
-##
-To find the source code and makefile for it please visit [aesd-cam](https://github.com/chwe3468/cu-ecen-5013-final-project-shared/tree/32a9be5954e85845a56c2677c7edd4f034909aa6/Chutao/aesd-cam
-)
-Optionally, you can enable WiFi on your Rasberry Pi module. Thanks to [this link] (https://blog.crysys.hu/2018/06/enabling-wifi-and-converting-the-raspberry-pi-into-a-wifi-ap/)
-Alteranatively you can capture and view image with 
+Alteranatively you can capture and view image with <br/>
 ```
 fswebcam --save fswebcam_cap.jpeg
 fbv fswebcam_cap.jpeg
 ```
+<br/>
+
+## Link to Application Code and Wifi setup
+To find the source code and makefile for it please visit [aesd-cam](https://github.com/chwe3468/cu-ecen-5013-final-project-shared/tree/32a9be5954e85845a56c2677c7edd4f034909aa6/Chutao/aesd-cam) <br/>
+<br/>
+Optionally, you can enable WiFi on your Rasberry Pi module. Thanks to [this link] (https://blog.crysys.hu/2018/06/enabling-wifi-and-converting-the-raspberry-pi-into-a-wifi-ap)<br/>
+You only need to follow the Enabling Wi-Fi section of the article. AP setting is not needed.<br/>
+
