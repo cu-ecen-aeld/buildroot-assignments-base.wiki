@@ -25,7 +25,7 @@ Similar steps as UART.
 
 **Step 3:**
 
-* Go into buildroot directory and run the following commands in order:
+Go into buildroot directory and run the following commands in order:
 
 * make linux-dirclean
 
