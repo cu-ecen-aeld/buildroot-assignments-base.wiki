@@ -18,7 +18,7 @@ Ubuntu 16.04 or +
 
 ### Repository setup
 ```
-git clone https://github.com/cu-ecen-5013/buildroot-assignments-base
+git clone https://github.com/chwe3468/buildroot-assignments-base
 cd buildroot-assignments-base
 git checkout hw-rpi-br-opencv-2020.02
 ```
