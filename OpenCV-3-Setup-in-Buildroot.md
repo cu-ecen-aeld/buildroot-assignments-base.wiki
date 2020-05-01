@@ -21,7 +21,7 @@ Ubuntu 16.04 or +
 git clone https://github.com/chwe3468/buildroot-assignments-base
 cd buildroot-assignments-base
 git checkout hw-rpi-br-opencv-2020.02
-```
+```         
 * If you are using the platform and camera specified above. Please use the instruction below:
 1. Run build.sh the first time to git clone buildroot submodule and to import aesd_rpi_defconfig to buildroot
 2. Run build.sh the second time to build buildroot image
