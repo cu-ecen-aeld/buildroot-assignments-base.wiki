@@ -6,7 +6,8 @@ See the pull request at:
 &nbsp;&nbsp;https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/19  
 
 # DTS patch
-[TI Pin Mux Tool](http://www.ti.com/tool/PINMUXTOOL)  
+[TI Pin Mux Tool](http://www.ti.com/tool/PINMUXTOOL)
+[TI Pin Mux Tool - Training Video](https://training.ti.com/pinmux-v4-cloud)  
 [Example DTS Patch](https://github.com/MohitRane8/buildroot-assignments-base/blob/hw-beaglebone-black-uart/base_external/patches/linux/0001-Added-UART-1-4-and-5-support-for-BeagleBone-Black.patch)  
 [CAN DTS Example](http://www.embedded-things.com/bbb/enable-canbus-on-the-beaglebone-black/)  
 The patch enables can0 and can1.  
