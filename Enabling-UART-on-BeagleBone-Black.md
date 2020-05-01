@@ -18,7 +18,8 @@ Similar steps should work for enabling SPI(it has not been tested).
 
 ### **Step 3:**
 
-* Create a directory `linux` in `base_external/patches` and place [this patch](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-beaglebone-black-uart/base_external/patches/linux/0001-Added-UART-1-4-and-5-support-for-BeagleBone-Black.patch) in it.
+Create a directory `linux` in `base_external/patches'
+* For adding UART support, place [this patch](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-beaglebone-black-uart/base_external/patches/linux/0001-Added-UART-1-4-and-5-support-for-BeagleBone-Black.patch) in it.
 * For adding I2C-1 support, place [this patch](https://github.com/cu-ecen-5013/final-project-madhukararora/blob/master/base_external/patches/linux/i2c1.patch) in the same directory.
 
 
