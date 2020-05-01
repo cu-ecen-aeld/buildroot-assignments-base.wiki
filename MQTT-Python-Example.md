@@ -81,11 +81,12 @@ Please follow below-mentioned steps to set up this MQTT python example on your B
         
          A. git clone https://github.com/Sankalppund/buildroot-assignments-base
          B. git checkout hw-rpi-mqtt-python-br-2019.05
-         C. run ./build.sh
-         D. run ./save_config.sh
-         E. check if all the required packages are mentioned in the implementation step above are present in 
+         C. run ./build.sh 
+         D. run ./build.sh again for a successful build of packages.
+         E. run ./save_config.sh
+         F. check if all the required packages are mentioned in the implementation step above are present in 
             /base_external/configs/aesd_rpi_defconfig. if not, then follow the implementation steps.
-         F. After a successful build, follow steps from 6 to 11 mentioned in the implementation steps.
+         G. After a successful build, follow steps from 6 to 11 mentioned in the implementation steps.
          
 **Note:** (You need to have Network connectivity for example through Wi-Fi or Ethernet in order to test this example)
          
