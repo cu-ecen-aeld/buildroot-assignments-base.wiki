@@ -23,7 +23,7 @@ cd buildroot-assignments-base
 git checkout hw-rpi-br-opencv-2020.02
 ```         
 * If you are using the platform and camera specified above. Please use the instruction below:
-1. Go to [Linux-menuconfig: Camera Driver](#Linux-menuconfig:-Camera-Driver) section to make changes to linux kernel configuration.
+1. Go to [Linux-menuconfig: Camera Driver](#linux-menuconfig-camera-driver) section to make changes to linux kernel configuration.
 2. Run build.sh the first time to git clone buildroot submodule and to import aesd_rpi_defconfig to buildroot
 3. Run build.sh the second time to build buildroot image
 4. Go straight to [Test Your Image](#Test-Your-Image) section. <br/>
