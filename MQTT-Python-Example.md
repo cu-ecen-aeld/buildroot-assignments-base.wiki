@@ -12,6 +12,14 @@ Paho is an [Eclipse Foundation](https://www.eclipse.org/paho/) project.
 
 You can learn more about the Python paho-mqtt library here : [Paho Mqtt](https://pypi.org/project/paho-mqtt/)
 
+# Target Build System
+
+Buildroot release is implemented as bring-up tool in order to manage kernel, toolchain and packages for this project.
+
+# Hardware Platform
+
+**Raspberry Pi 3B+** has been chosen as target hardware platform for the demo of this MQTT python example.
+
 # Implementation Steps:
 
 1. This working example of MQTT Server/Client needs python2.7 or above setup on Buildroot.
