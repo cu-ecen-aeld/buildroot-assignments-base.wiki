@@ -34,12 +34,11 @@ cd ..
 3. Run build.sh the second time to build buildroot image
 4. Go straight to **Test Your Image** section. <br/>
 * If plan to use other platform or hardware, please follow the instruction below. <br/>
-
+1. Run the following command remove current aesd_rpi_defconfig(so that you can set up you own from scratch)
 ```
 rm base_external/configs/aesd_rpi_defconfig
 ```
-
-Right now you should have a basic repository set up with base_external folder
+2. Go to **Buildroot Setup** Section to start configuring your own buildroot
 
 ### Buildroot Setup
 #### Basic Buildroot Setup
