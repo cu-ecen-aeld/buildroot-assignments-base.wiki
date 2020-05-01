@@ -71,14 +71,27 @@ You can learn more about the Python paho-mqtt library here : [Paho Mqtt](https:/
 10. Once the connection is established between client and server, the server will show **connection established with code 0**, and the client will ask for the data you want to send to the server-side.
 
 
-11. In this way, you can establish communication between client and server using python paho-mqtt and same can be modified as per your application. The working demo is given below In demo section.
+11. In this way, you can establish communication between client and server using python paho-mqtt and the same can be modified as per your application. The working demo is given below In the demo section.
 
 12.  [WiFi Setup on Buildroot](https://github.com/cu-ecen-5013/buildroot-assignments-base/wiki/Wifi-Configuration).
 
+# Steps to set up MQTT python example on your Buildroot.
 
+Please follow below-mentioned steps to set up this MQTT python example on your Buildroot. 
+        
+         A. git clone https://github.com/Sankalppund/buildroot-assignments-base
+         B. git checkout hw-rpi-mqtt-python-br-2019.05
+         C. run ./build.sh
+         D. run ./save_config.sh
+         E. check if all the required packages are mentioned in the implementation step above are present in 
+            /base_external/configs/aesd_rpi_defconfig. if not, then follow the implementation steps.
+         F. After a successful build, follow steps from 6 to 11 mentioned in the implementation steps.
+         
+**Note:** (You need to have Network connectivity for example through Wi-Fi or Ethernet in order to test this example)
+         
 # Demo
 
-The Connection between Client and Server is established and data from client-side has been sent to server-side.
+The Connection between Client and Server is established and data from the client-side has been sent to the server-side.
 
 ![](https://github.com/cu-ecen-5013/final-project-Sankalppund/blob/master/AESD%20Project%20Images/Capture3.JPG)
 
