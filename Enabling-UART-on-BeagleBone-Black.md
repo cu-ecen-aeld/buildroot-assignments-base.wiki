@@ -9,7 +9,7 @@ Similar steps should work for enabling SPI(it has not been tested).
 ### **Step 1:**
 
 * Create a directory `patches` in `base_external` directory.
-* Modify your buildroot configuration to set `BR2_GLOBAL_PATCH_DIR` to  `../base_external/patches` directory. (References for adding project specific patches: [#1](https://buildroot.org/downloads/manual/manual.html#customize-patches) and [#2](https://stackoverflow.com/questions/6382986/how-to-apply-patches-to-a-package-in-buildroot/44340608#44340608).)
+* Modify your buildroot configuration with the command `make menuconfig` in buildroot directory to set `BR2_GLOBAL_PATCH_DIR` to  `../base_external/patches` directory. (References for adding project specific patches: [#1](https://buildroot.org/downloads/manual/manual.html#customize-patches) and [#2](https://stackoverflow.com/questions/6382986/how-to-apply-patches-to-a-package-in-buildroot/44340608#44340608).)
 * Save configuration using `save_config.sh` present in project root directory.
 
 ### **Step 2:**
