@@ -14,7 +14,7 @@ You can learn more about the Python paho-mqtt library here : [Paho Mqtt](https:/
 
 # Target Build System
 
-Buildroot release is implemented as bring-up tool in order to manage kernel, toolchain and packages for this project.
+Buildroot version 2019.05.x is used as a bring-up tool in order to manage kernel, toolchain and packages for this project.
 
 # Hardware Platform
 
