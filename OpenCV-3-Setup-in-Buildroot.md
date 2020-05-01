@@ -15,17 +15,29 @@ This is a guide to setup OpenCV 3 on Raspberry Pi 4, but also can be generalize 
 Ubuntu 16.04 or +
 
 ## Setup Instruction
-If you are using the platform and camera specified above, you can just clone the repository and go straight to **Test Your Image** section. <br/>
-If plan to use other platform or hardware, please follow the instruction below. <br/>
+
 ### Repository setup
 ```
 git clone https://github.com/cu-ecen-5013/buildroot-assignments-base
 cd buildroot-assignments-base
 git checkout hw-rpi-br-opencv-2020.02
-rm -r buildroot
+```
+* If you are using the platform and camera specified above. Please use the instruction below:
+1. Run the following command to install Buildroot and use 2020.02 branch
+```
+git clone git://git.buildroot.net/buildroot
+cd buildroot
+checkout 2020.02
+cd ..
+```
+2. Run build.sh the first time to import aesd_rpi_defconfig
+3. Run build.sh the second time to build buildroot image
+4. Go straight to **Test Your Image** section. <br/>
+* If plan to use other platform or hardware, please follow the instruction below. <br/>
+
+```
 rm base_external/configs/aesd_rpi_defconfig
 ```
-
 
 Right now you should have a basic repository set up with base_external folder
 
