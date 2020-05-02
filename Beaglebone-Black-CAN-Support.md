@@ -41,7 +41,14 @@ base_external/rootfs_overlay_beaglebone
 &nbsp;&nbsp;sbin/can_load  
 &nbsp;&nbsp;sbin/can_unload  
 
-# How to use to CAN tools to verify bus operation  
+# How to use to CAN tools to verify individual CAN port operation 
+This test does not require anything to be connected to the CAN port.  
+  
+Put the CAN port in loopback mode:  
+_ifconfig can1 down_  
+_ip link set can1 type can loopback on_  
+_ifconfig can1 up_  
+  
 In one terminal run candump to receive data:  
 _candump can1_  
   
@@ -49,7 +56,16 @@ In another terminal run cansend to transmit data:
 _cansend can1 01F#1122334455667788_  
 
 Show can port settings:  
-_ip --detail link show can0_  
+_ip --detail link show can1_  
 
 Show can port status:  
-_ifconfig can0_  
+_ifconfig can1_  
+
+# How to use to CAN tools to verify CAN bus operation    
+This test requires both CAN ports be connected together via CAN transceivers.  
+  
+In one terminal run candump to receive data:  
+_candump can1_  
+  
+In another terminal run cansend to transmit data:  
+_cansend can0 01F#1122334455667788_  
