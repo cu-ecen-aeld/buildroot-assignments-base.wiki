@@ -41,6 +41,25 @@ base_external/rootfs_overlay_beaglebone
 &nbsp;&nbsp;sbin/can_load  
 &nbsp;&nbsp;sbin/can_unload  
 
+# Verify Devices are present in kernel
+The CAN port memory mapped registers are located here:  
+&nbsp;&nbsp;can0 - 0x481CC000  
+&nbsp;&nbsp;can1 - 0x481D0000  
+  
+On the target, the CAN devices are listed in:  
+/sys/devices/platform/ocp  
+&nbsp;&nbsp;481cc000.can  
+&nbsp;&nbsp;481d0000.can  
+  
+Verify CAN pin mux settings:  
+&nbsp;&nbsp;devmem 0x44E10978 - CAN0 TX  
+&nbsp;&nbsp;devmem 0x44E1097C - CAN0 RX  
+&nbsp;&nbsp;devmem 0x44E10980 - CAN1 TX  
+&nbsp;&nbsp;devmem 0x44E10984 - CAN1 RX  
+  
+The kernel modules are in:  
+&nbsp;&nbsp;/sys/module/can/lib/modules/4.14.40/kernel/drivers/net/can/c_can  
+  
 # How to use to CAN tools to verify individual CAN port operation 
 This test does not require anything to be connected to the CAN port.  
   
