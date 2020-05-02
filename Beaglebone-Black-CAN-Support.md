@@ -62,7 +62,7 @@ Show can port status:
 _ifconfig can1_  
 
 # How to use to CAN tools to verify CAN bus operation    
-This test requires both CAN ports be connected together via CAN transceivers.  
+This test requires both CAN ports be connected together via CAN transceivers as shown in the diagram above.  
   
 In one terminal run candump to receive data:  
 _candump can1_  
