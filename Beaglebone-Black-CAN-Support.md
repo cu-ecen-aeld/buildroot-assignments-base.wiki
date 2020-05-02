@@ -4,7 +4,7 @@
 Acronyms  
 BBB - Beagle Bone Black Development Board  
 CAN - Controller Area Network  
-DTS - Device Tree Source
+DTS - Device Tree Source  
 OS - Operating System  
 
 Tested on Buildroot release 2019.05  
