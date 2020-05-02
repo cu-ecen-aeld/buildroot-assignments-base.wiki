@@ -33,24 +33,7 @@ _Target packages -> Networking applications -> iproute2_
 # CAN bus diagram for connecting the ports   
 ![CAN Bus](https://github.com/cu-ecen-5013/final-project-rmuchmore/blob/master/BBB_CAN_BUS.jpg)   
   
-# Scripts for bringing up the interface at boot
-Mastering Embedded Linux Programming - Buildroot init scripts
-base_external/rootfs_overlay_beaglebone  
-&nbsp;&nbsp;etc/init.d/S39canmodules  
-&nbsp;&nbsp;etc/network/interface - added can0 and can1  
-&nbsp;&nbsp;sbin/can_load  
-&nbsp;&nbsp;sbin/can_unload  
-
-Kernel messages at boot:  
-Starting can  
-[    2.880626] can: controller area network core (rev 20170425 abi 9)  
-[    2.887615] NET: Registered protocol family 29  
-[    2.906246] can: raw protocol (rev 20170425)  
-[    2.931092] CAN device driver interface  
-[    2.965653] c_can_platform 481cc000.can: c_can_platform device registered (regs=fa1cc000, irq=36)  
-[    2.977425] c_can_platform 481d0000.can: c_can_platform device registered (regs=fa1d0000, irq=37)  
-  
-# Verify Devices are present in kernel
+# Verify Devices are present in OS
 The CAN port memory mapped registers are located here:  
 &nbsp;&nbsp;can0 - 0x481CC000  
 &nbsp;&nbsp;can1 - 0x481D0000  
@@ -68,6 +51,23 @@ Verify CAN pin mux settings:
   
 The kernel modules are in:  
 &nbsp;&nbsp;/sys/module/can/lib/modules/4.14.40/kernel/drivers/net/can/c_can  
+  
+# Scripts for bringing up the interface at boot
+Mastering Embedded Linux Programming - Buildroot init scripts
+base_external/rootfs_overlay_beaglebone  
+&nbsp;&nbsp;etc/init.d/S39canmodules  
+&nbsp;&nbsp;etc/network/interface - added can0 and can1  
+&nbsp;&nbsp;sbin/can_load  
+&nbsp;&nbsp;sbin/can_unload  
+
+Kernel messages at boot:  
+Starting can  
+[    2.880626] can: controller area network core (rev 20170425 abi 9)  
+[    2.887615] NET: Registered protocol family 29  
+[    2.906246] can: raw protocol (rev 20170425)  
+[    2.931092] CAN device driver interface  
+[    2.965653] c_can_platform 481cc000.can: c_can_platform device registered (regs=fa1cc000, irq=36)  
+[    2.977425] c_can_platform 481d0000.can: c_can_platform device registered (regs=fa1d0000, irq=37)  
   
 # How to use to CAN tools to verify individual CAN port operation 
 This test does not require anything to be connected to the CAN port.  
