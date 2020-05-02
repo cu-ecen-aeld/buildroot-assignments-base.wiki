@@ -75,7 +75,7 @@ Starting can
 [    2.977425] c_can_platform 481d0000.can: c_can_platform device registered (regs=fa1d0000, irq=37)  
   
 # How to use to CAN tools to verify individual CAN port operation 
-This test does not require anything to be connected to the CAN port.  
+This test does not require anything to be connected to the CAN port.  The CAN TX pin does transmit data.  The CAN TX pin can be viewed on an oscilloscope to verify operation.   
   
 Put the CAN port in loopback mode:  
 _ifconfig can1 down_  
