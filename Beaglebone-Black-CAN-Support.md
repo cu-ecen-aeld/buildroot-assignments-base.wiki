@@ -16,7 +16,7 @@ See the pull request at:
 [TI Pin Mux Tool - Training Video](https://training.ti.com/pinmux-v4-cloud)  
 [Example DTS Patch](https://github.com/MohitRane8/buildroot-assignments-base/blob/hw-beaglebone-black-uart/base_external/patches/linux/0001-Added-UART-1-4-and-5-support-for-BeagleBone-Black.patch)  
 [CAN DTS Example](http://www.embedded-things.com/bbb/enable-canbus-on-the-beaglebone-black/)  
-The TI Pin Mux Tool was used to generate reference pin mappings for the CAN ports.  The pins that were mapped for the CAN ports were chosen because the pins were routed to the P9 header on the BBB.  The tool generates a .dtsi file.  The pin mappings from the file were then incorporated into the BBB file:  
+The TI Pin Mux Tool was used to generate reference pin mappings for the CAN ports.  The pins that were mapped for the CAN ports were chosen because the pins were routed to the P9 header on the BBB.  The tool generated a .dtsi file.  The pin mappings from the file were then incorporated into the BBB file:  
 &nbsp;&nbsp;am335x-bone-common.dtsi  
   
 The patch was generated from a diff of the changes with and without the CAN port pin mappings.  The patch includes disabling the I2C2 port because it overlaps with can0.  The patch enables can0 and can1.  
