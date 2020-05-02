@@ -36,7 +36,7 @@ _Networking support -> CAN bus subsystem support -> CAN Device Drivers -> Bosch 
 _make menuconfig_  
 _Target packages -> Networking applications -> can-utils_  
   
-The ip application is a link to busybox.  This version of ip does not set the can interface bitrate correctly.  Need to use a different ip application.  Add iproute2 to the build.  
+The ip application is a link to busybox.  This version of ip does not set the CAN interface bitrate correctly.  A different ip application is available in iproute2 that works with the CAN interface.  Add the iproute2 to the build.  
 _make menuconfig_  
 _Target packages -> Networking applications -> iproute2_  
 
