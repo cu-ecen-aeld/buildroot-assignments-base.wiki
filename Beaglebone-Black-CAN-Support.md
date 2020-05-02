@@ -1,6 +1,11 @@
 [CAN Bus Info](https://en.wikipedia.org/wiki/CAN_bus)  
 [Standard Data Frame](http://rs232-rs485.blogspot.com/2009/11/can-bus-message-frames-standard-data.html)
 
+Acronyms  
+CAN - Controller Area Network  
+DTS - Device Tree Source
+OS - Operating System  
+
 Tested on Buildroot release 2019.05  
 See the pull request at:  
 &nbsp;&nbsp;https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/19  
@@ -17,12 +22,12 @@ _make menuconfig_
 _Build options -> global patch directories ../base_external/patches_  
 Note: There is a conflict with can0 and i2c2, so i2c2 pins are disabled.
   
-# CAN driver includes in the kernel 
+# CAN driver included in the kernel 
 [TI CAN Driver Guide](https://processors.wiki.ti.com/index.php/AM335X_DCAN_Driver_Guide#Files )  
 _make linux-menuconfig_  
 _Networking support -> CAN bus subsystem support -> CAN Device Drivers -> Bosch C_CAN/D_CAN devices -> Generic Platform Bus based C_CAN/D_CAN_  
   
-# CAN tool includes in the kernel  
+# CAN tool included in the kernel  
 _make menuconfig_  
 _Target packages -> Networking applications -> can-utils_  
   
