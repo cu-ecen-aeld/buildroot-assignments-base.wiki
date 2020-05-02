@@ -20,7 +20,8 @@ The TI Pin Mux Tool was used to generate reference pin mappings for the CAN port
 &nbsp;&nbsp;am335x-bone-common.dtsi  
   
 The patch was generated from a diff of the changes with and without the CAN port pin mappings.  The patch includes disabling the I2C2 port because it overlaps with can0.  The patch enables can0 and can1.  
-base_external/patches/0001-am335x-bone-common.dtsi.patch  
+&nbsp;&nbsp;base_external/patches/0001-am335x-bone-common.dtsi.patch  
+  
 Add the patches directory to the global patch directories.  Use a space to separate directories.  
 _make menuconfig_  
 _Build options -> global patch directories ../base_external/patches_  
