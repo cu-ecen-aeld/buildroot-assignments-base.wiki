@@ -41,6 +41,15 @@ base_external/rootfs_overlay_beaglebone
 &nbsp;&nbsp;sbin/can_load  
 &nbsp;&nbsp;sbin/can_unload  
 
+Kernel messages at boot:  
+Starting can  
+[    2.880626] can: controller area network core (rev 20170425 abi 9)  
+[    2.887615] NET: Registered protocol family 29  
+[    2.906246] can: raw protocol (rev 20170425)  
+[    2.931092] CAN device driver interface  
+[    2.965653] c_can_platform 481cc000.can: c_can_platform device registered (regs=fa1cc000, irq=36)  
+[    2.977425] c_can_platform 481d0000.can: c_can_platform device registered (regs=fa1d0000, irq=37)  
+  
 # Verify Devices are present in kernel
 The CAN port memory mapped registers are located here:  
 &nbsp;&nbsp;can0 - 0x481CC000  
