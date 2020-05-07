@@ -52,6 +52,8 @@ The final ifconfig and iwconfig results should be as below and you should be abl
 
 # REFERENCE LINKS
 
+Please refer to the below mentioned links as referenced while building this page :
+
 [https://blog.crysys.hu](https://blog.crysys.hu/2018/06/enabling-wifi-and-converting-the-raspberry-pi-into-a-wifi-ap/)
 
 [https://www.raspberrypi.org](https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md)
