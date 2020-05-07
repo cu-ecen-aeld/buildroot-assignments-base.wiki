@@ -50,4 +50,9 @@ The final ifconfig and iwconfig results should be as below and you should be abl
 
 ![ping](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/d2f99490983320d1300ec6cea1ac0d5c6aa39d80/Images/20200423_001910.jpg)
 
+# REFERENCE LINKS
+
+[https://blog.crysys.hu](https://blog.crysys.hu/2018/06/enabling-wifi-and-converting-the-raspberry-pi-into-a-wifi-ap/)
+
+[https://www.raspberrypi.org](https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md)
 
