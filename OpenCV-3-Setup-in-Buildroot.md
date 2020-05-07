@@ -131,7 +131,7 @@ make linux-menuconfig
 ```
 This should be a long process, make sure you have internet connection on your ubuntu machine.  <br/>
 
-The following tweak is required for Logitech’s UVC camera so far as I know. If you are going to use other camera from different vendor. Please enable corresponding field.(or you can just enable all of them and have a larger image) <br/>
+The following tweak is required for Logitech’s [UVC](https://www.kernel.org/doc/html/latest/media/v4l-drivers/uvcvideo.html) camera so far as I know. If you are going to use other camera from different vendor. Please enable your corresponding driver in linux-menuconfig. You can find your driver in [this link](https://www.kernel.org/doc/html/latest/media/v4l-drivers/cardlist.html), and look for the driver same USB ID. (or you can just enable all of them and have a larger image) <br/>
 Once done go to <br/>
 `Device Driver -> Multimedia support ` <br/>
 Change the <M> to <*> by using space on your keyboard <br/>
