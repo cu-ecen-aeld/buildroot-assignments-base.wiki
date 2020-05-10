@@ -155,11 +155,16 @@ The post-image.sh script is also present in the base_external directory, so we n
  -> Add arguments `--add-pi3-miniuart-bt-overlay --add-I2C` under _**Extra arguments passed to custom scripts**_.  
     _NOTE_: `--add-pi3-miniuart-bt-overlay` should already be present.  
 
-It should look like the image as shown below:
+It should look like the image as shown below:  
   
- ![](https://github.com/srinath-95/buildroot-assignments-base/blob/master/images/2.jpg)  
+![](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-i2c-post-image/screenshots/i2c_make_menuconfig.PNG)  
+  
+Run `save_config.sh` to save the changes made above in `base_external/configs/aesd_rpi_defconfig`.  
+It should have the fields as shown in the image below:  
 
-Making the above changes and running build.sh will change the file at `/output/images/rpi-firmware/config.txt` to include `dtparam=i2c_arm=on`   
+![](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-i2c-post-image/screenshots/i2c_defconfig.PNG)  
+
+Making the above changes and running `build.sh` will change the file at `/output/images/rpi-firmware/config.txt` to include `dtparam=i2c_arm=on`   
 Verify the change in this file after running build.sh, this will make sure that i2c driver is included in /dev.
 
 ### Enable I2C using overlay:
