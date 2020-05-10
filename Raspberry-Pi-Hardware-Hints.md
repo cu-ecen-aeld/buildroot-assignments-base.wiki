@@ -65,8 +65,9 @@ You should make module loading automatic as a part of your custom software start
 ### Enable SPI using post-image.sh
 Here is the [pull request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/9)
 
- Include the post_image.sh script in the base_external and add the below code snippet to the post-image.sh inside the case  
- structure. 
+After running your build.sh once, you would see that a post-image.sh script would be located at `buildroot/board/raspberrypi3/post-image.sh`
+Copy the post-image.sh script inside the base_external folder. The post-image.sh script should only consists of the below code snippet inside the case structure. Remove all the other switch cases. Do not delete the post-image.sh script at `buildroot/board/raspberrypi3/post-image.sh`.  
+Your post-image.sh script inside the base_external directory should look like [this](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-spi-post-image/base_external/post-image.sh).
 
 ```
 
@@ -81,24 +82,33 @@ __EOF__
 		;;
 ```
 
+**OR**
 
- Since the post-image.sh is present in the base_external directory, we need to include them in the menuconfig as 
- customized script, shown as below
- Go to buildroot folder -> make menuconfig -> System configuration and add the below
+Include the [post-image.sh script](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-spi-post-image/base_external/post-image.sh) in the base_external folder or create a post-image.sh script in the base_external folder which has the exact contents of [this script](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-spi-post-image/base_external/post-image.sh).
+
+
+The post-image.sh script is also present in the base_external directory, so we need to include it in menuconfig as a customized script, as shown below:   
+ -> Go to buildroot folder   
+ -> type `make menuconfig` on the terminal from the current directory  
+ -> Move into **_System configuration_**  
+ -> Add the path for post-image.sh relative to buildroot directory i.e `../base_external/post-image.sh` under **_custom scripts to run after creating filesystem images_**.  
+ -> Add arguments `--add-pi3-miniuart-bt-overlay --add-SPI` under _**Extra arguments passed to custom scripts**_.  
+
+It should look like the image as shown below:
+
+  ![](https://github.com/srinath-95/buildroot-assignments-base/blob/master/images/4.jpg)   
   
-  ![](https://github.com/srinath-95/buildroot-assignments-base/blob/master/images/4.jpg)
- Adding the above and running build.sh will change the file in /output/images/rpi-firmware/config.txt to include 
+
+Making the above changes and then running build.sh will change the file in /output/images/rpi-firmware/config.txt to include 
  dtparam=spi=on
- Check the change in this file after running build.sh, this will make sure that SPI driver is included in /dev.
+Verify the change in this file after running build.sh, this will make sure that SPI driver is included in /dev.
 
 ### Enable SPI using overlay:
 Here is the [pull request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/7)
 
- We are going to configure the SPI module as a overlay, where we copy the rpi-firmware folder from buildroot/package and 
- add it as a overlay. Change the contig.txt to include dtparam=spi=on and run build.sh. 
- You should see the change in /output/images/rpi-firmware/config.txt which would include dtparam=spi=on.
- If you can see the above change in config.txt then try copying the config.txt to base_external ( with dtparam=spi=on), 
- and build
+We are going to configure the SPI module as an overlay, where we copy the rpi-firmware folder from buildroot/package and add it as a overlay. Change the config.txt to include dtparam=spi=on and run build.sh.  
+You should see the change in /output/images/rpi-firmware/config.txt which would include dtparam=spi=on.  
+If you can see the above change in config.txt then try copying the config.txt to base_external ( with dtparam=spi=on), and build
 
 
 ## I2C
