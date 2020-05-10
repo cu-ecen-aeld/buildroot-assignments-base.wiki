@@ -151,20 +151,24 @@ Include the [post-image.sh script](https://github.com/cu-ecen-5013/buildroot-ass
 
 
 The post-image.sh script is also present in the base_external directory, so we need to include it in menuconfig as a customized script, as shown below:   
- -> Go to buildroot folder   
- -> type `make menuconfig` on the terminal from the current directory  
- -> Move into **_System configuration_**  
- -> Add the path for post-image.sh relative to buildroot directory i.e `board/raspberrypi3/post-image.sh ../base_external/post-image.sh` under **_custom scripts to run after creating filesystem images_**.  
+ *  Go to buildroot folder   
+ *  type `make menuconfig` on the terminal from the current directory  
+ *  Move into **_System configuration_**  
+ *  Add the path for post-image.sh relative to buildroot directory i.e `board/raspberrypi3/post-image.sh ../base_external/post-image.sh` under **_custom scripts to run after creating filesystem images_**.  
     _NOTE_: `board/raspberrypi3/post-image.sh` should already be present.  
- -> Add arguments `--add-pi3-miniuart-bt-overlay --add-I2C` under _**Extra arguments passed to custom scripts**_.  
+ *  Add arguments `--add-pi3-miniuart-bt-overlay --add-I2C` under _**Extra arguments passed to custom scripts**_.  
     _NOTE_: `--add-pi3-miniuart-bt-overlay` should already be present. Do not delete the argument `--add-pi3-miniuart-bt-overlay`. Deleting it would lead to a non-working USB keyboard.
 
 It should look like the image as shown below:  
   
 ![](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-i2c-post-image/screenshots/i2c_make_menuconfig.PNG)  
+   
+ *  In addition to the above modifications, some additional packages needs to be added for I2C:  
+ *  Move into **_Target Packges_** -> then enable `Show packages that are also provided by busybox`  
+ *  Move into **_Target Packges_** -> **_Hardware Handling_** -> then enable `i2c-tools`  
   
 Run `save_config.sh` to save the changes made above in `base_external/configs/aesd_rpi_defconfig`.  
-It should have the fields as shown in the image below:  
+It should have the fields as shown in the image below in addition to `BR2_PACKAGE_BUSYBOX_SHOW_OTHERS=y` and `BR2_PACKAGE_I2C_TOOLS=y`:  
 
 ![](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-i2c-post-image/screenshots/i2c_defconfig.PNG)  
 
