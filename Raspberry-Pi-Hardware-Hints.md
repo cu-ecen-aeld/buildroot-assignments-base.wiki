@@ -91,8 +91,10 @@ The post-image.sh script is also present in the base_external directory, so we n
  -> Go to buildroot folder   
  -> type `make menuconfig` on the terminal from the current directory  
  -> Move into **_System configuration_**  
- -> Add the path for post-image.sh relative to buildroot directory i.e `../base_external/post-image.sh` under **_custom scripts to run after creating filesystem images_**.  
+ -> Add the path for post-image.sh relative to buildroot directory i.e `board/raspberrypi3/post-image.sh ../base_external/post-image.sh` under **_custom scripts to run after creating filesystem images_**.  
+    _NOTE_: `board/raspberrypi3/post-image.sh` should already be present.
  -> Add arguments `--add-pi3-miniuart-bt-overlay --add-SPI` under _**Extra arguments passed to custom scripts**_.  
+    _NOTE_: `--add-pi3-miniuart-bt-overlay` should already be present.  
 
 It should look like the image as shown below:
 
