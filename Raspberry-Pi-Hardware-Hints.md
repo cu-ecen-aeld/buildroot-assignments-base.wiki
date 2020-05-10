@@ -98,10 +98,15 @@ The post-image.sh script is also present in the base_external directory, so we n
 
 It should look like the image as shown below:
 
-  ![](https://github.com/srinath-95/buildroot-assignments-base/blob/master/images/4.jpg)   
+![](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-spi-post-image/screenshots/spi_make_menuconfig.PNG)
   
+Run `save_config.sh` to save the changes made above in `base_external/configs/aesd_rpi_defconfig`.  
+Verify the above changes by checking the file `aesd_rpi_defconfig` in `base_external/configs` folder.  
+It should have the fields as shown in the image below:  
 
-Making the above changes and then running build.sh will change the file at `/output/images/rpi-firmware/config.txt` to include `dtparam=spi=on`   
+![](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-spi-post-image/screenshots/spi_defconfig.PNG)  
+
+Making the above changes and then running `build.sh` will change the file at `/output/images/rpi-firmware/config.txt` to include `dtparam=spi=on`   
 Verify the change in this file after running build.sh, this will make sure that SPI driver is included in /dev.
 
 ### Enable SPI using overlay:
