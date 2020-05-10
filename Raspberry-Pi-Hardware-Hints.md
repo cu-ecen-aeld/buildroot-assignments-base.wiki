@@ -94,7 +94,7 @@ The post-image.sh script is also present in the base_external directory, so we n
  -> Add the path for post-image.sh relative to buildroot directory i.e `board/raspberrypi3/post-image.sh ../base_external/post-image.sh` under **_custom scripts to run after creating filesystem images_**.  
     _NOTE_: `board/raspberrypi3/post-image.sh` should already be present.  
  -> Add arguments `--add-pi3-miniuart-bt-overlay --add-SPI` under _**Extra arguments passed to custom scripts**_.  
-    _NOTE_: `--add-pi3-miniuart-bt-overlay` should already be present.  
+    _NOTE_: `--add-pi3-miniuart-bt-overlay` should already be present. Do not delete the argument `--add-pi3-miniuart-bt-overlay`. Deleting it would lead to a non-working USB keyboard.
 
 It should look like the image as shown below:
 
@@ -153,7 +153,7 @@ The post-image.sh script is also present in the base_external directory, so we n
  -> Add the path for post-image.sh relative to buildroot directory i.e `board/raspberrypi3/post-image.sh ../base_external/post-image.sh` under **_custom scripts to run after creating filesystem images_**.  
     _NOTE_: `board/raspberrypi3/post-image.sh` should already be present.  
  -> Add arguments `--add-pi3-miniuart-bt-overlay --add-I2C` under _**Extra arguments passed to custom scripts**_.  
-    _NOTE_: `--add-pi3-miniuart-bt-overlay` should already be present.  
+    _NOTE_: `--add-pi3-miniuart-bt-overlay` should already be present. Do not delete the argument `--add-pi3-miniuart-bt-overlay`. Deleting it would lead to a non-working USB keyboard.
 
 It should look like the image as shown below:  
   
