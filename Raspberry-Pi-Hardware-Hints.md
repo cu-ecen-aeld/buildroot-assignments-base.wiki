@@ -111,7 +111,15 @@ It should have the fields as shown in the image below in addition to `BR2_PACKAG
 ![](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-spi-post-image/screenshots/spi_defconfig.PNG)  
 
 Making the above changes and then running `build.sh` will change the file at `/output/images/rpi-firmware/config.txt` to include `dtparam=spi=on`   
-Verify the change in this file after running build.sh, this will make sure that SPI driver is included in /dev.
+Verify the change in this file after running build.sh, this will make sure that SPI driver is included in /dev.  
+  
+After successful build, flash _**sdcard.img**_ found at `buildroot/output/images` and insert into the RPI.  
+On the console enter:  
+```  
+modprobe spi-bcm2835  
+modprobe spidev  
+```  
+to insert the modules. Other way round would be to create a [startup script](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-spi-post-image/base_external/rootfs_overlay/etc/init.d/S99lddmodules) to insert the required modules at boot up.  
 
 ### Enable SPI using overlay:
 Here is the [pull request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/7)
@@ -173,7 +181,15 @@ It should have the fields as shown in the image below in addition to `BR2_PACKAG
 ![](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-i2c-post-image/screenshots/i2c_defconfig.PNG)  
 
 Making the above changes and running `build.sh` will change the file at `/output/images/rpi-firmware/config.txt` to include `dtparam=i2c_arm=on`   
-Verify the change in this file after running build.sh, this will make sure that i2c driver is included in /dev.
+Verify the change in this file after running build.sh, this will make sure that i2c driver is included in /dev.  
+  
+After successful build, flash _**sdcard.img**_ found at `buildroot/output/images` and insert into the RPI.  
+On the console enter:  
+```  
+modprobe i2c-bcm2835  
+modprobe i2c-dev  
+```  
+to insert the modules. Other way round would be to create a [startup script](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-i2c-post-image/base_external/rootfs_overlay/etc/init.d/S99lddmodules) to insert the required modules at boot up.  
 
 ### Enable I2C using overlay:
 
