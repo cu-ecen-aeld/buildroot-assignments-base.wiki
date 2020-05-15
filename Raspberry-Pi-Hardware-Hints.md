@@ -121,13 +121,6 @@ modprobe spidev
 ```  
 to insert the modules. Other way round would be to create a [startup script](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-spi-post-image/base_external/rootfs_overlay/etc/init.d/S99lddmodules) to insert the required modules at boot up.  
 
-### Enable SPI using overlay:
-Here is the [pull request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/7)
-
-We are going to configure the SPI module as an overlay, where we copy the rpi-firmware folder from buildroot/package and add it as a overlay. Change the config.txt to include dtparam=spi=on and run build.sh.  
-You should see the change in /output/images/rpi-firmware/config.txt which would include dtparam=spi=on.  
-If you can see the above change in config.txt then try copying the config.txt to base_external ( with dtparam=spi=on), and build
-
 
 ## I2C
 
@@ -191,15 +184,3 @@ modprobe i2c-dev
 ```  
 to insert the modules. Other way round would be to create a [startup script](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-i2c-post-image/base_external/rootfs_overlay/etc/init.d/S99lddmodules) to insert the required modules at boot up.  
 
-### Enable I2C using overlay:
-
-Here is the [pull request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/6)
-
-
- We are going to configure the I2C module as a overlay, where we copy the rpi-firmware folder from buildroot/package and 
- add it as a overlay. Change the contig.txt to include dtparam=i2c_arm=on
- and run build.sh. 
- You should see the change in /output/images/rpi-firmware/config.txt which would include dtparam=i2c_arm=on.
- If you can see the above change in config.txt then try copying the config.txt to base_external ( with 
- dtparam=i2c_arm=on), 
- and build
