@@ -63,7 +63,7 @@ You should make module loading automatic as a part of your custom software start
 ## SPI
 
 ### Enable SPI using post-image.sh
-Here is the [pull request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/9)
+Here is the [pull request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/21)
 
 After running your build.sh once, you would see that a post-image.sh script would be located at `buildroot/board/raspberrypi3/post-image.sh`
 Copy the post-image.sh script inside the base_external folder. The post-image.sh script should only consists of the below code snippet inside the case structure. Remove all the other switch cases. Do not delete the post-image.sh script at `buildroot/board/raspberrypi3/post-image.sh`.  
@@ -84,7 +84,7 @@ __EOF__
 
 **OR**
 
-Include the [post-image.sh script](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-spi-post-image/base_external/post-image.sh) in the base_external folder or create a post-image.sh script in the base_external folder which has the exact contents of [this script](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-spi-post-image/base_external/post-image.sh).
+Include the [post-image.sh script](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-spi-post-image/base_external/post-image.sh) in the base_external folder or create a post-image.sh script in the base_external folder which has the exact contents of [this script]https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-spi-post-image/base_external/post-image.sh).
 
 
 The post-image.sh script is also present in the base_external directory, so we need to include it in menuconfig as a customized script, as shown below:   
@@ -126,7 +126,7 @@ to insert the modules. Other way round would be to create a [startup script](htt
 
 ### Enable I2C using post_image.sh
 
-Here is the [pull request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/8)
+Here is the [pull request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/22)
 
 After running your build.sh once, you would see that a post-image.sh script would be located at `buildroot/board/raspberrypi3/post-image.sh`
 Copy the post-image.sh script inside the base_external folder. The post-image.sh script should only consists of the below code snippet inside the case structure. Remove all the other switch cases. Do not delete the post-image.sh script at `buildroot/board/raspberrypi3/post-image.sh`.  
