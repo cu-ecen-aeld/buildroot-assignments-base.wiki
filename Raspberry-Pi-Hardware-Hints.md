@@ -84,7 +84,7 @@ __EOF__
 
 **OR**
 
-Include the [post-image.sh script](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-spi-post-image/base_external/post-image.sh) in the base_external folder or create a post-image.sh script in the base_external folder which has the exact contents of [this script]https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-spi-post-image/base_external/post-image.sh).
+Include the [post-image.sh script](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-spi-post-image/base_external/post-image.sh) in the base_external folder or create a post-image.sh script in the base_external folder which has the exact contents of [this script](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-spi-post-image/base_external/post-image.sh).
 
 
 The post-image.sh script is also present in the base_external directory, so we need to include it in menuconfig as a customized script, as shown below:   
