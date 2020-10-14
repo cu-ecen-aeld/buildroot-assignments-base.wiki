@@ -14,4 +14,4 @@ See these pages for hardware support:
 
 Support for installing non-trivial software components in your Buildroot based build.
 
-* Enbling support for [Docker on Buildroot](https://github.com/cu-ecen-5013/buildroot-assignments-base/wiki/Docker-on-Buildroot)
+* Enabling support for [Docker on Buildroot](https://github.com/cu-ecen-5013/buildroot-assignments-base/wiki/Docker-on-Buildroot)
