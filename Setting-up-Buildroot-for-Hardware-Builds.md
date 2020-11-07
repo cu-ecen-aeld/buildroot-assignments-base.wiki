@@ -7,8 +7,10 @@ This page contains common shared steps used to setup a buildroot project to buil
 git remote add buildroot-base https://github.com/cu-ecen-5013/buildroot-assignments-base.git
 git fetch buildroot-base
 git merge buildroot-base/master
+```
 
 If you face merge issues, do a
+```
 git pull buildroot-base master --allow-unrelated-histories
 ```
 to merge in the changes.  If not, you can copy the content of your scripts manually.
