@@ -184,3 +184,4 @@ modprobe i2c-dev
 ```  
 to insert the modules. Other way round would be to create a [startup script](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-i2c-post-image/base_external/rootfs_overlay/etc/init.d/S99lddmodules) to insert the required modules at boot up.  
 
+See wiki page [here.](https://github.com/cu-ecen-5013/final-project-modi-disha/wiki/i2c-troubleshooting) for an overview on i2c troubleshooting steps.
