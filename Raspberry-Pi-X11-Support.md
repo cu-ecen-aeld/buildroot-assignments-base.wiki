@@ -88,5 +88,5 @@ After enabling these and building the system you might have to delete two files 
 1) S40xorgsupport.
 2)S90xdm.
 
-
+At the end the config file in buildroot should see something like this :- https://github.com/cu-ecen-5013/final-project-Maitreyee2095/blob/main/base_external/configs/aesd_rpi_defconfig
 
