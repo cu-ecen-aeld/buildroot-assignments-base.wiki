@@ -1,0 +1,92 @@
+# X-CLIENT REQUIREMENTS:
+
+To add X-client and X-apps to Raspberry pi one needs to follow the following steps:-These steps help you add headless applications that can be accessed from X-Server
+
+* In sshd_config file in /etc/sshd_config you need to enable X11-port forwarding, change X11DisplayOffset to 10 and allow X11 local host
+`#X11Forwarding no`
+`#X11DisplayOffset 10`
+`#X11UseLocalhost yes`
+* To add x-apps,make menuconfig in buildroot and include X-applications from target packages ->graphic libraries->X.org Windows system->X11R7 Applications and include applications like xeyes, xediit, xclock, xterm.
+* Different applications have different dependencies. Xedit and Xterm application need graphic support in X-server for bitmaps. so make sure you include xbitmaps located in target packages ->graphic libraries->X.org Windows system->X11R7 other data.
+
+
+# X-SERVER REQUIREMENTS:
+
+To add X-server to buildroot for raspberry pi one needs to add different packages and include graphic libraries as follows:-
+* make sure you have the latest buildroot which supports x11 packages and protocol
+
+
+Toolchain —>
+* [X] Enable WCHAR support
+* [X] Enable C++ support
+
+
+* To enable X-server add:
+Target Packages —>
+Graphic libraries and applications (graphic/text) —>
+* [X] X.org X Window System —>
+
+X Window System server type  —>
+* [X] X window System server version (1.20.9)
+* [X] Modular X.org
+
+X11 Libraries the default work fine for minimal purpose
+
+You can add any applications you want You can get more infor on what each application does at https://packages.gentoo.org/categories/x11-apps
+
+X11R7 Applications ->
+* [X] bitmap
+* [X] editres
+* [X] rgb
+* [X] sessreg
+* [X] setxkbmap
+* [X] showfont
+* [X] twm
+* [X] xauth
+
+
+X11R7 Drivers ->
+* [X] xf86-input-keyboard
+* [X] xf86-input-mouse
+* [X] xf86-video-cirrus
+* [X] xf86-video-fbdev
+* [X] xf86-video-i28
+* [X] xf86-video-nv
+* [X] xf86-video-vesa
+
+
+
+X11R7 other data ->
+* [X] xbitmaps
+
+To add support for different fonts include package LIBERATION which can be found in 
+
+Target Packages ->fonts, cursors ,icons ,sounds and themes -> LIBERATION(free fonts)
+
+Other important packages to be added are:-
+
+Target Packages ->
+* [X] SDL
+* [X] SDL framebuffer console video driver
+* [X] xterm
+
+
+TO include graphic drivers in kernel  on raspberry pi use
+
+`$ make linux-menuconfig`
+
+Device Drivers ->Graphics support ->Frame buffer support->
+
+* [X]Support for frame buffer devices
+* [X]BCM2708 frame buffer support
+* [X]Solomon SSD1307 frame buffer support
+* [X]Raspberry pi Sense HAT frame buffer
+
+These are really important things that we need for running xserver.
+
+After enabling these and building the system you might have to delete two files from /etc/init.d that would be:-
+1) S40xorgsupport.
+2)S90xdm.
+
+
+
