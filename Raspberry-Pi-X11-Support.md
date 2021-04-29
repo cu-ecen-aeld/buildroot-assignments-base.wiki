@@ -3,7 +3,7 @@
 To add X-client and X-apps to Raspberry pi one needs to follow the following steps:-These steps help you add headless applications that can be accessed from X-Server
 
 * In sshd_config file in /etc/sshd_config you need to enable X11-port forwarding, change X11DisplayOffset to 10 and allow X11 local host
-`#X11Forwarding no`
+`#X11Forwarding yes`
 `#X11DisplayOffset 10`
 `#X11UseLocalhost yes`
 * To add x-apps,make menuconfig in buildroot and include X-applications from target packages ->graphic libraries->X.org Windows system->X11R7 Applications and include applications like xeyes, xediit, xclock, xterm.
