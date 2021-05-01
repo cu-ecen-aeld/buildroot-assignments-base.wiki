@@ -1,3 +1,12 @@
+### Table of Contents
+<!-- TOC -->
+- [Devices](#devices)
+    - [SPI Devices](#spi-devices)
+    - [SPI](#spi)
+    - [I2C](#i2c)
+- [USB](#usb)
+<!-- /TOC -->
+
 # Devices
 See [this page](https://www.raspberrypi.org/documentation/configuration/device-tree.md) for a device tree overview describing how device trees are used with Rasbperry Pi, including modifications to config.txt.
 
@@ -185,3 +194,19 @@ modprobe i2c-dev
 to insert the modules. Other way round would be to create a [startup script](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-i2c-post-image/base_external/rootfs_overlay/etc/init.d/S99lddmodules) to insert the required modules at boot up.  
 
 See wiki page [here](https://github.com/cu-ecen-5013/final-project-modi-disha/wiki/i2c-troubleshooting) for an overview on i2c troubleshooting steps.
+
+# USB
+On some Raspberry Pi hardware (including Raspberry Pi 3B+), USB and Ethernet use a shared controller. This is important because it means that USB won't work if Ethernet is disabled at boot.
+
+Normally on an RPi with Ethernet, /etc/network/interfaces would have an entry for enabling eth0 by default. If this interface is not needed, it could be beneficial to disable eth0 to improve boot time. However, because it shares the controller with USB, removing eth0 from interfaces causes USB to not work on boot. As an alternative, leaving eth0 enabled but with a static IP address is a good alternative; it still brings up the device, but does not wait for link/dhcp. An example is below.
+
+```
+auto eth0
+iface eth0 inet static
+  address 192.168.51.2
+  netmask 255.255.255.0
+  network 192.168.51.0
+  broadcast 192.168.51.255
+  gateway 192.168.51.1
+  wait-delay 5
+```
