@@ -15,7 +15,7 @@ To add X-client and X-apps to Raspberry pi one needs to follow the following ste
 To add X-server to buildroot for raspberry pi one needs to add different packages and include graphic libraries as follows:-
 * make sure you have the latest buildroot which supports x11 packages and protocol
 
-
+In your buildroot directory in terminal after doing make menuconfig follow the steps below:-
 Toolchain —>
 * [X] Enable WCHAR support
 * [X] Enable C++ support
@@ -32,7 +32,7 @@ X Window System server type  —>
 
 X11 Libraries the default work fine for minimal purpose
 
-You can add any applications you want You can get more infor on what each application does at https://packages.gentoo.org/categories/x11-apps
+You can add any applications you want You can get more info on what each application does at https://packages.gentoo.org/categories/x11-apps
 
 X11R7 Applications ->
 * [X] bitmap
