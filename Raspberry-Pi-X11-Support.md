@@ -16,9 +16,12 @@ To add X-server to buildroot for raspberry pi one needs to add different package
 * make sure you have the latest buildroot which supports x11 packages and protocol
 
 In your buildroot directory in terminal after doing make menuconfig follow the steps below:-
+
 Toolchain —>
 * [X] Enable WCHAR support
 * [X] Enable C++ support
+
+![Toolchain](https://github.com/cu-ecen-5013/final-project-Maitreyee2095/blob/main/screenshots/WhatsApp%20Image%202021-05-03%20at%209.01.48%20PM.jpeg)
 
 
 * To enable X-server add:
@@ -26,9 +29,14 @@ Target Packages —>
 Graphic libraries and applications (graphic/text) —>
 * [X] X.org X Window System —>
 
+![X window system](https://github.com/cu-ecen-5013/final-project-Maitreyee2095/blob/main/screenshots/WhatsApp%20Image%202021-05-03%20at%209.02.40%20PM.jpeg)
+
+
 X Window System server type  —>
 * [X] X window System server version (1.20.9)
 * [X] Modular X.org
+
+![X-server](https://github.com/cu-ecen-5013/final-project-Maitreyee2095/blob/main/screenshots/WhatsApp%20Image%202021-05-03%20at%209.03.27%20PM.jpeg)
 
 X11 Libraries the default work fine for minimal purpose
 
@@ -44,6 +52,7 @@ X11R7 Applications ->
 * [X] twm
 * [X] xauth
 
+![Applications](https://github.com/cu-ecen-5013/final-project-Maitreyee2095/blob/main/screenshots/WhatsApp%20Image%202021-05-03%20at%209.04.01%20PM.jpeg)
 
 X11R7 Drivers ->
 * [X] xf86-input-keyboard
@@ -53,11 +62,12 @@ X11R7 Drivers ->
 * [X] xf86-video-i28
 * [X] xf86-video-nv
 * [X] xf86-video-vesa
-
+![Drivers](https://github.com/cu-ecen-5013/final-project-Maitreyee2095/blob/main/screenshots/WhatsApp%20Image%202021-05-03%20at%209.07.14%20PM.jpeg)
 
 
 X11R7 other data ->
 * [X] xbitmaps
+![Other data](https://github.com/cu-ecen-5013/final-project-Maitreyee2095/blob/main/screenshots/WhatsApp%20Image%202021-05-03%20at%209.04.33%20PM.jpeg)
 
 To add support for different fonts include package LIBERATION which can be found in 
 
@@ -70,7 +80,7 @@ Target Packages ->
 * [X] SDL framebuffer console video driver
 * [X] xterm
 
-
+![SDL](https://github.com/cu-ecen-5013/final-project-Maitreyee2095/blob/main/screenshots/WhatsApp%20Image%202021-05-03%20at%209.08.05%20PM.jpeg)
 TO include graphic drivers in kernel  on raspberry pi use
 
 `$ make linux-menuconfig`
@@ -90,3 +100,8 @@ After enabling these and building the system you might have to delete two files 
 
 At the end the config file in buildroot should see something like this :- https://github.com/cu-ecen-5013/final-project-Maitreyee2095/blob/main/base_external/configs/aesd_rpi_defconfig
 
+Final Output :- 
+
+![X-server](https://github.com/cu-ecen-5013/final-project-Maitreyee2095/blob/main/screenshots/115942356-238d9480-a467-11eb-93e4-d80659c852e3.jpg)
+
+![X-server1](https://github.com/cu-ecen-5013/final-project-Maitreyee2095/blob/main/screenshots/WhatsApp%20Image%202021-04-24%20at%202.04.13%20PM.jpeg)
