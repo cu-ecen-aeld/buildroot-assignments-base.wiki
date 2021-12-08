@@ -10,7 +10,7 @@ Colons can be used to align columns.
 | Line#        | Before Modified           | After Modified  |
 | ------------- |-------------| -----|
 | 7 | buildroot/output/build/linux-custom/arch/arm/boot/dts/am335x-bone-common.dtsi | arch/arm/boot/dts/am335x-bone-common.dtsi |
-| 10      | centered      |   $12 |
+| 10      | diff --git a/buildroot/output/build/linux-custom/arch/arm/boot/dts/am335x-bone-common.dtsi b/arch/arm/boot/dts/am335x-bone-common.dtsi      |   $12 |
 | zebra stripes | are neat      |    $1 |
 
 8. Following the steps here
