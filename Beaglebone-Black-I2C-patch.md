@@ -4,17 +4,11 @@
 4. git commit -m "any message"
 5. git format-patch -1, this will create the patch file
 6. !!! DON'T PUSH THE MODIFIED FILE TO GITHUB !!!
-7. change the following line:\
-|Line # | Before Modified | After Modified |   
-| ---------------- | --------------- | --------------- |  
-| 10 | buildroot/output/build/linux-custom/arch/arm/boot/dts/am335x-bone-common.dtsi | arch/arm/boot/dts/am335x-bone-common.dtsi |
-
-Colons can be used to align columns.
-
+7. change the following lines:\
 | Line#        | Before Modified           | After Modified  |
 | ------------- |:-------------:| -----:|
-| 10      | buildroot/output/build/linux-custom/arch/arm/boot/dts/am335x-bone-common.dtsi | $1600 |
-| col 2 is      | centered      |   $12 |
+| 7      | buildroot/output/build/linux-custom/arch/arm/boot/dts/am335x-bone-common.dtsi | arch/arm/boot/dts/am335x-bone-common.dtsi |
+| 10      | diff --git a/buildroot/output/build/linux-custom/arch/arm/boot/dts/am335x-bone-common.dtsi b/arch/arm/boot/dts/am335x-bone-common.dtsi | diff --git a/arch/arm/boot/dts/am335x-bone-common.dtsi b/arch/arm/boot/dts/am335x-bone-common.dtsi |
 | zebra stripes | are neat      |    $1 |
 
 There must be at least 3 dashes separating each header cell.
