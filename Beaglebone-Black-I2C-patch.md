@@ -7,7 +7,7 @@
 7. change the following lines:\
 Colons can be used to align columns.
 
-| Tables        | Are           | Cool  |
+| Line#        | Are           | Cool  |
 | ------------- |-------------| -----|
 | col 3 is      | right-aligned | $1600 |
 | col 2 is      | centered      |   $12 |
