@@ -1,5 +1,5 @@
 1. create a new repo in github
-2. upload buildroot/output/build/linux-custom/arch/arm/boot/dts/am335x-bone-common.dtsi into the repo, this will gives a copy of old am335x-bone-common.dtsi file
+2. upload buildroot/output/build/linux-custom/arch/arm/boot/dts/am335x-bone-common.dtsi into the new repo, this will gives a copy of old am335x-bone-common.dtsi file
 3. modify the local am335x-bone-common.dtsi file based on your need
 4. git commit -m "any message"
 5. git format-patch -1, this will create the patch file
