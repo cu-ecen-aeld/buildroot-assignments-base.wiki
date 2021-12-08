@@ -6,7 +6,7 @@
 6. !!! DON'T PUSH THE MODIFIED FILE TO GITHUB !!!
 7. change the following lines:\
 | Line#        | Before Modified           | After Modified  |
-| ------------- |:-------------:| -----:|
+| ------------- |:----------------------:| ----------------:|
 | col 3 is      | right-aligned | $1600 |
 | col 2 is      | centered      |   $12 |
 | zebra stripes | are neat      |    $1 |
