@@ -11,9 +11,9 @@
 
 Colons can be used to align columns.
 
-| Tables        | Are           | Cool  |
+| Line#        | Before Modified           | After Modified  |
 | ------------- |:-------------:| -----:|
-| col 3 is      | right-aligned | $1600 |
+| 10      | buildroot/output/build/linux-custom/arch/arm/boot/dts/am335x-bone-common.dtsi | $1600 |
 | col 2 is      | centered      |   $12 |
 | zebra stripes | are neat      |    $1 |
 
