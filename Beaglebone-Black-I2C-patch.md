@@ -9,7 +9,7 @@ Colons can be used to align columns.
 
 | Line#        | Before Modified           | After Modified  |
 | ------------- |-------------| -----|
-| 7      | right-aligned | $1600 |
+| 7 | right-aligned | $1600 |
 | col 2 is      | centered      |   $12 |
 | zebra stripes | are neat      |    $1 |
 
