@@ -129,6 +129,9 @@ You may need to try the client several times before it detects the PI board and 
 [Pull request for GATT server/client](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/10)
 
 # GATT server on PI (C- implementation)
+
+[Pull request for GATT Bluetooth Server C implementation](https://github.com/cu-ecen-aeld/buildroot-assignments-base/pull/26)
+
 ## Manual set up of power, connection, and advertisement for server implementation
 Using the BlueZ utilities and tools, the setup is performed by running the below commands.
 
@@ -152,8 +155,8 @@ If using a mobile application as a client, enable notifications to see the rando
 ` ./btgatt-server -help`
 
 [btgatt-server.c code](https://github.com/VenkatTata/buildroot-assignments-base/blob/master/bluez5_utils_5.55/tools/btgatt-server.c)
+[Bluetooth server C implementation repository](https://github.com/VenkatTata/buildroot-assignments-base)
 [Fixed value for a characteristic commit](https://github.com/VenkatTata/buildroot-assignments-base/commit/f53d7b40d87cdfbc8849ce7cc0cd288f518a8575#diff-89d98abf72f1b833e7b4ba33819ea0ed71ba1561883c41017bd403b821b7b0f5)
-[Pull request for GATT Bluetooth Server C implementation](https://github.com/cu-ecen-aeld/buildroot-assignments-base/pull/26)
 
 ## Using RPi as a server(command line implementation)
 
