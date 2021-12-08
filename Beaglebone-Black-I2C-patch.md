@@ -7,7 +7,7 @@
 7. change the following line:\
 | Before Modified | After Modified |
 | ---------------- | --------------- |
-|buildroot/output/build/linux-custom/arch/arm/boot/dts/am335x-bone-common.dtsi|arch/arm/boot/dts/am335x-bone-common.dtsi|
+| buildroot/output/build/linux-custom/arch/arm/boot/dts/am335x-bone-common.dtsi | arch/arm/boot/dts/am335x-bone-common.dtsi |
 
 diff --git a/buildroot/output/build/linux-custom/arch/arm/boot/dts/am335x-bone-common.dtsi
 b/arch/arm/boot/dts/am335x-bone-common.dtsi
