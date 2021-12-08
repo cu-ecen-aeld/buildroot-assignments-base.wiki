@@ -184,3 +184,4 @@ register-application
 * `hciattach /dev/ttyAMA0 bcm43xx 921600 flow -` command is to be run to use AMA0 rather than `hciattach /dev/ttyS0 bcm43xx 115200 noflow -`
 * If BlueZ utlities directory which contains btgatt-server is not found after installing, the directory can be found in the "/buildroot-assignments-base/buildroot/output/build" directory after a successful build
 
+![Attach a serial UART to the Bluetooth stack](https://github.com/VenkatTata/buildroot-assignments-base/blob/master/Attaching-hci_uart.png)
