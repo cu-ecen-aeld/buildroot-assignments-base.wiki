@@ -154,9 +154,9 @@ cd /usr/bin
 If using a mobile application as a client, enable notifications to see the randomly generated values being exposed by the heart rate measurement characteristic. Any BLE client with notifications enabled will receive these values. Explore more options in btgattserver by typing the following command which provides the help menu.
 ` ./btgatt-server -help`
 
-[btgatt-server.c code](https://github.com/VenkatTata/buildroot-assignments-base/blob/master/bluez5_utils_5.55/tools/btgatt-server.c)
-[Bluetooth server C implementation repository](https://github.com/VenkatTata/buildroot-assignments-base)
-[Fixed value for a characteristic commit](https://github.com/VenkatTata/buildroot-assignments-base/commit/f53d7b40d87cdfbc8849ce7cc0cd288f518a8575#diff-89d98abf72f1b833e7b4ba33819ea0ed71ba1561883c41017bd403b821b7b0f5)
+[btgatt-server.c code](https://github.com/VenkatTata/buildroot-assignments-base/blob/master/bluez5_utils_5.55/tools/btgatt-server.c)  
+[Bluetooth server C implementation repository](https://github.com/VenkatTata/buildroot-assignments-base)  
+[Fixed value for a characteristic commit](https://github.com/VenkatTata/buildroot-assignments-base/commit/f53d7b40d87cdfbc8849ce7cc0cd288f518a8575#diff-89d98abf72f1b833e7b4ba33819ea0ed71ba1561883c41017bd403b821b7b0f5)  
 
 ## Using RPi as a server(command line implementation)
 
