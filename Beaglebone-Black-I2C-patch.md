@@ -5,8 +5,10 @@
 5. git format-patch -1, this will create the patch file
 6. !!! DON'T PUSH THE MODIFIED FILE TO GITHUB !!!
 7. change the following lines:\
-| Line#        | Before Modified           | After Modified  |
-| ------------- |:----------------------:| ----------------:|
+Colons can be used to align columns.
+
+| Tables        | Are           | Cool  |
+| ------------- |-------------| -----|
 | col 3 is      | right-aligned | $1600 |
 | col 2 is      | centered      |   $12 |
 | zebra stripes | are neat      |    $1 |
