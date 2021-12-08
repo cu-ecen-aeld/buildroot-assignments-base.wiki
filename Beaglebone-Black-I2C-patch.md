@@ -4,8 +4,9 @@
 4. git commit -m "any message"
 5. git format-patch -1, this will create the patch file
 6. !!! DON'T PUSH THE MODIFIED FILE TO GITHUB !!!
-7. change the following line:
-| Before Modified| After Modified|
+7. change the following line:\
+| Before Modified | After Modified |
+| ---------------- | --------------- |
 |buildroot/output/build/linux-custom/arch/arm/boot/dts/am335x-bone-common.dtsi|arch/arm/boot/dts/am335x-bone-common.dtsi|
 
 diff --git a/buildroot/output/build/linux-custom/arch/arm/boot/dts/am335x-bone-common.dtsi
