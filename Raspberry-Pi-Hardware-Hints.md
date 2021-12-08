@@ -4,6 +4,7 @@
     - [SPI Devices](#spi-devices)
     - [SPI](#spi)
     - [I2C](#i2c)
+    - [UART](#uart)
 - [USB and Ethernet](#usb-and-ethernet)
 <!-- /TOC -->
 
@@ -194,6 +195,11 @@ modprobe i2c-dev
 to insert the modules. Other way round would be to create a [startup script](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-i2c-post-image/base_external/rootfs_overlay/etc/init.d/S99lddmodules) to insert the required modules at boot up.  
 
 See wiki page [here](https://github.com/cu-ecen-5013/final-project-modi-disha/wiki/i2c-troubleshooting) for an overview on i2c troubleshooting steps.
+
+## UART
+* Bluetooth complicates the serial port use on Raspberry Pi. By default, when Bluetooth is enabled the primary port is UART1 which is disabled by default so to enable it we assert `enable_uart=1` in `/boot/config.txt`. However, enabling UART1 has a disadvantage that is it causes the Pi to draw a lot more current. 
+
+* So to enable UART0 and use Bluetooth we assert `dtoverlay=pi3-miniuart-bt` and `enable_uart=1` in `/boot/config.txt`. Reboot the pi and run the loopback test code, UART0 should now work successfully.
 
 # USB and Ethernet
 On some Raspberry Pi hardware (including Raspberry Pi 3B+), USB and Ethernet use a shared controller. This is important because it means that USB won't work if Ethernet is disabled at boot.
