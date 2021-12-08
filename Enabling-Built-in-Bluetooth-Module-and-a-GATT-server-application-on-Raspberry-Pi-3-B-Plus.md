@@ -52,7 +52,7 @@ Location:
 ```
 ## Redirect Buildroot to the customized post-image script
 Type in the relative directory of the post-image script to your buildroot root directory  
-Or you can just put the script under the base_exteranl folder and type in the directory as `../base_external/post-image.sh`
+Or you can just put the script under the base_external folder and type in the directory as `../base_external/post-image.sh`
 ```
 Prompt: Custom scripts to run after creating filesystem images
 Location:   
@@ -66,6 +66,8 @@ Location:
 -> System configuration 
 -> Custom scripts to run after creating filesystem images
 ```
+![redirect](https://github.com/VenkatTata/buildroot-assignments-base/blob/master/redirect.png)
+
 Perform either the manual set up after booting as explained in section `Manual set up of Bluetooth adapter` or include an initialization script as explained in section `Initialization script` 
 
 ## Manual set up of Bluetooth adapter
@@ -93,6 +95,7 @@ Available adapters:
 BlueZ 5.55 (<MAC address>)
 ```
 To view additional information about the controller, enter the command `bluetoothctl show`
+![redirect](https://github.com/VenkatTata/buildroot-assignments-base/blob/master/verification.png)
 
 # GATT server on PI (Python implementation)
 [Pull request for the BT setup](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/5)
