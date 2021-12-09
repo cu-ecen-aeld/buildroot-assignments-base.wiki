@@ -34,6 +34,7 @@ Location:
 -> bluez-utils 5.x
 ```
 install tool: hciattach, gatttool,hciconfig, etc
+(Note: The name of the prompt is mentioned as deprecated, the tools are necessary for the setup)
 ```
 Prompt: install deprecated tool
 Location:                                             
@@ -42,7 +43,7 @@ Location:
 -> bluez-utils 5.x
 -> build CLI client
 ```
-Include the RPI BT fireware
+Include the RPI BT firmware
 ```
 Prompt: rpi-bt-firmware 
 Location: 
@@ -171,15 +172,27 @@ menu advertise (to open advertise submenu)
 manufacturer 0xffff 0x12 0x34 (to set manufacturer data)
 name aesd_cli_device (friendly name to the device)
 back (to return to the main menu)
+```
+![step1_server](https://github.com/VenkatTata/buildroot-assignments-base/blob/master/step1_server.png)
+
+```
 advertise on (to begin advertising with the friendly name and manufacturer data)
 menu gatt (to open gatt submenu)
+```
+
+![step2](https://github.com/VenkatTata/buildroot-assignments-base/blob/master/step2.png)
+
+```
 register-service e2d36f99-8909-4136-9a49-d825508b297b (create a custom service with 128-bit UUID. Press yes, almost never used secondary service)
 register-characteristic 0x1234 read, write (create a characteristic that can be read and written to. Provide initial value)
-(These instructions create objects on the D-bus and to inform BlueZ about the service and characteristic, do following
 
-register-application
-(Now can be connected by any Bluetooth client or Bluetooth LE client app such as lightblue, EFR connect). Output can be seen and verified from the below issue description.
+register-application (These instructions create objects on the D-bus and to inform BlueZ about the service and characteristic)
 ```
+
+![step3_server](https://github.com/VenkatTata/buildroot-assignments-base/blob/master/step3_server.png)  
+
+Now the server can be connected by any Bluetooth client or Bluetooth LE client app such as lightblue, EFR connect).
+
 
 ## Note
 * If the device connection terminates immediately after connection, the reason could be that the client is already connected to the server. To resolve this if using a mobile as a client, click "Forget this device" in properties of the device found in the mobile's BlueTooth settings
