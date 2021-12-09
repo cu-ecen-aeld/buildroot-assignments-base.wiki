@@ -105,3 +105,32 @@ Final Output :-
 ![X-server](https://github.com/cu-ecen-5013/final-project-Maitreyee2095/blob/main/screenshots/115942356-238d9480-a467-11eb-93e4-d80659c852e3.jpg)
 
 ![X-server1](https://github.com/cu-ecen-5013/final-project-Maitreyee2095/blob/main/screenshots/WhatsApp%20Image%202021-04-24%20at%202.04.13%20PM.jpeg)
+
+
+### BeagleBoneBlack X11 support
+
+Following the same steps as mentioned above for Raspberry Pi will work for BeagleBoneBlack. NOTE: Make sure to use the defconfig called **beaglebone_qt5_defconfig** in the shared.sh file.
+
+Some deviations-
+
+1. In 'X11R7 Drivers' section, for best compatibility, enable all the drivers in this category.
+2. In the 'other important packages' section, include only the xterm package.
+3. Skip the 'graphic drivers' section entirely. beaglebone_qt5_defconfig will include the necessary graphic/framebuffer drivers.
+
+
+The hdmi display may go to sleep if inactive for a long time. To disable sleep, do the following-
+
+1. Go to /etc/X11/xorg.conf.d/ and create a new file named 10-time.conf 
+ 
+(Sometimes xorg.conf.d directory might be present in /usr/share/X11/ directory.)
+
+2. Paste the below contents in that file and re-run **startx**.
+```
+Section "ServerLayout"
+    Identifier "ServerLayout0"
+    Option "BlankTime"   "0"
+    Option "StandbyTime" "0"
+    Option "SuspendTime" "0"
+    Option "OffTime"     "0"
+EndSection
+```
