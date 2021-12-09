@@ -109,9 +109,9 @@ Final Output :-
 
 ### BeagleBoneBlack X11 support
 
-Following the same steps as mentioned above for Raspberry Pi will work for BeagleBoneBlack. NOTE: Make sure to use the defconfig called **beaglebone_qt5_defconfig** in the shared.sh file.
+defconfig name: **beaglebone_qt5_defconfig**. (Use this defconfig in the shared.sh file.)
 
-Some deviations-
+Following the same steps as mentioned above for Raspberry Pi will work for BeagleBoneBlack. Some deviations-
 
 1. In 'X11R7 Drivers' section, for best compatibility, enable all the drivers in this category.
 2. In the 'other important packages' section, include only the xterm package.
