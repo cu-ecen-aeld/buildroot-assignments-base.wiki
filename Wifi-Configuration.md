@@ -65,7 +65,7 @@ To resolve above issue, we must edit /etc/ssh/sshd_config as follows:
 
 Now, execute "passwd" command in raspberry Pi and enter password as "root" and retype password again as "root".
 
-Now, try logging into target (pi) via SSH, it must be successful.
+Now, try logging into target (pi) via SSH as **root**, enter password also as **root**. You will successfully access the target.
 
 # REFERENCE LINKS
 
