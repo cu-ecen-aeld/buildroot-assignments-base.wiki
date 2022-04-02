@@ -55,7 +55,8 @@ The final ifconfig and iwconfig results should be as below and you should be abl
 
 # NOTE:
   After completing above setup, you might have some trouble logging into target(pi) via SSH.
-You may asked to provide password during ssh as shown below:
+You may be asked to provide password during ssh as shown below:
+
 ![image](https://user-images.githubusercontent.com/89766346/161404249-ae22d56a-05b6-44f1-90a9-dee639ca6b6f.png)
 
 To resolve above issue, we must edit /etc/ssh/sshd_config as follows:
