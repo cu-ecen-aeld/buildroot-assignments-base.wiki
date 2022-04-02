@@ -34,8 +34,11 @@ This branch installs the necessary firmware and packages which are necessary for
   
   network={
     ssid="YouR WiFi Network Name"
-    #psk="PASSWORD"
-    key_mgmt=NONE
+    psk="PASSWORD"
+    proto=RSN
+    key_mgmt=WPA-PSK
+    pairwise=CCMP
+    auth_alg=OPEN
   }
 
 8. You can use ifup wlan0 or ifdown wlan0 to turn on wifi on or off. However It is turned up on startup by default. 
@@ -49,6 +52,19 @@ The final ifconfig and iwconfig results should be as below and you should be abl
 ![iwconfig](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/d2f99490983320d1300ec6cea1ac0d5c6aa39d80/Images/20200423_002316.jpg)
 
 ![ping](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/d2f99490983320d1300ec6cea1ac0d5c6aa39d80/Images/20200423_001910.jpg)
+
+# NOTE:
+  After completing above setup, you might have some trouble logging into target(pi) via SSH.
+You may asked to provide password during ssh as shown below:
+![image](https://user-images.githubusercontent.com/89766346/161404249-ae22d56a-05b6-44f1-90a9-dee639ca6b6f.png)
+
+To resolve above issue, we must edit /etc/ssh/sshd_config as follows:
+1. uncomment and change PermitRootLogin parameter to yes
+2. uncomment and change PermitEmptyPasswords to yes
+
+Now, execute "passwd" command in raspberry Pi and enter password as "root" and retype password again as "root".
+
+Now, try logging into target (pi) via SSH, it must be successful.
 
 # REFERENCE LINKS
 
