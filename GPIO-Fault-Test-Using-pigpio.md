@@ -10,8 +10,8 @@ The procedure to perform the same is listed below:
 
 ## Steps to detect damaged GPIO pin:
 
-1) Go to buildroot directory and run make menuconfig.
-2) Go to Target Packages -> Hardware handling -> pigpio
+1) Go to buildroot directory and run `make menuconfig`.
+2) Go to `Target Packages -> Hardware handling -> pigpio`
 
 3) Run the build and load the image in your target hardware.
 4) By default, your pigpio daemon shall start running on boot in your hardware. You can confirm the same using the following command:
@@ -36,7 +36,7 @@ If it's not running, don't worry about it. You can run the daemon by simply runn
 kill -9 <pid>
 ```
 
-Note: For the duration of the test nothing must be connected to the GPIO (no LEDs, wires, ribbon cables etc.).
+**Note:** For the duration of the test nothing must be connected to the GPIO (no LEDs, wires, ribbon cables etc.).
 
 ### References:
 1) https://abyz.me.uk/rpi/pigpio/pigs.html
