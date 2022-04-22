@@ -15,8 +15,9 @@ The procedure to perform the same is listed below:
 
 3) Run the build and load the image in your target hardware.
 4) By default, your pigpio daemon shall start running on boot in your hardware. You can confirm the same using the following command:
-
+```bash
 ps aux | grep pigpiod
+```
 
 This should show the pid of your pigpio daemon as shown in the below screenshot:
 
@@ -31,8 +32,9 @@ If it's not running, don't worry about it. You can run the daemon by simply runn
 ![pigpio test](https://user-images.githubusercontent.com/89857796/164800151-e62569a8-119e-4fef-bc6d-49afe42cf51c.jpg)
 
 6) (Optional) You can kill this daemon anytime by running the following command:
-
+```bash
 kill -9 <pid>
+```
 
 Note: For the duration of the test nothing must be connected to the GPIO (no LEDs, wires, ribbon cables etc.).
 
