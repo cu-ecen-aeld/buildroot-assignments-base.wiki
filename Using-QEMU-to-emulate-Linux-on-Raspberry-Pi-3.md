@@ -54,4 +54,4 @@ The `kernel,dtb and rootfs` paths are local to my system. Modify them to point t
 
 ![image](https://user-images.githubusercontent.com/13454264/164312345-f7177edd-0785-4233-8730-55d348d93a1f.png)
 
-I have added the above command as shell script here. [qemu_rpi.sh](https://github.com/lnxblog/ecen_5713_final_project/blob/main/qemu_rpi.sh)
+I have added the above command as shell script here. [qemu_rpi.sh](https://github.com/cu-ecen-aeld/buildroot-assignments-base/pull/27/files)
