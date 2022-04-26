@@ -37,6 +37,10 @@ It should be noted that the libraries setup files are not in root, and therefore
 [RTIMULib Issue](https://github.com/cu-ecen-aeld/final-project-emma-harper/issues/16)
 [RTIMULib buildroot .mk file](https://github.com/cu-ecen-aeld/final-project-emma-harper/blob/master/base_external/package/rtimulib/rtimulib.mk)
 
+## Wheel library
+Lastly, the sense hat needs the wheel library that is not provided in buildroot configurations. Similar to the sense hat setup you will need to create an external package with the latest wheel library. An example of adding the wheel package to buildroot can be found below:
+[Wheel buildroot .mk file](https://github.com/cu-ecen-aeld/final-project-emma-harper/blob/master/base_external/package/wheel/wheel.mk)
+
 # Verified Sense Hat functionality
 * 8x8 LED matrix
 * Temperature sensor
