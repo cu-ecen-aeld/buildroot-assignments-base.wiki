@@ -1,8 +1,12 @@
-**NOTE**: This version has been tested on Buildroot version **2019.05.x**
+**NOTE**: This version has been tested on Buildroot version **2019.05.x**. The I2C patch has been updated and tested for version **2021.02.x**
 
 See the pull request at https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/4 which shows the steps to enable UART 1, 4 and 5 on BeagleBone Black running bare Linux built using Buildroot as described below.
 
 Also see the pull request at https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/16 which shows the steps to enable I2C-1 on the Beaglebone Black running bare Linux builf using buildroot.
+
+Updated I2C [patch] (https://github.com/cu-ecen-aeld/final-project-Anshul-99/blob/b92e133479e07fbcd3fef906639e29fedf9bbf48/base_external/patches/linux/i2c1.patch)
+
+Check [link](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Beaglebone-Black-I2C-patch) on which I2C bus is available and can be used to interface sensors. 
 
 Similar steps should work for enabling SPI(it has not been tested).
 
@@ -57,6 +61,10 @@ After application of patch:
 
 ![After_I2C_1](https://github.com/cu-ecen-5013/final-project-akshita-bhasin/blob/master/wiki_images/i2c_after.png)
 
+Testing the I2C bus. 
+
+You can use [these commands](https://www.abelectronics.co.uk/kb/article/1092/i2c-part-3---i-c-tools-in-linux) if you wish to test the working of the I2C bus before executing the userspace application code. These commands have been tested after installing i2c-tools package. 
+Not all I2C buses can be used to interface with sensors. Check [link](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Beaglebone-Black-I2C-patch) to see which buses can be used. 
 
 ### **Other References:**
 
