@@ -18,6 +18,7 @@ Currently the patch makes the following modifications to [am335x-bone-common.dts
 * Uncomments the line that configures the pinout on P9 expansion port for I2C-2 bus at line 290
 *  Adds configuration for I2C-1 bus.
 
+
 8. Following the steps here
 https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Beagle-Bone-Black-Devicetree-Hardware-Support
 check if buildroot/output/build/linux-custom/arch/arm/boot/dts/am335x-bone-common.dtsi get modified.
