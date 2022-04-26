@@ -9,7 +9,7 @@ The raspberry pi sense hat is a great add-on board for the raspberry pi. It atta
 * Accelerometer 
 * Magnetometer
 
-# Source code helpful links
+# Source code helpful tips and links
 ## Sense-hat python library 
 
 ## RTIMU library additions 
