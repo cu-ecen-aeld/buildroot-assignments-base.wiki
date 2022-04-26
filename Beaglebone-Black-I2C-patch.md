@@ -14,9 +14,9 @@ You can use the following steps to generate your own patch for I2C if needed. Th
 
 Currently the patch makes the following modifications to [am335x-bone-common.dtsi](https://github.com/beagleboard/linux/blob/4.19.79-ti-r30/arch/arm/boot/dts/am335x-bone-common.dtsi)
 
-a. Uncomments the configuration for I2C-2 pins at lines 82-87. 
-b. Uncomments the line that configures the pinout on P9 expansion port for I2C-2 bus at line 290
-c. Adds configuration for I2C-1 bus.
+* Uncomments the configuration for I2C-2 pins at lines 82-87. 
+* Uncomments the line that configures the pinout on P9 expansion port for I2C-2 bus at line 290
+*  Adds configuration for I2C-1 bus.
 
 8. Following the steps here
 https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Beagle-Bone-Black-Devicetree-Hardware-Support
