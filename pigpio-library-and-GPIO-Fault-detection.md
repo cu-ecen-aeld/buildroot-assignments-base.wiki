@@ -38,6 +38,7 @@ Run this [script](https://github.com/cu-ecen-aeld/darshitagrawal_hwsingh27_share
 ## Possible errors encountered while working with pigpio
 
 1) **Error: Can't lock /var/run/pigpio.pid**  
+
 If you encounter an error similar to the below screenshot,
 
 ![cant lock error](https://user-images.githubusercontent.com/89857796/165648877-db668cd5-7c5b-492b-9f04-df526daa2498.jpg)
