@@ -1,6 +1,6 @@
 # Overview
 
-pigpio is a C library for the Raspberry Pi which allows control of the GPIO. This page describes how pigpio library can be exploited for various GPIO applications and how we can use it to test Raspberry Pi gpio for possible damage. 
+pigpio is a C library for the Raspberry Pi which allows control of the GPIO. This page describes how pigpio library can be exploited for various GPIO applications and how we can use it to test Raspberry Pi gpio pins for possible damage. 
 
 ## Purpose of GPIO fault test script:
 
