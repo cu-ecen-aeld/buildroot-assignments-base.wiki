@@ -23,7 +23,7 @@ static struct platform_driver hw_plat_driver = {
     .remove = hw_remove
 };
 ```
-The `of_match_table` member of the driver structure is of significance here. The `compatible` member of the `hw_match_table` (below) holds the string which is searched for by the kernel. At load time, the kernel calls the probe routine if it finds a match between the `compatible` field in the device tree and an entry in the `of_match_table` provided by a given driver.
+The `of_match_table` member of the driver structure is of significance here. The `compatible` member of the `hw_match_table` (below) holds the string which is searched for by the kernel. At load time, the kernel calls the probe routine if it finds a match between the `compatible` field in the device tree (`dtsi `file) and an entry in the `of_match_table` provided by a given driver. Instructions on how to modify the `dtsi` file are described in the 'Applying the Hardware Patch' section below.
 
 ```
 static struct of_device_id hw_match_table[] =
@@ -48,7 +48,7 @@ However, in the case of platform device drivers, the device registration is hand
 
 ## Applying the Hardware Patch
 
-Differences in the patch file  
+This is an example of applying the UART patch for platform device drivers to modify the `dtsi `file.
 
 The original patch for the UART driver can be found [here](https://github.com/cu-ecen-aeld/buildroot-assignments-base/blob/hw-beaglebone-black-uart/base_external/patches/linux/0001-Added-UART-1-4-and-5-support-for-BeagleBone-Black.patch)  
 
