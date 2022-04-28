@@ -37,7 +37,7 @@ Run this [script](https://github.com/cu-ecen-aeld/darshitagrawal_hwsingh27_share
 
 ## Possible errors encountered while working with pigpio
 
-1) **Error: Can't lock /var/run/pigpio.pid**
+1) **Error: Can't lock /var/run/pigpio.pid**  
 If you encounter an error similar to the below screenshot,
 
 ![cant lock error](https://user-images.githubusercontent.com/89857796/165648877-db668cd5-7c5b-492b-9f04-df526daa2498.jpg)
@@ -49,7 +49,7 @@ ps aux | grep pigpiod
 kill -9 <pid>
 ```
 
-2) If you can not find your pid using ps aux | grep pigpiod, 
+2) If you can not find your pid using ps aux | grep pigpiod,  
 
 ![Error-2](https://user-images.githubusercontent.com/89857796/165649117-93dbe821-14c7-4f8f-a9b5-cb4483c183b1.jpg)
 
@@ -60,7 +60,7 @@ cat /var/run/pigpio.pid
 kill -9 <pid>
 ```
 
-3) **Error: Unhandled signal <number>, terminating**
+3) **Error: Unhandled signal <number>, terminating**  
 
 If you get an error like the below screenshot every time you give signal like SIGINT or SIGTERM to terminate your pigpio-based code, 
 
