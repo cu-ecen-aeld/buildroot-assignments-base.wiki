@@ -39,6 +39,8 @@ If there are multiple devices that match this driver, the probe routine will be 
 
 The probe function is called by the kernel for every matched device. It performs the housekeeping for initializing a device; allocate a structure for a suitable framework, allocate memory, map I/O memory, register interrupts, etc
 
+We have added debug prints to our driver source code to trace the flow of data in the driver
+
 
 ## Device Registration
 
