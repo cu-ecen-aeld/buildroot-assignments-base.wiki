@@ -66,5 +66,7 @@ You should now be able to ping your hardware at 192.168.0.2.  If not, try discon
 
 Once you are able to ping successfully, you can use ssh to login to the system, by adding and configuring the dropbear SSH server as done with previous assignments.
 
+If there is a significant delay in getting the SSH login running, please refer to the section “Customize the Linux kernel configuration” section on pg. 14 of [this](https://bootlin.com/doc/training/buildroot/buildroot-labs.pdf) document. This delay could be because of the lack of a hardware number generator. 
+
 ## Connecting through serial terminal
 If you aren't able to connect through network successfully, you can also connect through the TTL serial port (FTDI) connection.  This requires a TTL to serial converter like [this one](https://www.sparkfun.com/products/12977) which can be connected to the serial debug header as shown in [this section of the reference manual](https://github.com/beagleboard/beaglebone-black/wiki/System-Reference-Manual#figure-54-serial-debug-header).  Use a terminal emulation program like [Tera Term](https://ttssh2.osdn.jp/index.html.en) on Windows or minicom on Linux to connect with 115200 8,n,1 connection parameters.
