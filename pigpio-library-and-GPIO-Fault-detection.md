@@ -11,14 +11,13 @@ The procedure to perform the same is listed below:
 ## Steps to enable pigpio:
 
 1) Go to buildroot directory and run `make menuconfig`.
-2) Go to `Target Packages -> Hardware handling -> pigpio`
-
-3) Run the build and load the image in your target hardware.
-4) By default, your pigpio daemon shall start running on boot in your hardware. You can confirm the same using the following command:
+2) Go to `Target Packages -> Hardware handling -> raspi-gpio`
+3) Go to `Target Packages -> Hardware handling -> pigpio`
+4) Run the build and load the image in your target hardware.
+5) By default, your pigpio daemon shall start running on boot in your hardware. You can confirm the same using the following command:
 ```bash
 ps aux | grep pigpiod
 ```
-
 This should show the pid of your pigpio daemon as shown in the below screenshot:
 
 ![Extra Credit - pigpiod using ps aux](https://user-images.githubusercontent.com/89857796/164799366-80483434-fc50-42ed-9b74-4ae6c9bd0cca.jpg)
@@ -27,6 +26,13 @@ If it's not running, don't worry about it. You can run the daemon by simply runn
 
 ![Extra Credit - running pigpiod](https://user-images.githubusercontent.com/89857796/164799617-0f9181eb-9a7c-4776-880f-7765c25c3437.jpg)
 
+
+Sample code for DHT11 humidity sensor based on pigpio library can be found [here](https://github.com/cu-ecen-aeld/darshitagrawal_hwsingh27_shared/blob/master/humidity/humidity.c)  
+
+## Makefile
+
+Make sure to add `-lpigpio` as LIBS in your makefile.  
+  
 ## Test for possible GPIO pin damage 
 
 Run this [script](https://github.com/cu-ecen-aeld/darshitagrawal_hwsingh27_shared/blob/master/gpio/gpiotest.sh) to check which gpio pins are damaged and which are working. You can see the output after running this script as shown below: 
