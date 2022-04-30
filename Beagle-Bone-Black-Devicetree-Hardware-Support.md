@@ -63,7 +63,7 @@ After application of patch:
 
 **Testing the I2C bus:**
 
-You can use [these commands](https://www.abelectronics.co.uk/kb/article/1092/i2c-part-3---i-c-tools-in-linux) if you wish to test the working of the I2C bus before executing the userspace application code. These commands have been tested after installing i2c-tools package. 
+You can use [i2c detect commands](https://www.abelectronics.co.uk/kb/article/1092/i2c-part-3---i-c-tools-in-linux) if you wish to test the working of the I2C bus before executing the userspace application code. These commands have been tested after installing i2c-tools package. 
 Not all I2C buses can be used to interface with sensors. Check [link](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Beaglebone-Black-I2C-patch) to see which buses can be used. 
 
 ### **Other References:**
