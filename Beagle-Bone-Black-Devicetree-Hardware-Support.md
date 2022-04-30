@@ -4,7 +4,7 @@ See the pull request at https://github.com/cu-ecen-5013/buildroot-assignments-ba
 
 Also see the pull request at https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/16 which shows the steps to enable I2C-1 on the Beaglebone Black running bare Linux builf using buildroot.
 
-Updated I2C [patch](https://github.com/cu-ecen-aeld/final-project-Anshul-99/blob/b92e133479e07fbcd3fef906639e29fedf9bbf48/base_external/patches/linux/i2c1.patch)
+Updated I2C [patch](https://github.com/cu-ecen-aeld/final-project-Anshul-99/blob/b92e133479e07fbcd3fef906639e29fedf9bbf48/base_external/patches/linux/i2c1.patch) tested as of Buildroot version 2021.02.x
 
 Check [link](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Beaglebone-Black-I2C-patch) on which I2C bus is available and can be used to interface sensors. 
 
