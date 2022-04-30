@@ -51,3 +51,7 @@ Lastly, the sense hat needs the wheel library that is not provided in buildroot 
 * Gyroscope
 
 We have not verified joy stick functionality at this time.
+
+# Pull Request
+
+A pull request with changes described here can be found at [this link](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Raspberry-Pi-Sense-Hat-Support).
