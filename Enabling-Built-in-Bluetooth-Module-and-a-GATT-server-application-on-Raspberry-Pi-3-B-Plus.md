@@ -164,6 +164,11 @@ If using a mobile application as a client, enable notifications to see the rando
 
 ## Using RPi as a server(command line implementation)
 
+To run bluetoooth via command line implementation, bluetoothd executable needs to be run as Daemon before using bluetoothctl command.
+The following command needs to be run in root filesystem.
+```
+/usr/libexec/bluetooth/bluetoothd -E &
+```
 Interactive Command-line based tool started by running "bluetoothctl" in the terminal. Run the below commands to implement a Bluetooth server.
 
 ```
@@ -197,7 +202,8 @@ Now the server can be connected by any Bluetooth client or Bluetooth LE client a
 ## Note
 * If the device connection terminates immediately after connection, the reason could be that the client is already connected to the server. To resolve this if using a mobile as a client, click "Forget this device" in properties of the device found in the mobile's BlueTooth settings
 * For the C implementation, the name of the server is "short name". It can be changed by editing the btgatt-server.c file. The make file is to be updated to pull most recent contents before building again
-* `hciattach /dev/ttyAMA0 bcm43xx 921600 flow -` command is to be run to use AMA0 rather than `hciattach /dev/ttyS0 bcm43xx 115200 noflow -`
+* When bluetooth is enabled, UART 1 is assigned for bluetooth chip hence "hciattach /dev/ttyS0 bcm43xx 115200 noflow -" command is used to run bluetooth on S0 port.
+* Alternately, if you are using UART 0 port "hciattach /dev/ttyAMA0 bcm43xx 921600 flow - " ommand is used to run bluetooth on AMA0 port
 * If BlueZ utlities directory which contains btgatt-server is not found after installing, the directory can be found in the "/buildroot-assignments-base/buildroot/output/build" directory after a successful build
 
 ![Attach a serial UART to the Bluetooth stack](https://github.com/VenkatTata/buildroot-assignments-base/blob/master/Attaching-hci_uart.png)
