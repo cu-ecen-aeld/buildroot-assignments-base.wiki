@@ -26,10 +26,9 @@ If it's not running, don't worry about it. You can run the daemon by simply runn
 
 ![Extra Credit - running pigpiod](https://user-images.githubusercontent.com/89857796/164799617-0f9181eb-9a7c-4776-880f-7765c25c3437.jpg)
 
+## Sample Code
 
 Sample code for DHT11 humidity sensor based on pigpio library can be found [here](https://github.com/cu-ecen-aeld/darshitagrawal_hwsingh27_shared/blob/master/humidity/humidity.c)  
-
-## Makefile
 
 Make sure to add `-lpigpio` as LIBS in your makefile.  
   
