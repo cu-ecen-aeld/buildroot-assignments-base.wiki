@@ -59,7 +59,7 @@ Our modified patch file can be found [here](https://github.com/cu-ecen-aeld/fina
 The original patch file is meant to work for the default UART driver present in the Beaglebone Black. To make it work for our custom device driver we need to add the `compatible` member to the dtsi file. The kernel calls the `probe` routine if it finds a match between the `compatible` field in the device tree and an entry in the `of_match_table` provided by a given driver. 
  
 Here is a generic explanation of the code in the UART patch  
-`compatible = "serial"`         ->> [This](https://github.com/cu-ecen-aeld/final-project-sanishkharade/blob/d306292394210481e0272e497b08e49f9ca20413/base_external/patches/linux/0001-Added-UART-1-4-and-5-support-for-BeagleBone-Black.patch#L56) is used to identify a compatible device driver  
+`compatible = "serial"`         ->> This is used to identify a compatible device driver which gets matched [here](https://github.com/cu-ecen-aeld/final-project-kamini2801/blob/54138b4b6a84b97b435866263bd6b555a0d8ea18/aesd-uart-driver/main.c#L101) in the driver code  
 `pinctrl-names = "default"`     ->> This is the name that corresponds to the pin control mode  
 `pinctrl-0 = <&uart1_pins>`     ->> This binds the UART1 device to the pin control mode defined above  
 `status = "okay"`               ->> Setting status to “okay” will enable the device  
