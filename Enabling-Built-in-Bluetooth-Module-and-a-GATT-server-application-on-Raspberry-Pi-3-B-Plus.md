@@ -1,7 +1,6 @@
 **(The following changes should be made based on the raspberrypi3_defconfig)**
 # Built-in Bluetooth Module setup
-## Reference
-To enable Bluetooth in a Raspberry Pi 3b+ and pair a device through Yocto build. Refer [here](https://github.com/cu-ecen-aeld/yocto-assignments-base/wiki/Bluetooth-Support-for-yocto-build-and-verification)<br>
+This page describes configuration of Bluetooth on Raspberry Pi for Buildroot.  For Yocto instructions, see the page [here](https://github.com/cu-ecen-aeld/yocto-assignments-base/wiki/Bluetooth-Support-for-yocto-build-and-verification)<br>
 ## Settings in menuconfig:
 Change the C library from uClibc-ng to glibc  
 ```
