@@ -2,7 +2,7 @@
 This is a guide to create a simple facial recognition application using OpenCV3 on Buildroot for Raspberry Pi 3B+, 4 platform. This guide can be generalized to be used with other platforms. 
 
 ## Setup Instructions
-### Setup OpenCV
+### Setup OpenCV 3
 Use this [wiki page](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/OpenCV-3-Setup-in-Buildroot) to setup OpenCV on your platform.  
 **Note**: It will be much easier to setup if you are using Raspberry Pi 4 platform. For Raspberry Pi 3B or 3B+, or any other platform, carefully read the wiki page to install OpenCV on your platform correctly.   
 
