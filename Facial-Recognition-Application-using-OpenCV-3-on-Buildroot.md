@@ -171,3 +171,5 @@ The facial recognition application is now running successfully!
 
 ### References
 1. Saloni Shah's Final Project Repository issue [#2](https://github.com/cu-ecen-aeld/final-project-saloni1307/issues/2) & [#3](https://github.com/cu-ecen-aeld/final-project-saloni1307/issues/3)
+2. Installing dlib library patch. [Link](https://github.com/cu-ecen-aeld/buildroot/blob/package-dlib/package/dlib/0001-pybind11-cmake-ignore-the-check-between-host-python-.patch)
+3. OpenCV setup for Buildroot. [Link](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/OpenCV-3-Setup-in-Buildroot)
