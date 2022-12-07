@@ -3,7 +3,7 @@ The core of this project is capturing and streaming images over the network. Ach
 
 The easy solution is an off-the-shelf router+swtich+AP(Access Point) device where both the client and server Raspberry Pi's can be plugged in and are ready to go. But, a Raspberry Pi can be used as a router with router firmware. [OpenWRT](https://openwrt.org/) is one of the popular firmware available for the Raspberry pi and is extremely versatile. 
 
-The firmware is available as a pre-built [image](https://openwrt.org/toh/raspberry_pi_foundation/raspberry_pi) or it can also be built from [source](https://openwrt.org/docs/guide-developer/toolchain/use-buildsystem), similar to using Buildroot. 
+The firmware is available as a pre-built [image](https://openwrt.org/toh/raspberry_pi_foundation/raspberry_pi) or it can also be built from [source](https://openwrt.org/docs/guide-developer/toolchain/use-buildsystem), similar to building with Buildroot. 
 
 # Why OpenWRT 
 * OpenWRT is open-source and is implemented on base Linux. 
