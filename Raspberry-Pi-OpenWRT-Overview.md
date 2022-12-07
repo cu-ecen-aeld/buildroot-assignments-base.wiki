@@ -12,7 +12,7 @@ The firmware is available as a pre-built [image](https://openwrt.org/toh/raspber
 * Pre-built images are available.
 
 # Hardware Used
-A Raspberry Pi 3B+ was used as the platform for OpenWRT, it has one 100M ethernet port and WiFi Radios which can be set up as an AP. Another USB to Ethernet adapter has been used to set up the secondary ethernet interface. 
+A Raspberry Pi 3B+ was used as the platform for OpenWRT, it has one 100M ethernet port and WiFi Radios which can be set up as an AP. Another [USB to Ethernet adapter](https://www.amazon.com/USB-Ethernet-Adapter-Gigabit-Switch/dp/B09GRL3VCN/ref=sr_1_3?keywords=usb+to+ethernet&qid=1670382729&sr=8-3) has been used to set up the secondary ethernet interface. 
 
 # Configuring OpenWRT for the Project
 ![Router Configuration](https://user-images.githubusercontent.com/18268460/205519570-3b8f0668-6a90-4c1c-97f6-148a9a256fe3.jpg)
