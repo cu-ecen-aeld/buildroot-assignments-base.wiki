@@ -23,6 +23,7 @@ Here is a step by step instructions to set up OpenWRT on a Raspberry Pi.
 3. When OpenWRT boots up, the ethernet port on the Raspberry Pi is configured to use the static IP **192.168.1.1** and the wireless network is not setup. OpenWRT can be reached via HDMI out of the Raspberry Pi or by connecting to the ethernet port of the Pi via another computer and navigating to http://192.168.1.1 to access Luci, the web UI for the router. One can also SSH into the router at the same IP.
 4. Set a new password by running the following command
 > passwd root
+5. 
 
 Most of the configuration was done by editing the 'network' and 'dhcp' config files under /etc/config/. These changes can also be performed using the online UI Luci.
 
