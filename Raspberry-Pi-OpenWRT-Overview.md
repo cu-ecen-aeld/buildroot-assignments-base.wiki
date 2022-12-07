@@ -15,7 +15,14 @@ The firmware is available as a pre-built [image](https://openwrt.org/toh/raspber
 A Raspberry Pi 3B+ was used as the platform for OpenWRT, it has one 100M ethernet port and WiFi Radios which can be set up as an AP. Another [USB to Ethernet adapter](https://www.amazon.com/USB-Ethernet-Adapter-Gigabit-Switch/dp/B09GRL3VCN/ref=sr_1_3?keywords=usb+to+ethernet&qid=1670382729&sr=8-3) has been used to set up the secondary ethernet interface. 
 
 # Configuring OpenWRT for the Project
-![Router Configuration](https://user-images.githubusercontent.com/18268460/205519570-3b8f0668-6a90-4c1c-97f6-148a9a256fe3.jpg)
+
+Here is a step by step instructions to set up OpenWRT on a Raspberry Pi. 
+
+1. Download the prebuit[image](https://openwrt.org/toh/raspberry_pi_foundation/raspberry_pi) corresponding to the version of your Raspberry Pi. You can also choose to build it from [source](https://openwrt.org/docs/guide-developer/toolchain/use-buildsystem).
+2. The image can be flashed onto the SD card using the Raspberry Pi imager. 
+3. When OpenWRT boots up, the ethernet port on the Raspberry Pi is configured to use the static IP **192.168.1.1** and the wireless network is not setup. OpenWRT can be reached via HDMI out of the Raspberry Pi or by connecting to the ethernet port of the Pi via another computer and navigating to http://192.168.1.1 to access Luci, the web UI for the router. One can also SSH into the router at the same IP.
+4. Set a new password by running the following command
+> passwd root
 
 Most of the configuration was done by editing the 'network' and 'dhcp' config files under /etc/config/. These changes can also be performed using the online UI Luci.
 
@@ -25,6 +32,8 @@ The networks are setup as shown above;
 * To enable routing between the two networks, an IP routing rule has been added. This allows the packets from one subnet to be able to reach the other and vice versa. 
 * The WiFi is configured with an SSID and a password.
 * The two Raspberry Pis in the project will connect to the two ethernet interfaces and will be assigned IP Addresses. These IP addresses will be configured to be static.
+
+![Router Configuration](https://user-images.githubusercontent.com/18268460/205519570-3b8f0668-6a90-4c1c-97f6-148a9a256fe3.jpg)
 
 Here is a [YouTube Video](https://youtu.be/_pBf2hGqXL8) with basic setup instructions.
  
