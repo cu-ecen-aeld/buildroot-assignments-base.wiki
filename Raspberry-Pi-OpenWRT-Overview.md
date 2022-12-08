@@ -23,7 +23,14 @@ Here is a step by step instructions to set up OpenWRT on a Raspberry Pi.
 3. When OpenWRT boots up, the ethernet port on the Raspberry Pi is configured to use the static IP **192.168.1.1** and the wireless network is not setup. OpenWRT can be reached via HDMI out of the Raspberry Pi or by connecting to the ethernet port of the Pi via another computer and navigating to http://192.168.1.1 to access Luci, the web UI for the router. One can also SSH into the router at the same IP.
 4. Set a new password by running the following command
 > passwd root
-5. 
+5. At this point the single ethernet interface is configured to a static address and DHCP server is enabled, and the WiFi Access point is not enabled. 
+6. To convert the existing setup to include additional ethernet interfaces, USB to ethernet adapters can be used. Most of the USB to Ethernet adapters are USB3.0 and will need the following kernel driver to be installed. 
+>kmod-usb-net-asix-ax88179
+The driver can be installed using the opkg package manager or via the web interface of the router, in the software section.
+
+
+
+Here is a [YouTube Video](https://youtu.be/_pBf2hGqXL8) with basic setup instructions.
 
 Most of the configuration was done by editing the 'network' and 'dhcp' config files under /etc/config/. These changes can also be performed using the online UI Luci.
 
@@ -36,6 +43,6 @@ The networks are setup as shown above;
 
 ![Router Configuration](https://user-images.githubusercontent.com/18268460/205519570-3b8f0668-6a90-4c1c-97f6-148a9a256fe3.jpg)
 
-Here is a [YouTube Video](https://youtu.be/_pBf2hGqXL8) with basic setup instructions.
+
  
 
