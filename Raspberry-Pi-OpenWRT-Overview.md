@@ -50,7 +50,7 @@ Here is a [YouTube Video](https://youtu.be/_pBf2hGqXL8) with basic setup instruc
 
 # Configuring OpenWRT for the Project
 
-Most of the configuration was done by editing the following files.
+![Router Configuration](https://user-images.githubusercontent.com/18268460/205519570-3b8f0668-6a90-4c1c-97f6-148a9a256fe3.jpg)
 
 The networks are setup as shown above;
 * Two subnets (192.168.1.x & 192.168.2.x) are set up and tied to the two ethernet interfaces. The WiFi has been tied with the first subnet. 
@@ -58,9 +58,5 @@ The networks are setup as shown above;
 * To enable routing between the two networks, an IP routing rule has been added. This allows the packets from one subnet to be able to reach the other and vice versa. 
 * The WiFi is configured with an SSID and a password.
 * The two Raspberry Pis in the project will connect to the two ethernet interfaces and will be assigned IP Addresses. These IP addresses will be configured to be static.
-
-![Router Configuration](https://user-images.githubusercontent.com/18268460/205519570-3b8f0668-6a90-4c1c-97f6-148a9a256fe3.jpg)
-
-
  
 
