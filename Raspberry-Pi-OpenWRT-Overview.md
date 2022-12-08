@@ -14,8 +14,7 @@ The firmware is available as a pre-built [image](https://openwrt.org/toh/raspber
 # Hardware Used
 A Raspberry Pi 3B+ was used as the platform for OpenWRT, it has one 100M ethernet port and WiFi Radios which can be set up as an AP. Another [USB to Ethernet adapter](https://www.amazon.com/USB-Ethernet-Adapter-Gigabit-Switch/dp/B09GRL3VCN/ref=sr_1_3?keywords=usb+to+ethernet&qid=1670382729&sr=8-3) has been used to set up the secondary ethernet interface. 
 
-# Configuring OpenWRT for the Project
-
+# OpenWRT Basic Configuration
 Here is a step by step instructions to set up OpenWRT on a Raspberry Pi. 
 
 1. Download the prebuit[image](https://openwrt.org/toh/raspberry_pi_foundation/raspberry_pi) corresponding to the version of your Raspberry Pi. You can also choose to build it from [source](https://openwrt.org/docs/guide-developer/toolchain/use-buildsystem).
@@ -28,12 +27,22 @@ Here is a step by step instructions to set up OpenWRT on a Raspberry Pi.
 >kmod-usb-net-asix-ax88179
 
 The driver can be installed using the opkg package manager or via the web interface of the router, in the software section.
+This can be done once the Raspberry Pi's ethernet interface has been reconfigured to access the internet. 
+First the /etc/config/network should be edited to be reconfigured, the static IP address needs to be set to the IP range of the upstream router. 
+DNS and gateway also have to be added as shown below. 
+![image](https://user-images.githubusercontent.com/18268460/206586947-e669118a-8e2b-40b5-8da3-71df3d93126f.png)
 
 
+7. Once the driver is installed, an additional ethernet port can be attached to the Pi and configured as a new interface. This interface can be used as a WAN port by setting it up as a DHCP client and the firewall zone to WAN. This port can be used to connect to an upstream router to access the internet. 
+
+8. Lastly the wireless radio can be enabled from the wireless settings on the web interface. 
 
 Here is a [YouTube Video](https://youtu.be/_pBf2hGqXL8) with basic setup instructions.
 
-Most of the configuration was done by editing the 'network' and 'dhcp' config files under /etc/config/. These changes can also be performed using the online UI Luci.
+
+# Configuring OpenWRT for the Project
+
+Most of the configuration was done by editing the following files.
 
 The networks are setup as shown above;
 * Two subnets (192.168.1.x & 192.168.2.x) are set up and tied to the two ethernet interfaces. The WiFi has been tied with the first subnet. 
