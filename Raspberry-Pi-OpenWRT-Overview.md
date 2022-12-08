@@ -31,7 +31,7 @@ This can be done once the Raspberry Pi's ethernet interface has been reconfigure
 First, the /etc/config/network should be edited to be reconfigured, the static IP address needs to be set to the IP range of the upstream router. 
 DNS and gateway also have to be added as shown below. 
 
-![image](https://user-images.githubusercontent.com/18268460/206586947-e669118a-8e2b-40b5-8da3-71df3d93126f.png)
+![image](https://user-images.githubusercontent.com/18268460/206588137-485790d2-0526-4934-933e-7a1ed7ae636d.png)
 
 Lastly, DCHP should be disabled on this interface by writing "option ignore '1'" under dhcp lan in the /etc/config/dhcp file. As shown below. 
 
