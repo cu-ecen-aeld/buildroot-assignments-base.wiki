@@ -59,5 +59,11 @@ For [our project](https://github.com/cu-ecen-aeld/final-project-GautamaGandhi) w
 * To enable routing between the two networks, an IP routing rule has been added. This allows the packets from one subnet to be able to reach the other and vice versa. 
 * The WiFi is configured with an SSID and a password.
 * The two Raspberry Pis in the project will connect to the two ethernet interfaces and will be assigned IP Addresses. These IP addresses will be configured to be static.
- 
+
+# Running Your Own Code on the OpenWRT Router
+Even though the Raspberry Pi is configured to be a router, any of your code can still be deployed since it is still a Linux machine. 
+Ideally one can run things like MQTT servers, Management Servers, IoT backends and network monitoring tools. Since we also have access to the GPIOs, we can also deploy applications which make use of GPIO and hardware peripherals. 
+
+For our project, we deployed a Node-RED server which hosted a Management interface to control the Demo. 
+
 
