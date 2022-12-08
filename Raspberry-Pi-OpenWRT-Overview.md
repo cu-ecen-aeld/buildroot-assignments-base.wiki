@@ -28,10 +28,15 @@ Here is a step by step instructions to set up OpenWRT on a Raspberry Pi.
 
 The driver can be installed using the opkg package manager or via the web interface of the router, in the software section.
 This can be done once the Raspberry Pi's ethernet interface has been reconfigured to access the internet. 
-First the /etc/config/network should be edited to be reconfigured, the static IP address needs to be set to the IP range of the upstream router. 
+First, the /etc/config/network should be edited to be reconfigured, the static IP address needs to be set to the IP range of the upstream router. 
 DNS and gateway also have to be added as shown below. 
+
 ![image](https://user-images.githubusercontent.com/18268460/206586947-e669118a-8e2b-40b5-8da3-71df3d93126f.png)
 
+Lastly, DCHP should be disabled on this interface by writing "option ignore '1'" under dhcp lan in the /etc/config/dhcp file. As shown below. 
+
+![image](https://user-images.githubusercontent.com/18268460/206588057-26047459-ec1d-4204-b434-4ed04f343e81.png)
+ 
 
 7. Once the driver is installed, an additional ethernet port can be attached to the Pi and configured as a new interface. This interface can be used as a WAN port by setting it up as a DHCP client and the firewall zone to WAN. This port can be used to connect to an upstream router to access the internet. 
 
