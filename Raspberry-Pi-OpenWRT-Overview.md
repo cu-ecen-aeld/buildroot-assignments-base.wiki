@@ -37,6 +37,7 @@ Lastly, DCHP should be disabled on this interface by writing "option ignore '1'"
 
 ![image](https://user-images.githubusercontent.com/18268460/206588057-26047459-ec1d-4204-b434-4ed04f343e81.png)
  
+After a reboot, this interface can be used to access the internet. The USB to Ethernet adapter or any other package can be installed via the web interface or using the opkg package manager. 
 
 7. Once the driver is installed, an additional ethernet port can be attached to the Pi and configured as a new interface. This interface can be used as a WAN port by setting it up as a DHCP client and the firewall zone to WAN. This port can be used to connect to an upstream router to access the internet. 
 
