@@ -26,6 +26,7 @@ Here is a step by step instructions to set up OpenWRT on a Raspberry Pi.
 5. At this point the single ethernet interface is configured to a static address and DHCP server is enabled, and the WiFi Access point is not enabled. 
 6. To convert the existing setup to include additional ethernet interfaces, USB to ethernet adapters can be used. Most of the USB to Ethernet adapters are USB3.0 and will need the following kernel driver to be installed. 
 >kmod-usb-net-asix-ax88179
+
 The driver can be installed using the opkg package manager or via the web interface of the router, in the software section.
 
 
