@@ -1,0 +1,27 @@
+
+
+Node-RED is a visual programming tool that allows users to create applications by connecting "nodes" together. It is often used for Internet of Things (IoT) applications but can be used for a wide variety of purposes. It is built on top of Node.js, a JavaScript runtime environment, and uses a flow-based programming model, which means that applications are created by connecting together small units of functionality, or "nodes," in a visual manner.
+
+## Node-RED installation
+* First we installed git, node.js and npm on the OpenWRT router with the opkg package manager 
+
+Node-RED installation via NPM was not successful with the following command due to dependency issues. 
+
+* npm install node-red
+'npm audit fix --force' failed as well. 
+Hence the source code for Node-RED was cloned from (https://github.com/node-red/node-red) and the following commands were used to install and build the code. 
+1. npm install (install packages)
+2. npm run build (build root)
+3. npm start (start the node-red sever)
+
+In the above process, we were able to run Node-RED at localhost:1880 on the OpenWRT Raspberry Pi. 
+
+## What is a Management Port 
+Most AESD projects involve one or the other way to communicate over the network, typically TCP sockets. 
+
+## Management Interface with TCP Socket 
+![management_port](https://user-images.githubusercontent.com/18268460/205520316-4a42a2cc-fdb4-47f9-856a-4d06e95a9fba.jpg)
+* In our setup, we have a UI with control elements to manage the demo and features. This control/management data is sent over to the client and server over TCP sockets. The client and server implement a secondary management socket on a different thread to receive these messages and act on the main thread which is running the demo. The above diagram shows the implementation. 
+* This issue tracker has screenshots of the software setup (router and Node-RED).
+
+The issue tracker -> [issue](https://github.com/cu-ecen-aeld/final-project-GautamaGandhi/issues/14)
