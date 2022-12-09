@@ -6,12 +6,12 @@ Node-RED is a visual programming tool that allows users to create applications b
 
 
 ## Node-RED installation 
-* First we installed git, node.js and npm on the OpenWRT router with the opkg package manager 
+First we installed Git, Node.js and npm on the OpenWRT router with the opkg package manager 
 
 Node-RED installation via NPM was not successful with the following command due to dependency issues. 
 
-* npm install node-red
-'npm audit fix --force' failed as well. 
+> npm install node-red
+ 
 Hence the source code for Node-RED was cloned from (https://github.com/node-red/node-red) and the following commands were used to install and build the code. 
 1. npm install (install packages)
 2. npm run build (build root)
