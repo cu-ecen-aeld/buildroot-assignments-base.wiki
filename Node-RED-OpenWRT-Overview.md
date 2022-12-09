@@ -24,11 +24,9 @@ With the above process, we were able to run Node-RED at localhost:1880 on the Op
 This process can vary based on the init system, on OpenWRT you can follow the following steps. 
  1. Create a script called 'S99StartNodeRed' and put the following lines in the script.
 
-> #!/bin/sh
-
-> cd /path/to/node-red/folder
-
-> npm start
+` #!/bin/sh`
+ `cd /path/to/node-red/folder`
+ `npm start`
 
 
 
