@@ -19,6 +19,19 @@ Hence the source code for Node-RED was cloned from (https://github.com/node-red/
 
 With the above process, we were able to run Node-RED at localhost:1880 on the OpenWRT Raspberry Pi. 
 
+## Starting Node-RED on Bootup
+
+This process can vary based on the init system, on OpenWRT you can follow the following steps. 
+ 1. Create a script called 'S99StartNodeRed' and put the following lines in the script.
+
+> #!/bin/sh
+cd /path/to/node-red/folder
+npm start
+
+
+
+
+
 ## What is a Management Port 
 Most AESD projects involve one or the other way to communicate over the network, typically TCP sockets. 
 
