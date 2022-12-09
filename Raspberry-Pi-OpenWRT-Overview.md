@@ -50,7 +50,7 @@ Here is a [YouTube Video](https://youtu.be/_pBf2hGqXL8) with basic setup instruc
 
 # Configuring OpenWRT for the Project
 
-For [our project](https://github.com/cu-ecen-aeld/final-project-GautamaGandhi) we needed two Raspberry Pi's to be able to communicate over a wired network. Hence the additional USB to Ethernet adapter was set up as another local network and not a WAN port. The below diagram shows the setup. 
+In [this project](https://github.com/cu-ecen-aeld/final-project-GautamaGandhi) two Raspberry Pis are to be able to communicate over a wired network. Hence the additional USB to Ethernet adapter was set up as another local network and not a WAN port. The below diagram shows the setup. 
 
 ![Router Configuration](https://user-images.githubusercontent.com/18268460/205519570-3b8f0668-6a90-4c1c-97f6-148a9a256fe3.jpg)
 
@@ -64,6 +64,6 @@ For [our project](https://github.com/cu-ecen-aeld/final-project-GautamaGandhi) w
 Even though the Raspberry Pi is configured to be a router, any of your code can still be deployed since it is still a Linux machine. 
 Ideally one can run things like MQTT servers, Management Servers, IoT backends and network monitoring tools. Since we also have access to the GPIOs, we can also deploy applications which make use of GPIO and hardware peripherals. 
 
-For our project, we deployed a Node-RED server which hosted a Management interface to control the Demo. 
+Here is a [link](https://github.com/cu-ecen-aeld/final-project-GautamaGandhi) to a project which implements a management server running on OpenWRT using [Node-RED](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Node-RED-OpenWRT-Overview).  
 
 
