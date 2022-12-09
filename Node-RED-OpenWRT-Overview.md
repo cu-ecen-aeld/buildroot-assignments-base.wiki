@@ -25,7 +25,9 @@ This process can vary based on the init system, on OpenWRT you can follow the fo
  1. Create a script called 'S99StartNodeRed' and put the following lines in the script.
 
 > #!/bin/sh
+
 > cd /path/to/node-red/folder
+
 > npm start
 
 
