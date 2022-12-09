@@ -64,6 +64,8 @@ In [this project](https://github.com/cu-ecen-aeld/final-project-GautamaGandhi) t
 Even though the Raspberry Pi is configured to be a router, any of your code can still be deployed since it is still a Linux machine. 
 Ideally one can run things like MQTT servers, Management Servers, IoT backends and network monitoring tools. Since we also have access to the GPIOs, we can also deploy applications which make use of GPIO and hardware peripherals. 
 
-Here is a [link](https://github.com/cu-ecen-aeld/final-project-GautamaGandhi) to a project which implements a management server running on OpenWRT using [Node-RED](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Node-RED-OpenWRT-Overview).  
+Here is a [link](https://github.com/cu-ecen-aeld/final-project-GautamaGandhi) to a project which implements a management server running on OpenWRT using Node-RED.
+
+This [wiki page](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Node-RED-OpenWRT-Overview) contains more information about installing Node-RED on OpenWRT and setting up a management server. 
 
 
