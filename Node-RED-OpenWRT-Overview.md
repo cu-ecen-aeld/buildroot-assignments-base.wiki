@@ -2,6 +2,9 @@
 
 Node-RED is a visual programming tool that allows users to create applications by connecting "nodes" together. It is often used for Internet of Things (IoT) applications but can be used for a wide variety of purposes. It is built on top of Node.js, a JavaScript runtime environment, and uses a flow-based programming model, which means that applications are created by connecting together small units of functionality, or "nodes," in a visual manner.
 
+![image](https://user-images.githubusercontent.com/18268460/206592645-7a93c55e-1872-435f-b761-0efae9d99026.png)
+
+
 ## Node-RED installation 
 * First we installed git, node.js and npm on the OpenWRT router with the opkg package manager 
 
