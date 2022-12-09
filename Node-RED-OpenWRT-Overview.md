@@ -61,7 +61,9 @@ It is preferred to run the management socket on a thread separate from the appli
 An implementation for a project is explained below with links to relevant pieces of code. 
 
 ## Management Interface with TCP Socket 
-![management_port](https://user-images.githubusercontent.com/18268460/205520316-4a42a2cc-fdb4-47f9-856a-4d06e95a9fba.jpg)
+
+![management_port](https://user-images.githubusercontent.com/18268460/206604657-ce8c7855-f777-47d5-ac52-d3bbf208f6ac.jpg)
+
 * In this setup, there is a UI with control elements to manage the demo and features. This control/management data is sent over to the client and server over TCP sockets. The client and server implement a secondary management socket on a different thread to receive these messages and act on the main thread which is running the demo. The above diagram shows the implementation. 
 * The code to set up a management socket and parse simple commands can be found [here](https://github.com/cu-ecen-aeld/final-project-GautamaGandhi/blob/main/capture_server/server.c) in the main function.
 
