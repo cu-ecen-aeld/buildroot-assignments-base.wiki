@@ -30,6 +30,13 @@ This process can vary based on the init system, on OpenWRT you can follow the fo
 
  `npm start`
 
+2. Give the execution permission by running the following command.
+
+> chmod +x S99StartNodeRed
+
+
+Alternatively, you can also copy the Node-RED binary which is built to the /usr/bin directory and execute it from an init script. 
+
 
 
 
