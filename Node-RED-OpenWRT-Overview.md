@@ -47,14 +47,15 @@ The nodes to communicate over TCP are available by default and can be used to li
 There are specific nodes to receive or send data. When data is fed into the input of a TCP out node, the data is sent over TCP to the connected. 
 
 Additional nodes can be installed via the 'Manage Palette' sub-menu.
-In the below image,the 'node-red-dashboard' (installed via palette) is a collection of nodes with which a functional dashboard can be created.
+In the below image, the 'node-red-dashboard' (installed via palette) is a collection of nodes with which a functional dashboard can be created.
 
 ![image](https://user-images.githubusercontent.com/18268460/206599627-08aa094d-4489-46ef-bda2-f25b513736db.png)
 
 Note: Internet Access is needed on the OpenWRT Router to install new nodes into Node-RED.  
 
-## What is a Management Port 
-Most AESD projects involve one or the other way to communicate over the network, typically TCP sockets. 
+## Using Node-RED on OpenWRT to Manage Applications on the Network
+
+Node-RED on OpenWRT can be used to set up a Management Server to send commands to the Applications running on the network. The Applications on the network will need to implement a socket to connect to the management server. It is preferred to run the management socket on a thread separate from the application code. 
 
 ## Management Interface with TCP Socket 
 ![management_port](https://user-images.githubusercontent.com/18268460/205520316-4a42a2cc-fdb4-47f9-856a-4d06e95a9fba.jpg)
