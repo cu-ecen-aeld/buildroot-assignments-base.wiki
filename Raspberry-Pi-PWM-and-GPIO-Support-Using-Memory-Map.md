@@ -17,6 +17,7 @@ This file can be accessed by programs that have appropriate privileges, such as 
 <img width="212" alt="image" src="https://user-images.githubusercontent.com/89439419/206591956-aeb79619-3505-4044-84d7-bd26393ce174.png">
 
 Accessing /dev/mem allows programs to read and write directly to the main memory of the system, which can be useful for debugging and other low-level tasks.
+
 Reference: https://man7.org/linux/man-pages/man4/mem.4.html
 
 # Mmap
