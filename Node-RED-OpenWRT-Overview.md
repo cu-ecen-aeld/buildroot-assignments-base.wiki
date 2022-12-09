@@ -39,7 +39,16 @@ Alternatively, you can also copy the Node-RED binary which is built to the /usr/
 
 
 
+# Setting up Node-RED to communicate over TCP
 
+![image](https://user-images.githubusercontent.com/18268460/206597401-0eb890ce-4053-46d5-b397-b2567a2b9b33.png)
+
+The nodes to communicate over TCP are available by default and can be used to listen or connect to a TCP socket on a specific port of a host on the network. 
+There are specific nodes to receive or send data. When data is fed into the input of a TCP out node, the data is sent over TCP to the connected. 
+
+Additional nodes can be installed via the 'Manage Palette' sub-menu.
+![image](https://user-images.githubusercontent.com/18268460/206599627-08aa094d-4489-46ef-bda2-f25b513736db.png)
+  
 
 ## What is a Management Port 
 Most AESD projects involve one or the other way to communicate over the network, typically TCP sockets. 
