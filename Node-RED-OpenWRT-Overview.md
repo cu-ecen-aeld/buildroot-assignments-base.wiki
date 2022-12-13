@@ -6,7 +6,7 @@ Node-RED is a visual programming tool that allows users to create applications b
 
 
 ## Node-RED installation 
-First we installed Git, Node.js and npm on the OpenWRT router with the opkg package manager 
+First we installed Git, Node.js and npm on the [OpenWRT Router ](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Raspberry-Pi-OpenWRT-Overview) with the opkg package manager 
 
 Node-RED installation via NPM was not successful with the following command due to dependency issues. 
 
