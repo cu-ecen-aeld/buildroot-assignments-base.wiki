@@ -33,7 +33,7 @@ DNS and gateway also have to be added as shown below.
 
 ![image](https://user-images.githubusercontent.com/18268460/206588137-485790d2-0526-4934-933e-7a1ed7ae636d.png)
 
-Lastly, DCHP should be disabled on this interface by writing "option ignore '1'" under dhcp lan in the /etc/config/dhcp file. As shown below. 
+Lastly, DHCP should be disabled on this interface by writing "option ignore '1'" under dhcp lan in the /etc/config/dhcp file. As shown below. 
 
 ![image](https://user-images.githubusercontent.com/18268460/206588057-26047459-ec1d-4204-b434-4ed04f343e81.png)
  
