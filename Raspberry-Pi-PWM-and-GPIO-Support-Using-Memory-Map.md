@@ -15,6 +15,12 @@ This file can be accessed by programs that have appropriate privileges, such as 
 
 <img width="212" alt="image" src="https://user-images.githubusercontent.com/89439419/206591956-aeb79619-3505-4044-84d7-bd26393ce174.png">
 
+The CONFIG_STRICT_DEVMEM flag can be viewed in the buildroot repository by typing the `make linux-menuconfig ` and searching for the STRICT_DEVMEM flag.
+ The output should look like this: 
+
+![image](https://user-images.githubusercontent.com/89439419/207977215-3d0deeaf-41a3-4b20-a57c-846401442259.png)
+
+
 Accessing /dev/mem allows programs to read and write directly to the main memory of the system, which can be useful for debugging and other low-level tasks.
 Reference: https://man7.org/linux/man-pages/man4/mem.4.html
 
@@ -119,7 +125,7 @@ The command line arguments determine the GPIO number and PWM channel to be used 
 
 This program can be compiled using the Makefile and requires root privileges to be executed. The Makefile has been modified so that it can be used with a build system. The forked repository can be added and run as a package on a custom build. The functionality can be viewed on an LED by running this program with the circuit connected to the specified PWM pin. 
 
-The following image depicts the test results on a Raspberry Pi 4. The PWM functionality on an LED circuit can be viewed [here](https://github.com/cu-ecen-aeld/final-project-GautamaGandhi/issues/15). 
+The following image depicts the test results on a Raspberry Pi 4. The PWM functionality on an LED circuit can be viewed [here](https://github.com/cu-ecen-aeld/final-project-GautamaGandhi/issues/15). The Buildroot package for the same can be found [here](https://github.com/cu-ecen-aeld/final-project-neohere97/tree/main/base_external/package/pwm-test).
 
 <img width="257" alt="image" src="https://user-images.githubusercontent.com/89439419/206605158-f7cbbdf0-288e-4912-98ef-4a0faa8e2af0.png">
 
