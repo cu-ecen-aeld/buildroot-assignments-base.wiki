@@ -13,7 +13,7 @@ If you face merge issues, do a
 ```
 git pull buildroot-base master --allow-unrelated-histories
 ```
-to merge in the changes.  If not, you can copy the content of your scripts manually.
+to merge in the changes.  You can also copy the content of your scripts manually.
 
 2. See your specific hardware instructions for this step.
 
@@ -24,3 +24,11 @@ to merge in the changes.  If not, you can copy the content of your scripts manua
 5. Save configuration using `save_config.sh`
 
 6. Run `build.sh` to build the project.  When build completes you should see a `buildroot/output/images/sdcard.img` file generated.  This is an image you can write to an sdcard.
+
+# Upgrading to new buildroot releases or Changing Hardware Platforms
+
+The contents of the `hw-rpi` and similar branches on the `buildroot-assignments-base` repository assume a specific configuration for a specific type of hardware as well as a specific buildroot release branch commit.
+
+After upgrading the buildroot submodule or changing the buildroot configuraiton referenced in `shared.sh` you must:
+1. Delete the configuration file under `base_external/configs`.
+2. Run a clean build.
