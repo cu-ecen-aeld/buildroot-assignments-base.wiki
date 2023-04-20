@@ -32,3 +32,9 @@ The contents of the `hw-rpi` and similar branches on the `buildroot-assignments-
 After upgrading the buildroot submodule or changing the buildroot configuraiton referenced in `shared.sh` you must:
 1. Delete the configuration file under `base_external/configs`.
 2. Run a clean build.
+
+## Emulating Raspberry Pi 3 on QEMU ##
+1. If trying to emulate Rpi3 on QEMU, then please note that Rpi3 is only supported in `qemu-system-aarch64` as a 64-bit machine. This means the shared.sh must be modified to tell buildroot to compile for RPi3 64-bit.
+2. Ensure `QEMU_DEFCONFIG=configs/raspberrypi3_64_defconfig` is present in shared.sh
+3. Delete the configuration file under `base_external/configs`.
+4. Run a clean build.
