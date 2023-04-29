@@ -1,15 +1,15 @@
-# Overview
+# NGINX
 
 This page describes how to set up the **NGINX server** on Buildroot for Raspberry Pi. A working example for Raspberry Pi can be found at this [Pull Request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/17)
 
-# Introduction
+## Introduction
 
 nginx [engine x] is an HTTP and reverse proxy server, a mail proxy server, and a generic TCP/UDP proxy server, originally written by Igor Sysoev. Wordpress.com and Netflix are the success stories based on nginx.
 Reference - https://nginx.org/en/
 
 All the documentation related to the nginx server can be found at - https://nginx.org/en/docs/
 
-# Implementation Steps:
+## Implementation Steps:
 
 1. This example shows working nginx server configure for Raspberry Pi using Buildroot.
 2. For setting up nginx server follow the steps mentioned below, in the Buildroot base repository:
@@ -50,10 +50,10 @@ All the documentation related to the nginx server can be found at - https://ngin
 
 The image shows the IP address assigned to Raspberry pi as 10.0.0.13.
 
-# References Used/Leverage code:
+## References Used/Leverage code:
 [Reference used](https://github.com/haxxorsid/remote-temp-humidity-rpi)
 
-# Demo 
+## Demo 
 
  Access this address from your local network and the Web page is displayed as shown below:
 
@@ -61,6 +61,9 @@ The image shows the IP address assigned to Raspberry pi as 10.0.0.13.
 
 In this way, the nginx server is set up using Buildroot on Raspberry Pi.
 
+# Apache
+
+TODO: Add content
 
 
  
