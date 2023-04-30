@@ -112,6 +112,8 @@ now run ./save_config.sh and build again. After that flash the image to SD card.
 To check if the web server is working. Connect your PC to the same router network. Try accessing the IP address from a browser: 192.168.43.205 and the .html/.php file as given below <br />
 ![image](https://user-images.githubusercontent.com/112114712/235331419-6133c05b-7f10-4f80-97cb-e15e5f19eef1.png)
 
+For a working Example , check this repository for the buildroot configurations: - https://github.com/cu-ecen-aeld/final-project-ayswariya088
+
 
 
 
