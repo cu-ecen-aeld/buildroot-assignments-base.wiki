@@ -63,7 +63,11 @@ In this way, the nginx server is set up using Buildroot on Raspberry Pi.
 
 # Apache
 
-TODO: Add content
+## Creating a local web server using Apache
+We can host a web server by installing and running a server application inside Buildroot. NGINX
+and Apache are two such open-source server applications. I have used Apache to create the
+local server. Below are the steps followed:
+
 
 
  
