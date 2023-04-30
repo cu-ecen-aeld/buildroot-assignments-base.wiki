@@ -114,6 +114,11 @@ To check if the web server is working. Connect your PC to the same router networ
 
 For a working Example , check this repository for the buildroot configurations: - https://github.com/cu-ecen-aeld/final-project-ayswariya088
 
+### References 
+1. https://github.com/TOLDOTECHNIK/buildroot-webkit/issues/13
+2. https://www.instructables.com/Connecting-Your-Raspberry-Pi-to-the-Web/
+3. https://docplayer.net/230651206-Building-an-embedded-web-server-with-buildroot.html
+
 
 
 
