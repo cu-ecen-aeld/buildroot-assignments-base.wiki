@@ -85,7 +85,7 @@ To Add web files according to your customizations, add them at /rootfs_overlay/u
 This webpage written in .html or .php will be displayed once we access the server.
 
 In order to determine which directory to save html file, always check the httpd.conf file, which is the default setup for the server<br />
-In this the section  DocumentRoot indicates the location to save the documents to be displayed in the server<br />
+In this the section  DocumentRoot indicates the location to save the documents <br />
 ![image](https://user-images.githubusercontent.com/112114712/235331493-cad20ee3-561b-460f-a3e7-e2f16a3703c8.png)
 
 - Step 4: <br />
