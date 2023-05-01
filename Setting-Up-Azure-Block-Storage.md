@@ -100,7 +100,7 @@ Verify data by right clicking on file1.txt, view/edit option.
 In conclusion, creating an Azure Blob Storage account is a straightforward process that can greatly benefit businesses of all sizes. With its scalability, security, and accessibility features, Azure Blob Storage is a reliable solution for storing and managing large amounts of unstructured data. Whether you're a small startup or a large corporation, Azure Blob Storage can help to streamline the data management and improve overall business operations. I hope this guide has been helpful in getting someone started with Azure Blob Storage, and I encourage the reader to explore the many other features that Azure has to offer.
 
 
-# Reference
+# References
 1. Rest API: https://learn.microsoft.com/en-us/rest/api/azure/
 2. Basics of Azure blob storage : https://www.youtube.com/watch?v=Zm7vPBlq8Wg
 3. How create Azure blob storage : https://www.youtube.com/watch?v=S5nqaQRHXrE
