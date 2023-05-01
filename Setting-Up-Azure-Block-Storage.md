@@ -17,7 +17,7 @@ Click on resource icon. This will take to the next screen, where storage service
  
 ![image](https://user-images.githubusercontent.com/111943882/235399411-b8f9fca3-2456-4de7-aa29-5afdd49101a8.png)
 
-##Step 4:  
+## Step 4:  
 Search for a storage account and once it appears on the screen, click on the green icon named as “Storage Account”
  
 ![image](https://user-images.githubusercontent.com/111943882/235399793-658ab502-ca02-4411-ac30-934217614499.png)
@@ -100,8 +100,3 @@ Verify data by right clicking on file1.txt, view/edit option.
 In conclusion, creating an Azure Blob Storage account is a straightforward process that can greatly benefit businesses of all sizes. With its scalability, security, and accessibility features, Azure Blob Storage is a reliable solution for storing and managing large amounts of unstructured data. Whether you're a small startup or a large corporation, Azure Blob Storage can help to streamline the data management and improve overall business operations. I hope this guide has been helpful in getting someone started with Azure Blob Storage, and I encourage the reader to explore the many other features that Azure has to offer.
 
 
- 
-
- 
-
-In conclusion, creating an Azure Blob Storage account is a straightforward process that can greatly benefit businesses of all sizes. With its scalability, security, and accessibility features, Azure Blob Storage is a reliable solution for storing and managing large amounts of unstructured data. Whether you're a small startup or a large corporation, Azure Blob Storage can help to streamline the data management and improve overall business operations. I hope this guide has been helpful in getting someone started with Azure Blob Storage, and I encourage the reader to explore the many other features that Azure has to offer.
