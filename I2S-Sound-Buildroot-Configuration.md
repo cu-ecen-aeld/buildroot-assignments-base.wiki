@@ -1,6 +1,7 @@
 This wiki link will help in integrating audio playback on Buildroot.
 Target board: Raspberry Pi 3B+
 1. Locate the firmware config file in buildroot's defconfig file as shown below:
+
 ![image](https://user-images.githubusercontent.com/112534481/235556380-7c11ff02-2b88-4506-9e7b-d0ba671e9824.png)
 
 Add below overlays to the board's boot config file located at <Base_Directory>/buildroot/board/raspberrypi3/config_3.txt
