@@ -1,4 +1,12 @@
+# Details:
 This wiki link will help in integrating audio playback on Buildroot.
+
+# References:
+https://github.com/cu-ecen-aeld/final-project-sachininja/tree/i2s-buildroot --> Buildroot commit. \
+https://github.com/cu-ecen-aeld/final-project-dash6424 --> i2s package for buildroot. \
+https://bytesnbits.co.uk/raspberry-pi-i2s-sound-output/  --> Details related to i2s, required packages and drivers.
+
+# Steps:
 Target board: Raspberry Pi 3B+
 1. Locate the firmware config file in buildroot's defconfig file as shown below:
 
