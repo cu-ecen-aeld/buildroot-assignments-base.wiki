@@ -67,4 +67,5 @@ This ensures that the audio related packages and overlays are present and workin
 or
 connect the speaker to audio jack and run below command:
 "aplay <audio_file.wav>"
-Enjoy the music on your devboard! :)
+
+10. Enjoy the music on your devboard! :)
