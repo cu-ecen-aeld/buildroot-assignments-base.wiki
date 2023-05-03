@@ -8,13 +8,12 @@ https://bytesnbits.co.uk/raspberry-pi-i2s-sound-output/  --> Details related to 
 
 # Steps:
 Target board: Raspberry Pi 3B+
-1. Locate the firmware config file in buildroot's defconfig file as shown below:
+1. ![image](https://user-images.githubusercontent.com/112534481/235560901-d8ae3912-b165-4fd7-a26e-ab5092314aef.png)
 
-![image](https://user-images.githubusercontent.com/112534481/235556380-7c11ff02-2b88-4506-9e7b-d0ba671e9824.png)
-
-Add below overlays to the board's boot config file located at <Base_Directory>/buildroot/board/raspberrypi3/config_3.txt
-
-![image](https://user-images.githubusercontent.com/112534481/235560901-d8ae3912-b165-4fd7-a26e-ab5092314aef.png)
+Add above overlays to the board's boot config file located at: \
+<Base_Directory>/buildroot/board/raspberrypi3/config_3.txt \
+or \
+create a new file "config.txt" in <Base_directory>/base_external/rootfs_overlay/etc/init.d and enable to root overlays package in make meuconfig. Refer to step 4 to configure this.
 
 NOTE: If BR2_PACKAGE_RPI_FIRMWARE_CONFIG_FILE package is not present in defconfig file, then make use of "make menuconfig" in buildroot folder and add the package by specifying the path highlighted in the image shown above.
 
