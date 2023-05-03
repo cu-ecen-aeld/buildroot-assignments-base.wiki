@@ -1,6 +1,6 @@
 # NGINX
 
-This page describes how to set up the **NGINX server** on Buildroot for Raspberry Pi. A working example for Raspberry Pi can be found at this [Pull Request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/17)
+This section describes how to set up the **NGINX server** on Buildroot for Raspberry Pi. A working example for Raspberry Pi can be found at this [Pull Request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/17)
 
 ## Introduction
 
@@ -62,6 +62,8 @@ The image shows the IP address assigned to Raspberry pi as 10.0.0.13.
 In this way, the nginx server is set up using Buildroot on Raspberry Pi.
 
 # Apache
+
+This section describes using Apache as an alternative to NGINX as your project web server.
 
 ## Creating a local web server using Apache
 We can host a web server by installing and running a server application inside Buildroot. NGINX
