@@ -98,15 +98,17 @@ Add the path of rootfs_overlay directory in menuconfig ->System configuration.
 In order to enable PHP, we need to edit the httpd.conf file at /etc/apache2/httpd.conf <br />
 Thus we can add rootfs_overlay/etc/apache2/httpd.conf file so as to configure php .
 For reference for httpd.conf file : refer this link from a working repo : [httpd.conf](https://github.com/cu-ecen-aeld/final-project-ayswariya088/blob/master/base_external/rootfs_overlay/etc/apache2/httpd.conf)<br />
-From the default httpd.conf file, I have changed the section inside the file <Directory "/usr/htdocs"> node:<br />
+From the default httpd.conf file, I have changed the section inside the file' <Directory "/usr/htdocs">' node:<br />
 ![image](https://user-images.githubusercontent.com/112114712/235331322-18fe5081-b5a3-4428-b299-6954ebb00677.png)<br />
+''''<br />
 Added :<br />
 DirectoryIndex index.php<br />
 <FilesMatch ".+\.ph(p[3457]?|t|tml)$"><br />
   SetHandler application/x-httpd-php<br />
 </FilesMatch><br />
+''''<br />
 ![image](https://user-images.githubusercontent.com/112114712/235331339-21908521-2a9f-4f91-9342-56b7e09d5eca.png)<br />
-Now add your files with php script at /usr/htdocs/
+Now add your files with php script at '/usr/htdocs/'
 - Step 6: <br />
 now run ./save_config.sh and build again. After that flash the image to SD card. Get the Ip address of R-pi as it boots: In the below image, it is 192.168.43.205.  <br />
 ![image](https://user-images.githubusercontent.com/112114712/235331407-342a2a6d-70c8-4cd8-8be3-36ff2380b323.png) <br />
