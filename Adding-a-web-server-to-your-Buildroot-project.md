@@ -58,9 +58,7 @@ The image shows the IP address assigned to Raspberry pi as 10.0.0.13.
  Access this address from your local network and the Web page is displayed as shown below:
 
 ![](https://github.com/cu-ecen-5013/final-project-SaketPenurkar/blob/master/Images/Extra%20credit%20server.PNG)
-
 In this way, the nginx server is set up using Buildroot on Raspberry Pi.
-
 # Apache
 
 This section describes using Apache as an alternative to NGINX as your project web server.
@@ -97,7 +95,7 @@ Make the script executable with `chmod +x /etc/init.d/S50apache`<br />
 To Add web files according to your customizations, add them at `/rootfs_overlay/usr/htdocs/` <br />
 This webpage written in .html or .php will be displayed once we access the server.
 
-In order to determine which directory to save html file, always check the `httpd.conf` file, which is the default setup for the server<br />
+In order to determine which directory to save html file, always check the `httpd.conf` file, which is the default setup for the server.<br />
 In this section  `DocumentRoot` indicates the location to save the documents <br />
 
 ![image](https://user-images.githubusercontent.com/112114712/235331493-cad20ee3-561b-460f-a3e7-e2f16a3703c8.png)
