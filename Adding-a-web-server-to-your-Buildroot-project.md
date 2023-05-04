@@ -59,6 +59,7 @@ The image shows the IP address assigned to Raspberry pi as 10.0.0.13.
 
 ![](https://github.com/cu-ecen-5013/final-project-SaketPenurkar/blob/master/Images/Extra%20credit%20server.PNG)
 In this way, the nginx server is set up using Buildroot on Raspberry Pi.
+
 # Apache
 
 This section describes using Apache as an alternative to NGINX as your project web server.
