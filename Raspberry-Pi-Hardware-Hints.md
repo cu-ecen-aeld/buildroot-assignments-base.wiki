@@ -183,8 +183,18 @@ It should have the fields as shown in the image below in addition to `BR2_PACKAG
 
 ![](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-i2c-post-image/screenshots/i2c_defconfig.PNG)  
 
-Making the above changes and running `build.sh` will change the file at `/output/images/rpi-firmware/config.txt` to include `dtparam=i2c_arm=on`   
-Verify the change in this file after running build.sh, this will make sure that i2c driver is included in /dev.  
+Copy config_3.txt from 'buildroot/board/raspberrypi3' to 'base_external/configs'. Copy dtparam=i2c_arm=on in this file.
+
+In make menuconfig
+Target packages --> Hardware handling --> Firmware
+change 'Path to a file stored as boot/config' to "../base_external/configs/config_3.txt"
+ 
+Run from buildroot
+"make rpi-firmware-rebuild"
+
+Verification:
+In 'buildroot/output/images/rpi-firmware/config.txt'
+Check if "dtparam=i2c_arm=on" is present
   
 After successful build, flash _**sdcard.img**_ found at `buildroot/output/images` and insert into the RPI.  
 On the console enter:  
