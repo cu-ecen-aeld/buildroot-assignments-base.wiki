@@ -12,7 +12,7 @@ This page helps to install the necessary firmware and packages which are necessa
 ``` 
 -> make menuconfig(inside buildroot) > toolchain > C library > glibc 
 ```
-Note: If you already Built the image with c library configuration(uClibc-ng) you should first clean the build and then build it again after changing. Clean build is specified [HERE](https://github.com/akshithaluguri22/final-project-AkshithAluguri-Appcode/wiki/Configurations#clean-build).
+Note: If you already Built the image with c library configuration(uClibc-ng) you should first clean the build and then build it again after changing. Clean build is specified [HERE](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Wifi-Configuration#clean-build).
 
 2. Change the /dev management to Dynamic using devtmpfs + mdev
 ```
@@ -48,6 +48,7 @@ and select nl80211 support, autoscan, wpa_passphrase binary.
 8. Make sure ifupdown scripts is selected in Networking applications.
 
 9. Set up the necessary files in rootfs_overlay directory as below to setup the wlan0 interface on raspberry pi. It has interfaces file to setup the wlan0 interface while S40network connects to the configured WiFi network through wpa_supplicant.conf file.
+
 ![image](https://user-images.githubusercontent.com/51955220/234746084-66a91099-a92b-4eba-b3c9-b2babbae3c64.png)
 
 -> Check this for [reference](https://github.com/cu-ecen-aeld/final-project-akshithaluguri22/commit/38c40bdd80d2c051e11bd4c4c6c3b97de463cd8e#diff-997cdeaf71e7cdb9ccb1068eda56c366fb8eb11f2ebdd609740fd284e0795e9d) 
@@ -91,7 +92,7 @@ The final ifconfig and iwconfig results should be as below and you should be abl
 
 4. To connect to SSH from Laptop you can use: <RPi_username>@<IP_ADDRESS>
 
-5. If the Raspberry pi connects to Wifi IP_Address can be found by command : ifconfig by using a display.
+5. If the Raspberry pi connects to Wifi IP_Address can be found by command: ifconfig by using a display.
 
 6. Without display You can use an [Advanced IP address Scanner](https://www.advanced-ip-scanner.com/) to check the IP address of the devices that are connected to your WiFi. Then connect through SSH.
 
