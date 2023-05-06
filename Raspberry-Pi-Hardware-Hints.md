@@ -26,7 +26,27 @@ mount /dev/mmcblk0p1 /tmp/mnt/p1
 ```
 You'll need to reboot after changing config.txt.
 
-You should ultimately deploy config.txt changes with your buildroot project source code through a custom post-build step.
+You should ultimately deploy config.txt changes with your buildroot project source code through a custom config.txt file
+
+## Buildroot Build-Time Config.txt Customization
+
+Recent builds of buildroot (2022.02.x and later, after [this commit](https://github.com/buildroot/buildroot/commit/689b9ac439ab7b507c8982b6102bddf59d03efbf)) allow you to customize the location and content of your config.txt file.  Previous builds used a customization of post build script to customize which was modified for the reasons described in the commit linked above.
+
+To customize a config.txt for your platform at image build time:
+1. Copy the `buildroot/board/raspberrypi/config_X.txt` from the buildroot directory corresponding to the buildroot branch you are building into your base_external directory in a path such as `base_external/configs/`, where `X` corresponds to the specific buildroot platform you are targeting (for instance `config_3.txt` for raspberry pi 3.)  You can find the default config.txt file for your default target by examining the setting for `BR2_PACKAGE_RPI_FIRMWARE_CONFIG_FILE` in the associated defconfig file at [buildroot/configs](https://github.com/buildroot/buildroot/blob/master/configs) (see the name matching
+2. Make a commit with the configuration unmodified so you can easily track the changes you make to this file.
+3. Make modifications to the config.txt file to support the hardware you are configuring and commit with a descriptive message describing the change.
+4. Use `make menuconfig` in the buildroot subdirectory to set `BR2_PACKAGE_RPI_FIRMWARE_CONFIG_FILE` to the full path to your configuration file
+
+### Changing Buildroot Branches
+
+When changing buildroot branches, the content of the default `config.txt` file may change, requiring you to re-apply your changes.
+
+You must kick off a clean build to setup initial configuration changes.  See https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Raspberry-Pi-Hardware-Support#configuration-changes-and-buildroot-branches for the procedure to re-build after changing the buildroot branch.
+
+Then, to re-apply your changes to the config.txt file on a new branch, If you've made modifications in the method described above, you may simply:
+1. Copy the updated `config.txt` from the buildroot repository to your base_external directory, and make a commit with the default content of the file.
+2. Re-apply your modification commit from step 3 above using `git cherry-pick <commit hash corresponding to your config.txt file change>` and fix any merge issues.
 
 ## SPI Devices
 
