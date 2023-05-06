@@ -14,6 +14,16 @@ to merge in the changes.  If not in sync, you can copy the changes in manually b
 
 By default in buildroot-base/hw-rpi, the Raspberry Pi 3 target is selected.
 
+## Configuration Changes and Buildroot Branches
+
+Several of the configurations in the `base_external/configs` directory shown in the pull request linked above are specific to the buildroot commit you are using for your build.  When using a different buildroot commit than the one referenced in the linked PR above, or to switching buildroot branches to try other versions of buildroot you must:
+1. Delete the content of `base_external/configs`.
+2. Clean your buildroot subdirectory using the `clean.sh` script used with your buildroot assignments (which performs distclean)
+3. Re-run the build to generate a new configuration using the default config.
+
+Any customizations made to the config.txt must also be re-applied.  See the page at https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Raspberry-Pi-Hardware-Support for further details.
+
+
 # Hardware Overview for Rpi 3
 ![RPi3 Pinout](https://docs.microsoft.com/en-us/windows/iot-core/media/pinmappingsrpi/rp2_pinout.png)
 
