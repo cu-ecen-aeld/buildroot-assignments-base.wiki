@@ -37,6 +37,11 @@ To customize a config.txt for your platform at image build time:
 2. Make a commit with the configuration unmodified so you can easily track the changes you make to this file.
 3. Make modifications to the config.txt file to support the hardware you are configuring and commit with a descriptive message describing the change.
 4. Use `make menuconfig` in the buildroot subdirectory to set `BR2_PACKAGE_RPI_FIRMWARE_CONFIG_FILE` to the full path to your configuration file
+5. Ideally perform a clean build to apply the changes.  You may also be able to `make rpi-firmware-rebuild` to apply only the config.txt changes.
+
+### Verification of Config.txt changes
+
+Look in 'buildroot/output/images/rpi-firmware/config.txt' to ensure your changes are applied there.
 
 ### Changing Buildroot Branches
 
@@ -92,43 +97,7 @@ You should make module loading automatic as a part of your custom software start
 
 ## SPI
 
-### Enable SPI using post-image.sh
-Here is the [pull request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/21)
-
-After running your build.sh once, you would see that a post-image.sh script would be located at `buildroot/board/raspberrypi3/post-image.sh`
-Copy the post-image.sh script inside the base_external folder. The post-image.sh script should only consists of the below code snippet inside the case structure. Remove all the other switch cases. Do not delete the post-image.sh script at `buildroot/board/raspberrypi3/post-image.sh`.  
-Your post-image.sh script inside the base_external directory should look like [this](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-spi-post-image/base_external/post-image.sh).
-
-```
-
---SPI
-		--add-SPI)
-		if ! grep -qE '^dtparam=spi=on' "${BINARIES_DIR}/rpi-firmware/config.txt"; then
-			cat << __EOF__ >> "${BINARIES_DIR}/rpi-firmware/config.txt"
---enable SPi
-dtparam=spi=on
-__EOF__
-		fi
-		;;
-```
-
-**OR**
-
-Include the [post-image.sh script](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-spi-post-image/base_external/post-image.sh) in the base_external folder or create a post-image.sh script in the base_external folder which has the exact contents of [this script](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-spi-post-image/base_external/post-image.sh).
-
-
-The post-image.sh script is also present in the base_external directory, so we need to include it in menuconfig as a customized script, as shown below:   
- * Go to buildroot folder   
- *  type `make menuconfig` on the terminal from the current directory  
- *  Move into **_System configuration_**  
- *  Add the path for post-image.sh relative to buildroot directory i.e `board/raspberrypi3/post-image.sh ../base_external/post-image.sh` under **_custom scripts to run after creating filesystem images_**.  
-    _NOTE_: `board/raspberrypi3/post-image.sh` should already be present.  
- *  Add arguments `--add-pi3-miniuart-bt-overlay --add-SPI` under _**Extra arguments passed to custom scripts**_.  
-    _NOTE_: `--add-pi3-miniuart-bt-overlay` should already be present. Do not delete the argument `--add-pi3-miniuart-bt-overlay`. Deleting it would lead to a non-working USB keyboard.
-
-It should look like the image as shown below:
-
-![](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-spi-post-image/screenshots/spi_make_menuconfig.PNG)  
+Include `dtparam=spi=on` in your config.txt
   
  *  In addition to the above modifications, some additional packages needs to be added for SPI:  
  *  Move into **_Target Packges_** -> **_Hardware Handling_** -> then enable `spi-tools`  
@@ -154,46 +123,8 @@ to insert the modules. Other way round would be to create a [startup script](htt
 
 ## I2C
 
-### Enable I2C using post_image.sh
+Include `dtparam=i2c_arm=on` in your `config.txt`
 
-Here is the [pull request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/22)
-
-After running your build.sh once, you would see that a post-image.sh script would be located at `buildroot/board/raspberrypi3/post-image.sh`
-Copy the post-image.sh script inside the base_external folder. The post-image.sh script should only consists of the below code snippet inside the case structure. Remove all the other switch cases. Do not delete the post-image.sh script at `buildroot/board/raspberrypi3/post-image.sh`.  
-Your post-image.sh script inside the base_external directory should look like [this](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-i2c-post-image/base_external/post-image.sh).
-  
-  
-```
---I2C
-		--add-I2C)
-		if ! grep -qE '^dtparam=i2c_arm=on' "${BINARIES_DIR}/rpi-firmware/config.txt"; then
-			cat << __EOF__ >> "${BINARIES_DIR}/rpi-firmware/config.txt"
---enable I2C
-dtparam=i2c_arm=on
-__EOF__
-		fi
-		;;
-```
-  
-  
-**OR**
-
-Include the [post-image.sh script](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-i2c-post-image/base_external/post-image.sh) in the base_external folder or create a post-image.sh script in the base_external folder which has the exact contents of [this script](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-i2c-post-image/base_external/post-image.sh).
-
-
-The post-image.sh script is also present in the base_external directory, so we need to include it in menuconfig as a customized script, as shown below:   
- *  Go to buildroot folder   
- *  type `make menuconfig` on the terminal from the current directory  
- *  Move into **_System configuration_**  
- *  Add the path for post-image.sh relative to buildroot directory i.e `board/raspberrypi3/post-image.sh ../base_external/post-image.sh` under **_custom scripts to run after creating filesystem images_**.  
-    _NOTE_: `board/raspberrypi3/post-image.sh` should already be present.  
- *  Add arguments `--add-pi3-miniuart-bt-overlay --add-I2C` under _**Extra arguments passed to custom scripts**_.  
-    _NOTE_: `--add-pi3-miniuart-bt-overlay` should already be present. Do not delete the argument `--add-pi3-miniuart-bt-overlay`. Deleting it would lead to a non-working USB keyboard.
-
-It should look like the image as shown below:  
-  
-![](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-i2c-post-image/screenshots/i2c_make_menuconfig.PNG)  
-   
  *  In addition to the above modifications, some additional packages needs to be added for I2C:  
  *  Move into **_Target Packges_** -> then enable `Show packages that are also provided by busybox`  
  *  Move into **_Target Packges_** -> **_Hardware Handling_** -> then enable `i2c-tools`  
@@ -203,19 +134,6 @@ It should have the fields as shown in the image below in addition to `BR2_PACKAG
 
 ![](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-i2c-post-image/screenshots/i2c_defconfig.PNG)  
 
-Copy config_3.txt from 'buildroot/board/raspberrypi3' to 'base_external/configs'. Copy dtparam=i2c_arm=on in this file.
-
-In make menuconfig
-Target packages --> Hardware handling --> Firmware
-change 'Path to a file stored as boot/config' to "../base_external/configs/config_3.txt"
- 
-Run from buildroot
-"make rpi-firmware-rebuild"
-
-Verification:
-In 'buildroot/output/images/rpi-firmware/config.txt'
-Check if "dtparam=i2c_arm=on" is present
-  
 After successful build, flash _**sdcard.img**_ found at `buildroot/output/images` and insert into the RPI.  
 On the console enter:  
 ```  
@@ -227,9 +145,9 @@ to insert the modules. Other way round would be to create a [startup script](htt
 See wiki page [here](https://github.com/cu-ecen-5013/final-project-modi-disha/wiki/i2c-troubleshooting) for an overview on i2c troubleshooting steps.
 
 ## UART
-* Bluetooth complicates the serial port use on Raspberry Pi. By default, when Bluetooth is enabled the primary port is UART1 which is disabled by default so to enable it we assert `enable_uart=1` in `/boot/config.txt`. However, enabling UART1 has a disadvantage that is it causes the Pi to draw a lot more current. 
+* Bluetooth complicates the serial port use on Raspberry Pi. By default, when Bluetooth is enabled the primary port is UART1 which is disabled by default so to enable it we assert `enable_uart=1` in `config.txt`. However, enabling UART1 has a disadvantage that is it causes the Pi to draw a lot more current. 
 
-* So to enable UART0 and use Bluetooth we assert `dtoverlay=pi3-miniuart-bt` and `enable_uart=1` in `/boot/config.txt`. Reboot the pi and run the loopback test code, UART0 should now work successfully.
+* So to enable UART0 and use Bluetooth we assert `dtoverlay=pi3-miniuart-bt` and `enable_uart=1` in `config.txt`. Reboot the pi and run the loopback test code, UART0 should now work successfully.
 
 # USB and Ethernet
 On some Raspberry Pi hardware (including Raspberry Pi 3B+), USB and Ethernet use a shared controller. This is important because it means that USB won't work if Ethernet is disabled at boot.
