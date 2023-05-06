@@ -12,7 +12,7 @@ This page helps to install the necessary firmware and packages which are necessa
 ``` 
 -> make menuconfig(inside buildroot) > toolchain > C library > glibc 
 ```
-Note: If you already Built the image with c library configuration(uClibc-ng) you should first clean the build and then build it again after changing. Clean build is specified [HERE](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Wifi-Configuration#clean-build).
+Note: If you already Built the image with c library configuration(uClibc-ng) you should first clean the build and then build it again after changing. Clean build is specified [HERE](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Raspberry-Pi-Hardware-Support#configuration-changes-and-buildroot-branches).
 
 2. Change the /dev management to Dynamic using devtmpfs + mdev
 ```
@@ -108,17 +108,6 @@ To resolve above issue, we must edit /etc/ssh/sshd_config as follows:
 Now, execute "passwd" command in raspberry Pi and enter password as "root" and retype password again as "root".
 
 Now, try logging into target (pi) via SSH as **root**, enter password also as **root**. You will successfully access the target.
-
-### Clean Build:
-
-1. Create a file "clean.sh" with 
-```
-#!/bin/bash
-make -C ./buildroot distclean
-```
-in your root directory, and run it. 
-
-2. If a perfectly clean build is needed with new configuration. Delete the configuration files, so that it can create new configuration file. These are at /base_external/configs (ex: aesd_rpi_defconfig) and /buildroot/.config.
 
 # REFERENCE LINKS
 
