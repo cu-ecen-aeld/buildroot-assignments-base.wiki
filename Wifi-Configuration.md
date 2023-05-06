@@ -92,21 +92,20 @@ The final ifconfig results should be as below and you should be able to ping www
 ### Common Issues and debug steps:
 
 1. After startup see if the brcmfmac package is loaded. by using command: lsmod
-![brcmfmac](https://user-images.githubusercontent.com/51955220/236643269-c3fade0f-d224-44c4-a63c-85041a162acc.png)
 
+![brcmfmac](https://user-images.githubusercontent.com/51955220/236643269-c3fade0f-d224-44c4-a63c-85041a162acc.png)
 
 2. if brcmfmac is not laoded you can load it by modprobe brcmfmac. and then do command: [PATH TO S40network] restart (exmaple: /etc/init.d/S40network restart) to restart your network. Note: if the pi is connected on an SSH the connection shuts down and starts again.
 
 3. ifup wlan0 and ifdown wlan0 can be used to turn on WiFi on or off.
 
-4. To connect to SSH from Laptop you can use: <RPi_username>@<IP_ADDRESS>
+4. If the Raspberry pi connects to Wifi, IP_Address can be found by command: ifconfig by using a display.
 
-5. If the Raspberry pi connects to Wifi, IP_Address can be found by command: ifconfig by using a display.
+5. Without display You can use an [Advanced IP address Scanner](https://www.advanced-ip-scanner.com/) to check the IP address of the devices that are connected to your WiFi. Then connect through SSH.
 
-6. Without display You can use an [Advanced IP address Scanner](https://www.advanced-ip-scanner.com/) to check the IP address of the devices that are connected to your WiFi. Then connect through SSH.
+![ipaddress1](https://user-images.githubusercontent.com/51955220/236643806-45f99e20-c2ec-4ac5-acd7-30766a6774c4.png)
 
-![ipaddress](https://user-images.githubusercontent.com/51955220/236643599-973370e2-e9b8-464a-bc66-49503cd629bf.png)
-
+6. To connect to SSH from Laptop you can use: ssh <RPi_username>@<IP_ADDRESS>
 
 7. After completing above setup, you might have some trouble logging into target(pi) via SSH.
 You may be asked to provide password during ssh as shown below:
