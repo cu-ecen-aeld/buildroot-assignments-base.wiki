@@ -58,12 +58,19 @@ and select nl80211 support, autoscan, wpa_passphrase binary.
 -> You can modify the wpa_supplicant.conf depending on your Wifi Network as below:
   
   network={
+
     ssid="YouR WiFi Network Name"
+
     psk="PASSWORD"
+
     proto=RSN
+
     key_mgmt=WPA-PSK
+
     pairwise=CCMP
+
     auth_alg=OPEN
+
   }
 
 10. Build the Image using the make or ./build.sh
@@ -76,25 +83,30 @@ and select nl80211 support, autoscan, wpa_passphrase binary.
 
 ### OUTPUT
 
-The final ifconfig and iwconfig results should be as below and you should be able to ping www.google.com as below : 
+The final ifconfig results should be as below and you should be able to ping www.google.com as below: 
 
-![ifconfig](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/d2f99490983320d1300ec6cea1ac0d5c6aa39d80/Images/20200423_001710.jpg)
+![ifconfig](https://user-images.githubusercontent.com/51955220/236643011-b4315ea4-8376-47d1-a922-1401f7fb1d3c.png)
 
-![ping](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/d2f99490983320d1300ec6cea1ac0d5c6aa39d80/Images/20200423_001910.jpg)
+![Ping](https://user-images.githubusercontent.com/51955220/236643079-2201e6ea-286c-4dd0-b188-6de9d6c481aa.png)
 
 ### Common Issues and debug steps:
 
 1. After startup see if the brcmfmac package is loaded. by using command: lsmod
+![brcmfmac](https://user-images.githubusercontent.com/51955220/236643269-c3fade0f-d224-44c4-a63c-85041a162acc.png)
 
-2. if brcmfmac is not laoded you can load it by modprobe brcmfmac. and then do command: [PATH TO S40network] restart (exmaple: /etc/bin/S40network restart) to restart your network.
+
+2. if brcmfmac is not laoded you can load it by modprobe brcmfmac. and then do command: [PATH TO S40network] restart (exmaple: /etc/init.d/S40network restart) to restart your network. Note: if the pi is connected on an SSH the connection shuts down and starts again.
 
 3. ifup wlan0 and ifdown wlan0 can be used to turn on WiFi on or off.
 
 4. To connect to SSH from Laptop you can use: <RPi_username>@<IP_ADDRESS>
 
-5. If the Raspberry pi connects to Wifi IP_Address can be found by command: ifconfig by using a display.
+5. If the Raspberry pi connects to Wifi, IP_Address can be found by command: ifconfig by using a display.
 
 6. Without display You can use an [Advanced IP address Scanner](https://www.advanced-ip-scanner.com/) to check the IP address of the devices that are connected to your WiFi. Then connect through SSH.
+
+![ipaddress](https://user-images.githubusercontent.com/51955220/236643599-973370e2-e9b8-464a-bc66-49503cd629bf.png)
+
 
 7. After completing above setup, you might have some trouble logging into target(pi) via SSH.
 You may be asked to provide password during ssh as shown below:
