@@ -1,0 +1,1 @@
+TODO: Replace with content from https://github.com/cu-ecen-aeld/final-project-ritikar97/wiki/Interfacing-a-Hardware-Sesnor-using-the-I2C-Linux-Driver
