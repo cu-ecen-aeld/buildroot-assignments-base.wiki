@@ -72,8 +72,8 @@ https://github.com/sachininja/final-project-SachinMathad/wiki/Project-Overview
 
 This ensures that the audio related packages and overlays are present and working.
 
-2. Follow the i2s pin configuration to connect the i2s pins to HW codec **TODO: add links/details here**
-or
+2. Follow the i2s pin configuration to connect the i2s pins to HW codec as shown [here](https://raspberrypi.stackexchange.com/questions/79870/confirming-the-i2s-pins-on-raspberry-pi-3-model-b). \
+or \
 connect the speaker to audio jack and run below command:
 ```
 aplay <audio_file.wav>
