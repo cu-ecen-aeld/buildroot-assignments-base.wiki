@@ -1,5 +1,5 @@
 **(The following changes should be made based on the raspberrypi3_defconfig)**
-**The document has been updated for Bluez v 5.63. Buildroot commit SHA: 399ca20e6b.**
+**The document has been updated for Bluez v 5.63. Buildroot source tree commit SHA: 399ca20e6b.**
 # Built-in Bluetooth Module setup
 This page describes configuration of Bluetooth on Raspberry Pi for Buildroot.  For Yocto instructions, see the page [here](https://github.com/cu-ecen-aeld/yocto-assignments-base/wiki/Bluetooth-Support-for-yocto-build-and-verification)<br>
 ## Settings in menuconfig:
