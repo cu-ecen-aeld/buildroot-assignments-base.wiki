@@ -55,7 +55,7 @@ Location:
 ## Bluez Utils packages verification
 
 If you are using bluetoothctl or bluetoothd or other Bluez utilities, you need to verify that the hci tools have been included. These tools are used to attach the bcm43xx Bluetooth chip on the hci bus. There is an error in Buildroot which sometimes does not include the deprecated tools. In order to verify this, complete the build with the above configuration. After that:
-* Navigate to buildroot/output/build/bluez55-utils-5.xx
+* Navigate to buildroot/output/build/bluez5-utils-5.xx
 * Open the config.log file using vi and check if '--enable-deprecated-tools' has been included. Also, check for '--enable-experimental-tools'. This ensures that you have built-in hci and BLE tools built into your image.
 * If this is not included, delete the bluez5-utils-5.xx folder using 'rm -rf bluez5-utils-5.xx'.
 * Navigate back to the buildroot folder and type in 'make bluez5-utils-5.xx' in order to build it manually. Now check the config.in file again to verify.
