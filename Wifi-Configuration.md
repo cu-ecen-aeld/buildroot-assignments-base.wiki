@@ -103,7 +103,7 @@ The final ifconfig results should be as below and you should be able to ping www
 
 5. Without display You can use an [Advanced IP address Scanner](https://www.advanced-ip-scanner.com/) to check the IP address of the devices that are connected to your WiFi. Then connect through SSH.
 
-![ipaddress1](https://user-images.githubusercontent.com/51955220/236643806-45f99e20-c2ec-4ac5-acd7-30766a6774c4.png)
+![ipaddress1](https://user-images.githubusercontent.com/51955220/236703011-c4a991c0-bad4-4637-b81d-e9486470d3f5.png)
 
 6. To connect to SSH from Laptop you can use: ssh <RPi_username>@<IP_ADDRESS>
 
