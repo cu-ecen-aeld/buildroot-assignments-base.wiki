@@ -1,4 +1,5 @@
 **(The following changes should be made based on the raspberrypi3_defconfig)**
+**The document has been updated for Bluez v 5.63. Buildroot commit SHA: 399ca20e6b.**
 # Built-in Bluetooth Module setup
 This page describes configuration of Bluetooth on Raspberry Pi for Buildroot.  For Yocto instructions, see the page [here](https://github.com/cu-ecen-aeld/yocto-assignments-base/wiki/Bluetooth-Support-for-yocto-build-and-verification)<br>
 ## Settings in menuconfig:
@@ -34,8 +35,7 @@ Location:
 -> Networking applications                                     
 -> bluez-utils 5.x
 ```
-install tool: hciattach, gatttool,hciconfig, etc
-(Note: The name of the prompt is mentioned as deprecated, the tools are necessary for the setup)
+install tool: hciattach, gatttool,hciconfig, etc (Note: The name of the prompt is mentioned as deprecated, the tools are necessary for the setup. hci tools are deprecated and if it does not work with your configuration, use btattach instead. This will be included with the install deprecated tools option.)
 ```
 Prompt: install deprecated tool
 Location:                                             
@@ -44,31 +44,23 @@ Location:
 -> bluez-utils 5.x
 -> build CLI client
 ```
-Include the RPI BT firmware
+Include the RPI BT firmware. Note: In recent buildroot versions, this is included under brcmfmac-sdio-firmware-rpi
 ```
-Prompt: rpi-bt-firmware 
+Prompt: brcmfmac-sdio-firmware-rpi-bt
 Location: 
 -> Target packages 
 -> Hardware handling 
--> Firmware  
+-> Firmware 
 ```
-## Redirect Buildroot to the customized post-image script
-Type in the relative directory of the post-image script to your buildroot root directory  
-Or you can just put the script under the base_external folder and type in the directory as `../base_external/post-image.sh`
-```
-Prompt: Custom scripts to run after creating filesystem images
-Location:   
--> System configuration 
-```
-Input the arguments you want for the post-image script as `--add-pi3-miniuart-bt-overlay --add-miniuart`  
-If you want to also include SPI and I2C, you can append `--add-SPI-I2C` to the arguments
-```
-Prompt: Extra arguments passed to custom scripts     
-Location: 
--> System configuration 
--> Custom scripts to run after creating filesystem images
-```
-![redirect](https://github.com/VenkatTata/buildroot-assignments-base/blob/master/redirect.png)
+## Bluez Utils packages verification
+
+If you are using bluetoothctl or bluetoothd or other Bluez utilities, you need to verify that the hci tools have been included. These tools are used to attach the bcm43xx Bluetooth chip on the hci bus. There is an error in Buildroot which sometimes does not include the deprecated tools. In order to verify this, complete the build with the above configuration. After that:
+* Navigate to buildroot/output/build/bluez55-utils-5.xx
+* Open the config.log file using vi and check if '--enable-deprecated-tools' has been included. Also, check for '--enable-experimental-tools'. This ensures that you have built-in hci and BLE tools built into your image.
+* If this is not included, delete the bluez5-utils-5.xx folder using 'rm -rf bluez5-utils-5.xx'.
+* Navigate back to the buildroot folder and type in 'make bluez5-utils-5.xx' in order to build it manually. Now check the config.in file again to verify.
+![image](https://user-images.githubusercontent.com/89813802/236697153-71e67949-9881-4f3b-98c5-1090eedc1229.png)
+
 
 Perform either the manual set up after booting as explained in section `Manual set up of Bluetooth adapter` or include an initialization script as explained in section `Initialization script` 
 
@@ -79,6 +71,11 @@ Run the following commands to load the BlueTooth HCI UART Driver module, attach 
 modprobe hci_uart
 hciattach /dev/ttyAMA0 bcm43xx 921600 flow -
 hciconfig hci0 up
+
+Troubleshooting: 
+* If hciattach fails, attempt the following command: 'hciattach /dev/ttyS0 bcm43xx 921600 flow -'
+* If hciattach is not detected in your build, use btattach instead. 'btattach -B /dev/ttyS0 -P bcm -S 921600'.
+* The above btattach command works for a RPi 3B+. If you are using a different hardware kit, use btattach man to assess the bluetooth chip protocol on your board and replace 'bcm' with it. 
 ```
 
 ## Initialization script
@@ -200,7 +197,7 @@ register-application (These instructions create objects on the D-bus and to info
 Now the server can be connected by any Bluetooth client or Bluetooth LE client app such as lightblue, EFR connect).
 
 
-## Note
+## Troubleshooting
 * If the device connection terminates immediately after connection, the reason could be that the client is already connected to the server. To resolve this if using a mobile as a client, click "Forget this device" in properties of the device found in the mobile's BlueTooth settings
 * For the C implementation, the name of the server is "short name". It can be changed by editing the btgatt-server.c file. The make file is to be updated to pull most recent contents before building again
 * When bluetooth is enabled, UART 1 is assigned for bluetooth chip hence "hciattach /dev/ttyS0 bcm43xx 115200 noflow -" command is used to run bluetooth on S0 port.
@@ -208,3 +205,31 @@ Now the server can be connected by any Bluetooth client or Bluetooth LE client a
 * If BlueZ utlities directory which contains btgatt-server is not found after installing, the directory can be found in the "/buildroot-assignments-base/buildroot/output/build" directory after a successful build
 
 ![Attach a serial UART to the Bluetooth stack](https://github.com/VenkatTata/buildroot-assignments-base/blob/master/Attaching-hci_uart.png)
+
+## Using RPi as a client (Command Line implementation)
+
+Interactive Command-line based tool started by running "bluetoothctl" in the terminal. Run the below commands to implement a Bluetooth server.
+
+```
+power on
+scan on
+connect <xx:xx:xx MAC Address>
+```
+![bluetoothctl](https://user-images.githubusercontent.com/89759809/236112497-be6b65c5-ed4d-4b93-9698-1930f30ff253.png)
+
+![scan on](https://user-images.githubusercontent.com/89759809/236112483-1e0d4b31-cd15-4bbd-ad7a-e54dc56baac5.png)
+![connect](https://user-images.githubusercontent.com/89759809/236119614-1c425e0a-d7d2-45ca-8160-7fa84b351173.png)
+- Verify that device connects to a server. 
+
+
+```
+menu gatt
+list-attributes (Use this command to list the attributes of the server)
+select-attribute <UUID> (UUID based on the attribute you want to write to from list-attributes)
+write <data> (If the attribute has write permissions)
+read (If the attribute has read permissions)
+```
+![list attributes](https://user-images.githubusercontent.com/89759809/236120071-32b86445-a650-4a4f-aa0c-77e09fafd44d.png)
+
+![writetoselectedattribute](https://user-images.githubusercontent.com/89759809/236120058-54c61b22-d26e-448f-b3c9-80be0cb7da51.png)
+
