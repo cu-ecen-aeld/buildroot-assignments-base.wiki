@@ -38,3 +38,13 @@ After upgrading the buildroot submodule or changing the buildroot configuraiton 
 2. Ensure `QEMU_DEFCONFIG=configs/raspberrypi3_64_defconfig` is present in shared.sh
 3. Delete the configuration file under `base_external/configs`.
 4. Run a clean build.
+
+## Buildroot on Raspberry Pi 4 ##
+For Raspberry Pi 4 modify the shared.sh file as per the this [link](https://github.com/cu-ecen-aeld/rpi4_buildroot/blob/master/shared.sh).
+
+### Troubleshooting ###
+The buildroot files for the boot partition of the image contains a config.txt which may not be correctly configured. Ensure that below lines are commented out.
+```
+start_file=start.elf
+fixup_file=fixup.dat
+```
