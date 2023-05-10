@@ -72,16 +72,13 @@ local server. Below are the steps followed:
 
 - Step 1:
 
-Installing Target packages: Inside build root repository. Add necessary packages by <br />
-```
-   A. make menuconfig<br />
+Installing Target packages: Inside build root repository. Add necessary packages with `make menuconfig`
 
-   B. Target packages -> Networking applications -> [x] apache (default settings)
+* Target packages -> Networking applications -> `[x] apache (default settings)`
+* Target packages -> Interpreter languages and scripting ->
+  * `[x] php`
+  * `[x] Apache interface`
 
-   C. Target packages -> Interpreter languages and scripting ->
-                         [x] php
-                         [x] Apache interface
-```
 ![image](https://user-images.githubusercontent.com/112114712/235331064-ac8b9266-f749-4f49-841d-93693da364a2.png) <br />
 ![image](https://user-images.githubusercontent.com/112114712/235331077-082cc028-181f-4a46-91ad-8a5e71d4e556.png)
 
