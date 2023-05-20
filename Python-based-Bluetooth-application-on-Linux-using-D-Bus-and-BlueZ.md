@@ -1,0 +1,1 @@
+TODO: Update content with https://github.com/cu-ecen-aeld/final-project-hgajapathy/wiki/Python-based-Bluetooth-application-on-Linux-using-D-Bus-and-BlueZ
