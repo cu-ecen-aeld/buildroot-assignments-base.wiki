@@ -53,6 +53,10 @@ Then, to re-apply your changes to the config.txt file on a new branch, If you've
 1. Copy the updated `config.txt` from the buildroot repository to your base_external directory, and make a commit with the default content of the file.
 2. Re-apply your modification commit from step 3 above using `git cherry-pick <commit hash corresponding to your config.txt file change>` and fix any merge issues.
 
+### Modifying `cmdline.txt`
+
+Use a similar mechanism to the one described above for modifying the `cmdline.txt` to modify the kernel boot command line for Raspberry Pi when necessary.  The corresponding configuration is `BR2_PACKAGE_RPI_FIRMWARE_CMDLINE_FILE` and the base command line may be found in the [board/raspberrypi/cmdline.txt](https://github.com/buildroot/buildroot/blob/master/board/raspberrypi/cmdline.txt) file in the buildroot repository.
+
 ## SPI Devices
 
 
