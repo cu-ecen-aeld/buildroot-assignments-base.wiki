@@ -62,7 +62,7 @@ Use a similar mechanism to the one described above for modifying the `cmdline.tx
 
 This section was last tested on Buildroot release 2019.05
 
-You need to enable SPI in the device overlay by adding this line to config.txt:
+You need to enable SPI in the device overlay by adding this line to config.txt using the instructions above:
 ```
 dtparam=spi=on
 ```
@@ -101,7 +101,7 @@ You should make module loading automatic as a part of your custom software start
 
 ## SPI
 
-Include `dtparam=spi=on` in your config.txt
+Include `dtparam=spi=on` in your config.txt using the instructions above:
   
  *  In addition to the above modifications, some additional packages needs to be added for SPI:  
  *  Move into **_Target Packges_** -> **_Hardware Handling_** -> then enable `spi-tools`  
@@ -127,7 +127,7 @@ to insert the modules. Other way round would be to create a [startup script](htt
 
 ## I2C
 
-Include `dtparam=i2c_arm=on` in your `config.txt`
+Include `dtparam=i2c_arm=on` in your `config.txt` using the instructions above:
 
  *  In addition to the above modifications, some additional packages needs to be added for I2C:  
  *  Move into **_Target Packges_** -> then enable `Show packages that are also provided by busybox`  
@@ -151,7 +151,7 @@ See wiki page [here](https://github.com/cu-ecen-5013/final-project-modi-disha/wi
 ## UART
 * Bluetooth complicates the serial port use on Raspberry Pi. By default, when Bluetooth is enabled the primary port is UART1 which is disabled by default so to enable it we assert `enable_uart=1` in `config.txt`. However, enabling UART1 has a disadvantage that is it causes the Pi to draw a lot more current. 
 
-* So to enable UART0 and use Bluetooth we assert `dtoverlay=pi3-miniuart-bt` and `enable_uart=1` in `config.txt`. Reboot the pi and run the loopback test code, UART0 should now work successfully.
+* So to enable UART0 and use Bluetooth we assert `dtoverlay=pi3-miniuart-bt` and `enable_uart=1` in `config.txt` using the instructions above. Reboot the pi and run the loopback test code, UART0 should now work successfully.
 
 # USB and Ethernet
 On some Raspberry Pi hardware (including Raspberry Pi 3B+), USB and Ethernet use a shared controller. This is important because it means that USB won't work if Ethernet is disabled at boot.
