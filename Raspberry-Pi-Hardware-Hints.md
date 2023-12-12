@@ -134,10 +134,7 @@ Include `dtparam=i2c_arm=on` in your `config.txt` using the instructions above:
  *  Move into **_Target Packges_** -> **_Hardware Handling_** -> then enable `i2c-tools`  
   
 Run `save_config.sh` to save the changes made above in `base_external/configs/aesd_rpi_defconfig`.  
-It should have the fields as shown in the image below in addition to `BR2_PACKAGE_BUSYBOX_SHOW_OTHERS=y` and `BR2_PACKAGE_I2C_TOOLS=y`:  
-
-![](https://github.com/cu-ecen-5013/buildroot-assignments-base/blob/hw-rpi-enable-i2c-post-image/screenshots/i2c_defconfig.PNG)  
-
+Your config file should also include `BR2_PACKAGE_BUSYBOX_SHOW_OTHERS=y` and `BR2_PACKAGE_I2C_TOOLS=y`:  
 After successful build, flash _**sdcard.img**_ found at `buildroot/output/images` and insert into the RPI.  
 On the console enter:  
 ```  
