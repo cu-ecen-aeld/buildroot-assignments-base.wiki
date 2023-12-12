@@ -34,9 +34,9 @@ Recent builds of buildroot (2022.02.x and later, after [this commit](https://git
 
 To customize a config.txt for your platform at image build time:
 1. Copy the `buildroot/board/raspberrypi/config_X.txt` from the buildroot directory corresponding to the buildroot branch you are building into your base_external directory in a path such as `base_external/configs/`, where `X` corresponds to the specific buildroot platform you are targeting (for instance `config_3.txt` for raspberry pi 3.)  You can find the default config.txt file for your default target by examining the setting for `BR2_PACKAGE_RPI_FIRMWARE_CONFIG_FILE` in the associated defconfig file at [buildroot/configs](https://github.com/buildroot/buildroot/blob/master/configs) (see the name matching your hardware plkatform).
-2. Make a commit with the configuration unmodified so you can easily track the changes you make to this file.
-3. Make modifications to the config.txt file to support the hardware you are configuring and commit with a descriptive message describing the change.
-4. Use `make menuconfig` in the buildroot subdirectory to set `BR2_PACKAGE_RPI_FIRMWARE_CONFIG_FILE` to the full path to your configuration file
+2. Make a commit with the configuration unmodified in your `base_external` path so you can easily track the changes you make to this file.
+3. Make modifications to the config.txt file in your `base_external` path to support the hardware you are configuring and commit with a descriptive message describing the change.
+4. Use `make menuconfig` in the buildroot subdirectory to set `BR2_PACKAGE_RPI_FIRMWARE_CONFIG_FILE` to the full path to your configuration file in your `base_external` path.
 5. Ideally perform a clean build to apply the changes.  You may also be able to `make rpi-firmware-rebuild` to apply only the config.txt changes.
 
 ### Verification of Config.txt changes
