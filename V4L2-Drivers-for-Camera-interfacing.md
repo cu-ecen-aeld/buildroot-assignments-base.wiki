@@ -27,3 +27,11 @@ The below 5, 6 and 7 functions are part of the [camera off sequence](https://git
 7) [close device](https://github.com/Rishikesh38/Aesd_Final_Project/blob/main/server/camera_drivers.c#L471) : A simple syscall to close the camera fd.
 
 # References Used/Leverage code
+
+Original V4L2 open source reference : [here](https://www.kernel.org/doc/html/v4.9/media/kapi/v4l2-core.html) and [here](https://linuxtv.org/docs.php)
+
+Prof. Sam's code : [here](https://github.com/siewertsmooc/RTES-ECEE-5623/blob/main/simple-capture/capture.c)
+
+Adapted Sam's code for frame capture and dump project. The code will capture images and dump them on sd card in 'frames' folder : [here](https://github.com/Rishikesh38/V4L2_drivers/commit/8c3c00d842ed144bff47c52f2fd80a06662e9d98)
+
+My project where I used sockets to trasfer image data instead of directly dumping on SD card : [here](https://github.com/Rishikesh38/Aesd_Final_Project)
