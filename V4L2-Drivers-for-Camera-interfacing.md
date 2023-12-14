@@ -1,6 +1,6 @@
 # Introduction
 
-Video4Linux2 (V4L2) drivers play a pivotal role in facilitating seamless camera integration within the Linux environment. These drivers, supporting a wide array of hardware such as USB webcams and TV tuners, empower developers to effortlessly implement video capture functionalities in their projects. Notably, V4L2 is prized for its independence, requiring no additional packages, and offers versatility in application, making it a valuable asset in camera interfacing in linux. 
+Video4Linux2 (V4L2) drivers play a pivotal role in facilitating seamless camera integration within the Linux environment. These drivers, supporting a wide array of hardware such as USB webcams and TV tuners, empower developers to effortlessly implement video capture functionalities in their projects. Notably, V4L2 is prized for its independence, requiring no additional packages, and offers versatility in application, making it a valuable asset in camera interfacing in linux. If you intend to include this in the buildroot as part of the application package, you only require a glibc toolchain for compiling the code, and there are no additional dependencies. (-> make menuconfig(inside buildroot) > toolchain > C library > glibc).
 
 # Implementation Steps
 
