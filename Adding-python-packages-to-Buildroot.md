@@ -89,7 +89,7 @@ source "$BR2_EXTERNAL_project_base_PATH/package/python-pyfingerprint/Config.in"
 **Step 7:**
 * do
 ```
-./save-menuconfig
+./save-config.sh
 ```
  followed by
 ```
