@@ -6,7 +6,7 @@ This page outlines the steps to add support for a USB to serial converter to you
 
 # Adding to your image
 
-1. Determine which USB to serial device is in use for your hardware.  The manufacturer's page may be useful for this.  For the example device referenced below at [TI TUSB3410](https://www.ti.com/lit/an/slla170f/slla170f.pdf?ts=1702923791242) the part is a TI 3410/5052.
+1. Determine which USB to serial device is in use for your hardware.  The manufacturer's page may be useful for this.  For the example device referenced below at [TI TUSB3410](https://www.ti.com/lit/an/slla170f/slla170f.pdf?ts=1702923791242) the part is a TI 3410.
 
 2. Run `make menuconfig` from the buildroot directory.  Search for any packages relative to your target hardware using the `/` key and entering some relevant text.  In the case of the TI-3410/5052 there is a "Serial Firmware" package to add under the buildroot "Hardware Handling" sub-menu (refer the screenshot section).
 
