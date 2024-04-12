@@ -32,8 +32,11 @@ http://manpages.ubuntu.com/manpages/trusty/man1/bmaptool.1.html
 ## Windows Instructions
 You can use [Rufus](https://rufus.ie/) on Windows to transfer the sdcard.img file to your sdcard.
 
-* Start by removing any partitions on the sdcard using diskpart from the command line.  This may not be necessary but I've found in some cases rufus returns errors when attempting to remove partitions on disk.
-  * Find the device in disk management, start diskpart.exe, then use commands:
+### Troubleshooting
+
+If you see an error from rufus when attempting to write to your sdcard, you may need to remove any partitions on the sdcard using diskpart from the command line.
+
+  * Find the device in disk management, start diskpart.exe in an adminstrator command prompt, then use commands:
 ```
 select disk X
 clean
