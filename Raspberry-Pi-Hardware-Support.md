@@ -7,10 +7,10 @@ Follow the instructions in [Setting up Buildroot for Hardware Builds](Setting-up
 
 2. Make the changes to support Raspberry Pi as shown in [this merge request](https://github.com/cu-ecen-5013/buildroot-assignments-base/pull/2).  If you are in sync with the master branch you can use
 ```
-git fetch buildroot-base
-git merge buildroot-base/hw-rpi
+git fetch buildroot-assignments-base
+git merge buildroot-assignments-base/hw-rpi
 ```
-to merge in the changes.  If not in sync, you can copy the changes in manually based on referencing the merge request.
+to merge in the changes. (where `buildroot-assignments-base` is the git remote corresponding to this repository)  If not in sync, you can copy the changes in manually based on referencing the merge request.
 
 By default in buildroot-base/hw-rpi, the Raspberry Pi 3 target is selected.
 
