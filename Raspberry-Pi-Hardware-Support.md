@@ -12,7 +12,7 @@ git merge buildroot-assignments-base/hw-rpi
 ```
 to merge in the changes. (where `buildroot-assignments-base` is the git remote corresponding to this repository)  If not in sync, you can copy the changes in manually based on referencing the merge request.
 
-By default in buildroot-base/hw-rpi, the Raspberry Pi 3 target is selected.
+By default in buildroot-assignments-base/hw-rpi, the Raspberry Pi 3 target is selected.
 
 ## Configuration Changes and Buildroot Branches
 
