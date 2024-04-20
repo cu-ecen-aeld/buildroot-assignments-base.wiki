@@ -47,7 +47,7 @@ Look in 'buildroot/output/images/rpi-firmware/config.txt' to ensure your changes
 
 When changing buildroot branches, the content of the default `config.txt` file may change, requiring you to re-apply your changes.
 
-You must kick off a clean build to setup initial configuration changes.  See https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Raspberry-Pi-Hardware-Support#configuration-changes-and-buildroot-branches for the procedure to re-build after changing the buildroot branch.
+You must kick off a clean build to setup initial configuration changes.  See https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Raspberry-Pi-Hardware-Support#configuration-changes-and-buildroot-builds for the procedure to re-build after changing the buildroot branch.
 
 Then, to re-apply your changes to the config.txt file on a new branch, If you've made modifications in the method described above, you may simply:
 1. Copy the updated `config.txt` from the buildroot repository to your base_external directory, and make a commit with the default content of the file.
