@@ -27,7 +27,8 @@ If you are *not* changing the buildroot commit, you do *not* want to start the c
 ### Cleaning
 
 When using buildroot you typically need to clean *after* you make changes to configuration *and* save the configuration with the save-config script.  A few tips about cleaning:
- * There's no need to clean before you make changes to your configuration, however if you do you need to perform an initial build to write your defconfig configuration before save-config.  If you perform a clean, then change configuration, then save-config you will essentially be modifying an empty configuration.
+ * There's no need to clean before you make changes to your configuration, however if you do you need to perform an initial build to write your defconfig configuration before save-config.
+  *  If you perform a clean, then change configuration, then save-config.sh you will essentially be modifying and saving an empty configuration.  This results in an image which doesn't build any output files for your SDCard.  If you find yourself in this situation, treat it like changing the buildroot commit as described above - delete the problematic defconfig file and start over.
  * Any changes you make to your configuration before you `save-config.sh` will be lost during clean.  So if you've recently made configuration changes and want to keep them you need to be sure to `save-config.sh` *before* you run the clean step.
 
 1. Clean your buildroot subdirectory using the `clean.sh` script used with your buildroot assignments (which performs distclean) or by running `make -C buildroot distclean` from the root directory.
