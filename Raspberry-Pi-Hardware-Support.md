@@ -41,6 +41,7 @@ If you are *not* changing the buildroot commit, you do *not* want to start the c
 After each configuration change, run [save-config.sh](https://github.com/cu-ecen-aeld/buildroot-assignments-base/blob/master/save-config.sh) to save the configuration to your `base_external/configs` directory.
 * Pay attention to the changes to this file, ensure the changes make sense.
 * If the content of the file was completely deleted when attempting to save-config.sh, something went wrong with one of the previous steps and you aren't using the correct configuration.  Restart the steps above.
+* Often buildroot configuration changes require a clean build.  See details in [the buildroot manual](https://buildroot.org/downloads/manual/manual.html#full-rebuild).  If in doubt at all, it's safest to clean build.  However **don't clean build until after saving your configuration, or you will lose your configuration changes!**
 
 
 # Hardware Overview for Rpi 3
