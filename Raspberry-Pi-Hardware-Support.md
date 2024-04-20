@@ -14,14 +14,33 @@ to merge in the changes. (where `buildroot-assignments-base` is the git remote c
 
 By default in buildroot-assignments-base/hw-rpi, the Raspberry Pi 3 target is selected.
 
-## Configuration Changes and Buildroot Branches
+## Configuration Changes and Buildroot Builds
 
-Several of the configurations in the `base_external/configs` directory shown in the pull request linked above are specific to the buildroot commit you are using for your build.  When using a different buildroot commit than the one referenced in the linked PR above, or to switching buildroot branches to try other versions of buildroot you must:
-1. Delete the content of `base_external/configs`.
-2. Clean your buildroot subdirectory using the `clean.sh` script used with your buildroot assignments (which performs distclean)
-3. Re-run the build to generate a new configuration using the default config.
+Handling buildroot configurations changes can be tricky.  The build, clean, and save config scripts attempt to help you with this but you still ultimately need to understand a bit about what is happening at each step and pay attention to what the scripts are telling you about your setup.
 
-Any customizations made to the config.txt must also be re-applied.  See the page at https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Raspberry-Pi-Hardware-Support for further details.
+### Changing the Buildroot Commit
+
+Several of the configurations in the `base_external/configs` directory shown in the pull request linked above are specific to the buildroot commit you are using for your build.  When using a different buildroot commit than the one referenced in the linked PR above, or to switching buildroot branches to try other versions of buildroot you must start the clean process by deleting the content of `base_external/configs`, since your configuration will be built on a different version of buildroot.  You will then need to re-modify your configuration with any changes you've made to the base configuration since the start of your project.
+
+If you are *not* changing the buildroot commit, you do *not* want to start the clean process by deleting the content of `base_external/configs`, since your existing configuration likely contains other changes you want to include in your project.
+
+### Cleaning
+
+1. Clean your buildroot subdirectory using the `clean.sh` script used with your buildroot assignments (which performs distclean) or by running `make -C buildroot distclean` from the root directory.
+  * This will delete your existing configuration from `buildroot/.config`, and delete all build output in preparation for your rebuild.
+
+### Initial Build after Cleaning
+
+1. Make sure [shared.sh](https://github.com/cu-ecen-aeld/buildroot-assignments-base/blob/master/shared.sh) is setup to reference the correct defconfig for your project.
+  * This reference is used both to build the project based on a default configuration and to provide the location where the save-config.sh script saves configuration changes.
+2. Run [build.sh](https://github.com/cu-ecen-aeld/buildroot-assignments-base/blob/master/build.sh) to generate a new configuration using the default config.
+  * Look closely at the messages printed during the build.  The first run should only apply the defconfig specified by [shared.sh](https://github.com/cu-ecen-aeld/buildroot-assignments-base/blob/master/shared.sh).  Make sure it's the correct one for your project (targeting the correct platform).
+3. Re-run [build.sh](https://github.com/cu-ecen-aeld/buildroot-assignments-base/blob/master/build.sh) again to start the build
+
+### Configuration Changes
+After each configuration change, run [save-config.sh](https://github.com/cu-ecen-aeld/buildroot-assignments-base/blob/master/save-config.sh) to save the configuration to your `base_external/configs` directory.
+* Pay attention to the changes to this file, ensure the changes make sense.
+* If the content of the file was completely deleted when attempting to save-config.sh, something went wrong with one of the previous steps and you aren't using the correct configuration.  Restart the steps above.
 
 
 # Hardware Overview for Rpi 3
