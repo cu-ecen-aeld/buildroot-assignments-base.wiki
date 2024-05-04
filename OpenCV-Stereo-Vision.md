@@ -104,7 +104,8 @@ Note: Insert SD card, select image and run.
 * Calculate actual distance of object from camera.
 
 # References
-[Video for Linux API](https://linuxtv.org/downloads/v4l-dvb-apis-new/userspace-api/v4l/v4l2.html), 
-[Linux Kernel Documentation](https://www.kernel.org/doc/html/v4.9/media/kapi/v4l2-intro.html) and [Wiki Page](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/V4L2-Drivers-for-Camera-interfacing)
-[Code Base](https://github.com/cu-ecen-aeld/final-project-SwathiVenkatachalam)
+* [Video for Linux API](https://linuxtv.org/downloads/v4l-dvb-apis-new/userspace-api/v4l/v4l2.html) 
+* [Linux Kernel Documentation](https://www.kernel.org/doc/html/v4.9/media/kapi/v4l2-intro.html)
+* [Wiki Page](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/V4L2-Drivers-for-Camera-interfacing)
+* [Code Base](https://github.com/cu-ecen-aeld/final-project-SwathiVenkatachalam)
 
