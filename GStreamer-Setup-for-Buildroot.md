@@ -40,6 +40,45 @@ Refer to the following commits for the list of configurations including the grap
 * https://github.com/cu-ecen-aeld/final-project-krishnasuhagiya29/commit/c544c1bc0b8890f445331b1911d246c183fec63d
 * https://github.com/cu-ecen-aeld/final-project-krishnasuhagiya29/commit/67803ac0166ae7db9719fdf76216f70ae5dbbe6f
 
+## Client
+
+# Testing
+### Setup
+The sender has the logitech C270 camera located at /dev/video0 as source and sinks to the IP address of the other Raspberry Pi. The receiving Raspberry Pi has UDP port 5200 as source and sinks to the screen (autovideosink).
+
+* The following command can be used to test the gstreamer installation on the client:
+
+`gst-launch-1.0 videotestsrc ! videoconvert ! autovideosink`
+
+**Output:**
+* The following command can be used on the server to get the information about the resolution, FPS and formats supported by the camera:
+
+`v4l2-ctl --list-formats-ext -d /dev/video0`
+
+Note: Replace /dev/video0 with the number of the video device detected.
+
+**Output:**
+![camera_formats](https://github.com/cu-ecen-aeld/final-project-krishnasuhagiya29/assets/144068129/2ab357f0-9905-4f2a-8aeb-d04cff921db8)
+
+There are many types of streaming possible with GStreamer. UDP and TCP are most used to connect two devices. The name of the streaming refers to the Ethernet protocol used.
+The steps are provided below to use UDP based streaming. Both the Raspberry Pis are connected to the same network.
+
+* The following command can be used on the server Raspberry Pi by choosing any of the supported width, height and framerate configuration to start the streaming of camera feed:
+
+`gst-launch-1.0 -v v4l2src device=/dev/video0 num-buffers=-1 ! video/x-raw, width=1280, height=720, framerate=10/1 ! videoconvert ! jpegenc ! rtpjpegpay ! udpsink host=10.0.0.15 port=5200`
+
+Note: Replace 10.0.0.15 with the client Raspberry Pi's IP address
+
+**Output:**
+![327215134-2af7fe31-01c7-4665-b0ed-a748d252e035](https://github.com/cu-ecen-aeld/final-project-krishnasuhagiya29/assets/144068129/d6c66ac6-32d2-4623-b876-21873bf9a72d)
+
+* The following command can be used on the client Raspberry Pi to stream the camera feed received from the server 
+
+`gst-launch-1.0 -v udpsrc port=5200 ! application/x-rtp, media=video, clock-rate=90000, payload=96 ! rtpjpegdepay ! jpegdec ! videoconvert ! autovideosink`
+
+**Output:**
+![327216254-074b762b-1ed3-4edd-908d-2f52707779d9](https://github.com/cu-ecen-aeld/final-project-krishnasuhagiya29/assets/144068129/f5e648e0-344c-4d79-916c-2a828723db1a)
+
 # References
 [GStreamer setup for Yocto- starter page](https://github.com/cu-ecen-aeld/final-project-ajsanthosh14/wiki/GStreamer-setup-for-Yocto-Project)
 
