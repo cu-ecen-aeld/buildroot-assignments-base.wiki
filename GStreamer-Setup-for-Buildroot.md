@@ -9,5 +9,7 @@ The main purpose of this exercise is to use the gstreamer in the client-server e
 
 # References
 [GStreamer setup for Yocto- starter page](https://github.com/cu-ecen-aeld/final-project-ajsanthosh14/wiki/GStreamer-setup-for-Yocto-Project)
+
 [GStreamer setup for Yocto- Project](https://github.com/cu-ecen-aeld/yocto-assignments-base/wiki/GStreamer-setup-for-Yocto-Project)
+
 [GStreamer-setup-for Buildroot- Raspberry Pi 3B+](https://github.com/cu-ecen-aeld/final-project-krishnasuhagiya29/wiki/GStreamer-setup-for-Raspberry-Pi-3B)
