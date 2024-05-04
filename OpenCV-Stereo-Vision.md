@@ -103,3 +103,6 @@ Note: Insert SD card, select image and run.
 * Use Gstreamer to stream video.
 * Calculate actual distance of object from camera.
 
+# References
+[Code Base](https://github.com/cu-ecen-aeld/final-project-SwathiVenkatachalam)
+
