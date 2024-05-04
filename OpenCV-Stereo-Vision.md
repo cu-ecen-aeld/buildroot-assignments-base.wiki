@@ -11,20 +11,6 @@ This wiki page will help you build on from our Stereo VisionPi project. We will 
 * Use this [wiki page](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/OpenCV-3-Setup-in-Buildroot#buildroot-setup) to setup OpenCV on your platform.
 * Clone the basic Buildroot repo from [here](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Setting-up-Buildroot-for-Hardware-Builds)
 * Do the Buildroot Hardware Support steps for RPi as given [here](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Raspberry-Pi-Hardware-Support)
-* Enter buildroot folder by `cd buildroot`
-* Do `make menuconfig`
-* Select `toolchain > C library > glibc`
-* Run `save-config.sh` in main root repo.
-* In the `base_external\package` folder create a new folder `aesd-project`.
-* Create two new files `Config.in` and `aesd-project.mk`. Refer this [commit](https://github.com/cu-ecen-aeld/final-project-SwathiVenkatachalam/tree/main/base_external/package/aesd-project)
-Note: Update the Application Code link and commit version in the .mk file.
-* Make changes to `base_external` files: `Config.in`, `external.desc` and external.mk` to match the changes made above. Refer this [commit](https://github.com/cu-ecen-aeld/final-project-SwathiVenkatachalam/commit/6c8266c102e936f326df1e07e510011a49ab09a3)
-* Add the aesd-project package in menu config and save configuration.
-* Build `./build.sh`
-* After flashing on RPi, login with credentials.
-* You can see the camera package loaded on Buildroot. 
-* Just run code on buildroot now to capture and store frames.
-
 
 ## Configuring camera calibration parameters for the stereo system and image rectification
 For camera calibration, we use the calibrate.py script to calculate the camera matrix and the distortion parameters.
