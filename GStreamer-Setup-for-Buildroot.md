@@ -57,7 +57,7 @@ The buildroot image built with the [Setup Steps](https://github.com/cu-ecen-aeld
 
 **Client setup for RPi OS:**
 
-**OS Version Details**
+**OS Version Details:**
 Release date: March 15th 2024 
 System: 64-bit 
 Kernel version: 6.6 
