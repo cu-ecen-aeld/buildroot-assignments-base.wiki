@@ -87,3 +87,5 @@ Note: Replace 10.0.0.15 with the client Raspberry Pi's IP address
 [GStreamer setup for Yocto- Project](https://github.com/cu-ecen-aeld/yocto-assignments-base/wiki/GStreamer-setup-for-Yocto-Project)
 
 [GStreamer-setup-for Buildroot- Raspberry Pi 3B+](https://github.com/cu-ecen-aeld/final-project-krishnasuhagiya29/wiki/GStreamer-setup-for-Buildroot%E2%80%90-Raspberry-Pi-3B-)
+
+[Raspberry Pi X11 Support](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Raspberry-Pi-X11-Support)
