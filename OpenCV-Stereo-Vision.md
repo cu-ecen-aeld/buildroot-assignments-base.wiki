@@ -29,7 +29,7 @@ Note: Update the Application Code link and commit version in the .mk file.
 
 ## Configuring camera calibration parameters for the stereo system and image rectification
 For camera calibration, we use the calibrate.py script to calculate the camera matrix and the distortion parameters.
-A few sample images are provided for the checkerboard pattern in the (image_set_0)[https://github.com/cu-ecen-aeld/final-project-KapureCUB/tree/master/image_set_0] folder. 
+A few sample images are provided for the checkerboard pattern in the [image_set_0](https://github.com/cu-ecen-aeld/final-project-KapureCUB/tree/master/image_set_0) folder.
 Follow the instruction below to calculate the camera matrix
 
 `git clone https://github.com/cu-ecen-aeld/final-project-KapureCUB/tree/master`
