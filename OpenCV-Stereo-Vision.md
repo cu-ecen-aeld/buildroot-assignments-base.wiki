@@ -3,13 +3,12 @@
 This wiki page will help you build on from our Stereo VisionPi project. We will go through the steps to interface a Logitech C270 camera to RaspberryPi 3B+ via USB and will focus on easily configuring the camera calibration parameters for the stereo system and image rectification. At last, you'll see how to run the entire project smoothly.
 
 # Implementation Steps
-## Camera Interfacing and Running it on Buildroot
-
+## Buildroot Setup
 
 * Research and understand the V4L2 driver for the Camera device. 
 * Check if your Camera driver is working fine on Raspbian OS first before moving into Buildroot build system.
 * Once you have the application code running on Raspbian OS, it should be fairly simple to make it work on Buildroot.
-* Push your application code onto a Github Repository.
+* Use this [wiki page](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/OpenCV-3-Setup-in-Buildroot#buildroot-setup) to setup OpenCV on your platform.
 * Clone the basic Buildroot repo from [here](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Setting-up-Buildroot-for-Hardware-Builds)
 * Do the Buildroot Hardware Support steps for RPi as given [here](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Raspberry-Pi-Hardware-Support)
 * Enter buildroot folder by `cd buildroot`
