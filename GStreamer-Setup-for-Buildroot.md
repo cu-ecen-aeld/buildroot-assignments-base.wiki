@@ -10,7 +10,9 @@ The main purpose of this exercise is to use the gstreamer in the client-server e
 # Setup Steps
 ## Server
 The buildroot image is built by referring to the following pages:
+
 https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Setting-up-Buildroot-for-Hardware-Builds
+
 https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Raspberry-Pi-Hardware-Support
 
 After verifying the basic image built with the above commands, various configurations related to gstreamer and the dependent configurations are enabled from the menuconfig. The buildroot configuration corresponding to the yocto packages referenced from [gstreamer-yocto](https://github.com/cu-ecen-aeld/final-project-KhyatiSatta/wiki/GStreamer-setup-for-Yocto#build-a-custom-linux-distribution-with-yocto-project-to-support-the-gstreamer-multimedia-framework) are:
