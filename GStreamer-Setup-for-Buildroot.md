@@ -42,7 +42,7 @@ Refer to the following commits for the list of configurations including the grap
 
 ## Client
 The client can be used with the above mentioned buildroot configurations. Please note that, there is future work required to get autovideosink working in Buildroot.
-Refer to the [Raspberry Pi X11 Support] (https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Raspberry-Pi-X11-Support) for the list of display configurations required.
+Refer to the [Raspberry Pi X11 Support](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Raspberry-Pi-X11-Support) for the list of display configurations required.
 
 # Testing
 ### Setup
