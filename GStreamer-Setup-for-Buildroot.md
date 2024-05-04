@@ -56,6 +56,12 @@ Refer to the [Raspberry Pi X11 Support](https://github.com/cu-ecen-aeld/buildroo
 The buildroot image built with the [Setup Steps](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/GStreamer-Setup-for-Buildroot#setup-steps)
 
 **Client setup for RPi OS:**
+* OS Version Details *
+Release date: March 15th 2024
+System: 64-bit
+Kernel version: 6.6
+Debian version: 12 (bookworm)
+Size: 1,105MB
 
 `sudo apt-get install libx264-dev libjpeg-dev`
 
