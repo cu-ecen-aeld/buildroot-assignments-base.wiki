@@ -53,7 +53,7 @@ Refer to the [Raspberry Pi X11 Support](https://github.com/cu-ecen-aeld/buildroo
 # Testing
 ### Setup
 **Server:**
-The buildroot image built with the 
+The buildroot image built with the [[Setup Steps]]
 
 **Client setup for RPi OS:**
 `sudo apt-get install libx264-dev libjpeg-dev`
