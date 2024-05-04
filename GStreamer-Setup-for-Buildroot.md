@@ -49,7 +49,7 @@ Refer to the [Raspberry Pi X11 Support](https://github.com/cu-ecen-aeld/buildroo
 Server:
 The buildroot image built with the 
 
-Client:
+Client setup for RPi OS:
 `sudo apt-get install libx264-dev libjpeg-dev`
 
 `sudo apt-get install libgstreamer1.0-dev`
@@ -66,7 +66,7 @@ Client:
 
 `sudo apt-get install gstreamer1.0-gtk3`
 
-The sender has the logitech C270 camera located at /dev/video0 as source and sinks to the IP address of the other Raspberry Pi. The receiving Raspberry Pi has UDP port 5200 as source and sinks to the screen (autovideosink).
+The server has the logitech C270 camera located at /dev/video0 as source and sinks to the IP address of the other Raspberry Pi. The receiving Raspberry Pi has UDP port 5200 as source and sinks to the screen (autovideosink).
 
 * The following command can be used to test the gstreamer installation on the client:
 
