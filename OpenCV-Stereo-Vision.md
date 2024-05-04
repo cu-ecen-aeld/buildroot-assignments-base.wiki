@@ -6,7 +6,7 @@ This wiki page will help you build on from our Stereo VisionPi project. We will 
 ## Camera Interfacing and Running it on Buildroot
 
 
-* Research and understand the V4L2 driver for the Camera device. Take a look at these links: [Video for Linux API](https://linuxtv.org/downloads/v4l-dvb-apis-new/userspace-api/v4l/v4l2.html), [Linux Kernel Documentation](https://www.kernel.org/doc/html/v4.9/media/kapi/v4l2-intro.html) and [Professor Sam Siewert's starter code](https://github.com/siewertsmooc/RTES-ECEE-5623/blob/main/simple-capture/capture.c)
+* Research and understand the V4L2 driver for the Camera device. Take a look at these links: [Video for Linux API](https://linuxtv.org/downloads/v4l-dvb-apis-new/userspace-api/v4l/v4l2.html), [Linux Kernel Documentation](https://www.kernel.org/doc/html/v4.9/media/kapi/v4l2-intro.html) and [Wiki Page](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/V4L2-Drivers-for-Camera-interfacing)
 * Check if your Camera driver is working fine on Raspbian OS first before moving into Buildroot build system.
 * Once you have the application code running on Raspbian OS, it should be fairly simple to make it work on Buildroot.
 * Push your application code onto a Github Repository.
