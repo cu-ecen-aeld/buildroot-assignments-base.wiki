@@ -46,10 +46,10 @@ Refer to the [Raspberry Pi X11 Support](https://github.com/cu-ecen-aeld/buildroo
 
 # Testing
 ### Setup
-Server:
+**Server:**
 The buildroot image built with the 
 
-Client setup for RPi OS:
+**Client setup for RPi OS:**
 `sudo apt-get install libx264-dev libjpeg-dev`
 
 `sudo apt-get install libgstreamer1.0-dev`
