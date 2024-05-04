@@ -67,8 +67,7 @@ Pre-requisites:
 * Powerup the RaspberryPi.
 * Connect the HDMI monitor and keyboard via the ports in RaspberryPi for a clear visual experience.
 * Connect 2 Logitech C270 web camera via USB to the RaspberryPi 3B+.
-* Having your specific image running on RPi Buildroot Setup.
-* Able to capture frames.
+* Having your specific image running on RPi Buildroot Setup with the ability to capture frames.
 
 * Congratulations! Now you have the basic set up for running the Stereo Vision Application. 
 
