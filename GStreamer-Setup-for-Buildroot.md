@@ -44,7 +44,7 @@ Refer to the following commits for the list of configurations including the grap
 
 ## Client
 The Buildroot image for the client can be built with the above mentioned configurations. The 'autovideosink' option sinks to the screen.
-The reference output with autovideosink with the above configurations on client:
+The reference output with autovideosink with the above configurations on client looks like following:
 ![325091577-b101bc81-c74a-46ac-9cff-635af99f6a73](https://github.com/cu-ecen-aeld/buildroot-assignments-base/assets/144068129/4fa265e3-420d-4fba-a05d-24c3247f8aef)
 
 Note: Additional work is required for getting autovideosink to work.
