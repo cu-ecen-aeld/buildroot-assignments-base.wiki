@@ -54,7 +54,9 @@ Pre-requisites:
 
 ## Additional python packages
 * We need to include openCV python library for this project
+
 `Target packages -> libraries-> Graphics -> opencv3 -> python`
+
 * Following optional packages are added for the future ideas of streaming camera captures via `gstreamer`
 
 `Target packages -> libraries-> Graphics -> opencv3 -> gstreamer-1.x`
