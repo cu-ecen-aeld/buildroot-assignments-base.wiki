@@ -74,7 +74,7 @@ Pre-requisites:
 `Target packages -> libraries-> Graphics -> opencv3 -> stitching`
 
 # Future Ideas
-* Use Gstreamer to stream video.
+* Use `gstreamer` to stream video
 * Calculate actual distance of object from camera.
 
 # References
