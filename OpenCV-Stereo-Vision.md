@@ -8,7 +8,7 @@ This wiki page will help you build on from our Stereo VisionPi project. We will 
 * Research and understand the V4L2 driver for the Camera device. 
 * Check if your Camera driver is working fine on Raspbian OS first before moving into Buildroot build system.
 * Once you have the application code running on Raspbian OS, it should be fairly simple to make it work on Buildroot.
-* Use this [wiki page](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/OpenCV-3-Setup-in-Buildroot#buildroot-setup) to setup OpenCV on your platform.
+* Use this [wiki page](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/OpenCV-3-Setup-in-Buildroot#buildroot-setup) to setup OpenCV on your platform. A few additional python packages are needed for this project, which are discussed below in the `Additional python packages` section.
 
 ## Configuring camera calibration parameters for the stereo system and image rectification
 For camera calibration, we use the calibrate.py script to calculate the camera matrix and the distortion parameters.
@@ -51,6 +51,18 @@ Pre-requisites:
 * Connect the HDMI monitor and keyboard via the ports in RaspberryPi for a clear visual experience.
 * Connect 2 Logitech C270 web camera via USB to the RaspberryPi 3B+.
 * Having your specific image running on RPi Buildroot Setup with the ability to capture frames.
+
+# Additional python packages
+* We need to include openCV python library for this project
+`Target packages -> libraries-> Graphics -> opencv3 -> python`
+* Following optional packages are added for the future ideas of streaming camera captures via `gstreamer`
+`Target packages -> libraries-> Graphics -> opencv3 -> gstreamer-1.x`
+`Target packages -> libraries-> Graphics -> opencv3 -> photo`
+`Target packages -> libraries-> Graphics -> opencv3 -> shape`
+`Target packages -> libraries-> Graphics -> opencv3 -> videoio`
+`Target packages -> libraries-> Graphics -> opencv3 -> video`
+`Target packages -> libraries-> Graphics -> opencv3 -> imgcodecs`
+`Target packages -> libraries-> Graphics -> opencv3 -> stitching`
 
 # Future Ideas
 * Use Gstreamer to stream video.
