@@ -52,16 +52,23 @@ Pre-requisites:
 * Connect 2 Logitech C270 web camera via USB to the RaspberryPi 3B+.
 * Having your specific image running on RPi Buildroot Setup with the ability to capture frames.
 
-# Additional python packages
+## Additional python packages
 * We need to include openCV python library for this project
 `Target packages -> libraries-> Graphics -> opencv3 -> python`
 * Following optional packages are added for the future ideas of streaming camera captures via `gstreamer`
+
 `Target packages -> libraries-> Graphics -> opencv3 -> gstreamer-1.x`
+
 `Target packages -> libraries-> Graphics -> opencv3 -> photo`
+
 `Target packages -> libraries-> Graphics -> opencv3 -> shape`
+
 `Target packages -> libraries-> Graphics -> opencv3 -> videoio`
+
 `Target packages -> libraries-> Graphics -> opencv3 -> video`
+
 `Target packages -> libraries-> Graphics -> opencv3 -> imgcodecs`
+
 `Target packages -> libraries-> Graphics -> opencv3 -> stitching`
 
 # Future Ideas
