@@ -37,7 +37,7 @@ Pre-requisites for running the script on host PC:
 
 ## Building Application Code
 Using the above parameters, a stereo vision depth map could be performed on your Raspberry Pi by following the steps below
-1. Change the below values in accordance to the values you got from the camera calibration in the `capture.py` script in `/root` directory of Raspi
+1. Change the `cameraMatrix` and `distortionPara` values in accordance to the values you got from the camera calibration in the `capture.py` script in `/root` directory of Raspi
 ![image](https://github.com/cu-ecen-aeld/final-project-SwathiVenkatachalam/assets/143363823/93d2f948-9b99-45af-a076-c2cd161dbcff)
 
 2. Run the server code by modifying the server ip in the socket_server.py 
