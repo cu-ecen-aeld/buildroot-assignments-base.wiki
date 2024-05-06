@@ -10,10 +10,12 @@ This wiki page will help you build on from our Stereo VisionPi project. We will 
 * Once you have the application code running on Raspbian OS, it should be fairly simple to make it work on Buildroot.
 * Use this [wiki page](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/OpenCV-3-Setup-in-Buildroot#buildroot-setup) to setup OpenCV on your platform. A few additional python packages are needed for this project, which are discussed below in the `Additional python packages` section.
 
-## Configuring camera calibration parameters for the stereo system and image rectification
+## Configuring camera calibration parameters for the stereo system
+The following steps describe the process for camera calibration on the Raspberry Pi, however, they could be performed on you host PC as well.
+
 For camera calibration, we use the calibrate.py script to calculate the camera matrix and the distortion parameters.
 A few sample images are provided for the checkerboard pattern in the [image_set_0](https://github.com/cu-ecen-aeld/final-project-KapureCUB/tree/master/image_set_0) folder.
-Follow the instruction below to calculate the camera matrix
+Follow the instruction below to calculate the camera matrix.
 
 `git clone https://github.com/cu-ecen-aeld/final-project-KapureCUB/tree/master`
 
@@ -22,12 +24,20 @@ Follow the instruction below to calculate the camera matrix
 `python3 calibrate.py`
 
 
-You can change the images present in this folder to be replace with your own image set and perform the calibration. The script return the camera parameters and distortion parameters in the output. 
-You can also change the frame parameters on line 7 of the calibrate.py script
+You can change the images present in this `image_set_0` folder to be replace with your own image set and perform the calibration.  
+
+For this, change the `chessboardSize` and `frameSize` parameters of the calibrate.py script to match to your image set. Refer to the comments in this script for more details.
+
+The script return the camera parameters and distortion parameters in the output.
+
+Pre-requisites for running the script on host PC:
+ 
+* Python packages used for calibrate.py 
+* Captured chessboard images frames from raspi
 
 ## Building Application Code
-Using the above parameters, a stereo vision depth map could be performed by following the steps below
-1. Change the below values in accordance to the values you got from the camera calibration
+Using the above parameters, a stereo vision depth map could be performed on your Raspberry Pi by following the steps below
+1. Change the below values in accordance to the values you got from the camera calibration in the `capture.py` script in `/root` directory of Raspi
 ![image](https://github.com/cu-ecen-aeld/final-project-SwathiVenkatachalam/assets/143363823/93d2f948-9b99-45af-a076-c2cd161dbcff)
 
 2. Run the server code by modifying the server ip in the socket_server.py 
@@ -83,4 +93,4 @@ Pre-requisites:
 * [Wiki Page](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/V4L2-Drivers-for-Camera-interfacing)
 * [Code Base](https://github.com/cu-ecen-aeld/final-project-SwathiVenkatachalam)
 * [Project Implementation Wiki Page](https://github.com/cu-ecen-aeld/final-project-SwathiVenkatachalam/wiki/Stereo-Vision-System)
-
+* [Stereo Vision references](https://github.com/niconielsen32)
