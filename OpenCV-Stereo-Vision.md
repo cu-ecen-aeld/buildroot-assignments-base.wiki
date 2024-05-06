@@ -48,7 +48,7 @@ Using the above parameters, a stereo vision depth map could be performed on your
 `python3 socket_server.py`
 
 3. Run the client application in Raspberry pi
-- In the `/root` directory on your raspi, change the ip address of the server to bind same as the host on line 30 `serverAddress`
+- In the `/root` directory on your raspi, change the IP address of the server to bind, `serverAddress`, to be the same as the host
 - run the python script 
 
 `python3 capture.py`
@@ -56,7 +56,7 @@ Using the above parameters, a stereo vision depth map could be performed on your
 - This will perform the stereo vision calculations on the cameras and send 3 images to the server which are the rectified right, rectified left and depth image
 
 Pre-requisites:
-
+* Host PC with python 3.10 or above and with python package `matplotlib` (use `pip3 install matplotlib` to install)
 * Powerup the RaspberryPi.
 * Connect the HDMI monitor and keyboard via the ports in RaspberryPi for a clear visual experience.
 * Connect 2 Logitech C270 web camera via USB to the RaspberryPi 3B+.
