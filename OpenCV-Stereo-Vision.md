@@ -41,15 +41,15 @@ Using the above parameters, a stereo vision depth map could be performed on your
 ![image](https://github.com/cu-ecen-aeld/final-project-SwathiVenkatachalam/assets/143363823/93d2f948-9b99-45af-a076-c2cd161dbcff)
 
 2. Run the server code by modifying the server ip in the socket_server.py 
-- go to your terminal on your host pc and type `ipconfig` on windows or `ifconfig` on linux
-- check the ipv4 address of you host and update this ip in you socket_server.py script on line 16
-- run this code on your host 
+- Go to your terminal on your host pc and type `ipconfig` on windows or `ifconfig` on linux
+- Check the ipv4 address of you host and update this ip in you socket_server.py script on line 16
+- Run this code on your host 
 
 `python3 socket_server.py`
 
 3. Run the client application in Raspberry pi
 - In the `/root` directory on your raspi, change the IP address of the server to bind, `serverAddress`, to be the same as the host
-- run the python script 
+- Run the python script 
 
 `python3 capture.py`
 
