@@ -30,6 +30,13 @@ There are multiple ways to implement I²C in Python. This documentation focuses 
 
 ---
 
+## Configuring I²C on Raspberry Pi
+
+If you are using a Raspberry Pi, you must configure its I²C hardware to enable communication. Follow the steps in the [Raspberry Pi Hardware Hints - I²C](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Raspberry-Pi-Hardware-Hints#i2c) section for detailed instructions.
+
+**Note:** This guide for enabling I²C is tailored for Raspberry Pi. If you're using a different platform, you may need to adapt the configuration to match your hardware's requirements.
+
+
 ## Implementation Steps
 
 ### Step 1: Initialize I²C Device
