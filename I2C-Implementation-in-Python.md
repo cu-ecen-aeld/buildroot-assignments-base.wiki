@@ -99,3 +99,4 @@ Refer to the [I2C LCD Interface](https://github.com/cu-ecen-aeld/final-project-s
 1. [Linux I²C Interface Documentation](https://www.kernel.org/doc/Documentation/i2c/dev-interface)
 2. [BMP180 I²C Interface](https://www.theengineeringprojects.com/2023/06/how-to-interface-bmp180-air-pressure-sensor-with-pi-4.html)  
 3. [Circuit Basics: Raspberry Pi I²C LCD](https://www.circuitbasics.com/raspberry-pi-i2c-lcd-set-up-and-programming/)
+4. [Raspberry Pi Hardware Hints - I²C](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Raspberry-Pi-Hardware-Hints#i2c)
