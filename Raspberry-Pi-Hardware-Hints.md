@@ -145,6 +145,8 @@ to insert the modules. Other way round would be to create a [startup script](htt
 
 See wiki page [here](https://github.com/cu-ecen-5013/final-project-modi-disha/wiki/i2c-troubleshooting) for an overview on i2c troubleshooting steps.
 
+See wiki page [here](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/I2C-Implementation-in-Python) for implementation guidance when using Python.
+
 ## UART
 * Bluetooth complicates the serial port use on Raspberry Pi. By default, when Bluetooth is enabled the primary port is UART1 which is disabled by default so to enable it we assert `enable_uart=1` in `config.txt`. However, enabling UART1 has a disadvantage that is it causes the Pi to draw a lot more current. 
 
