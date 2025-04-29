@@ -20,11 +20,16 @@ The implementation is straightforward and just requires 3 main steps
 
 * It is recommended to do a clean specifically for psplash with
 
-<pre> make psplash-dirclean  </pre> 
+ 
+```
+make psplash-dirclean 
+```
 
 * followed by 
 
-<pre> make psplash  </pre> 
+```
+make psplash  
+``` 
 
 * this avoids stale images from previous runs
 
@@ -40,7 +45,15 @@ The implementation is straightforward and just requires 3 main steps
 
 # Example
 
-TODO: Add example video or images
+* After following above steps and burning the image on your sd card , you should see your custom image on boot like below
+
+![psplash-output](https://github.com/user-attachments/assets/528d9e1e-87e1-4195-9af2-b43e1efd8d8d)
+
+* To get a more cleaner boot experience and disabling boot time logs you can disable them by adding 'quiet' in the cmdline.txt file post burning the image on your sd card
+
+```
+root=/dev/mmcblk0p2 rootwait quiet console=tty1 console=ttyAMA0,115200
+```
 
 # References
 
