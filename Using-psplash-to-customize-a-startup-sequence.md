@@ -47,7 +47,10 @@ make psplash
 
 * After following above steps and burning the image on your sd card , you should see your custom image on boot like below
 
-![psplash-output](https://github.com/user-attachments/assets/528d9e1e-87e1-4195-9af2-b43e1efd8d8d)
+
+https://github.com/user-attachments/assets/9a385aa1-415d-420d-b12c-995f1a623d46
+
+
 
 * To get a more cleaner boot experience and disabling boot time logs you can disable them by adding 'quiet' in the cmdline.txt file post burning the image on your sd card
 
@@ -57,4 +60,5 @@ root=/dev/mmcblk0p2 rootwait quiet console=tty1 console=ttyAMA0,115200
 
 # References
 
-TODO: add references to man page and any other resources.
+* https://github.com/buildroot/buildroot/blob/master/package/psplash/Config.in
+* The official technical chat groups of [buildroot](https://buildroot.org/support.html) are also a great resource
