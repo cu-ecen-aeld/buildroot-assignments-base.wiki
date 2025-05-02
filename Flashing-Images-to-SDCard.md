@@ -48,13 +48,15 @@ http://manpages.ubuntu.com/manpages/trusty/man1/bmaptool.1.html
 4. The ‘ens160’ interface( in line number 2) displays the IPv4 address. In the line which starts “inet **10.224.78.18**/22 brd 10.224.79.255 scope global dynamic noprefixroute ens160” —your local IP address is **10.224.78.18**
 
 ### On your Windows PowerShell run:
-1. Run the following command to use ‘scp ‘ to transfer the sdcard image from your Vsphere to your host machine. Verify your VMware ‘username’ (my username is ‘student’) the path of your image and the destination path. The command format is “ scp<<space>>username@IP_address:path_to_sdcard_image<<space>> destination_path_on_host_machine"
-scp<<'space'>>student@10.224.78.18:/home/student/assignment-5-aysvarya-gopinath/buildroot/output/images/sdcard.img<<space>> C:\Users\Aysva\Downloads\
+1. Run the following command to use ‘scp ‘ to transfer the sdcard image from your Vsphere to your host machine. Verify your VMware ‘username’ (my username is ‘student’) the path of your image and the destination path. The command format is “ scp<'space'>username@IP_address:path_to_sdcard_image<'space'> destination_path_on_host_machine"
+scp<'space'> student@10.224.78.18:/home/student/assignment-5-aysvarya-gopinath/buildroot/output/images/sdcard.img <space> C:\Users\Aysva\Downloads\
+
 ![Screenshot 2025-04-30 153201](https://github.com/user-attachments/assets/652e7772-986a-45d1-8eca-1ba45ddf8232)
+
 2. Enter the login password of VMware, and the  SD card image will be downloaded into your host machine at the desired location. Use RUFUS to flash the image into the sdard.
 
 ### ON VMWARE REMOTE CONSOLE
-1. After the sdcard image is downloaded, stop the ssh in you Vmware using the following command<br>
+1. After the SD card image is downloaded, stop the SSH in your VMware using the following command<br>
 `sudo systemctl stop ssh` 
 
 You can use [Rufus](https://rufus.ie/) on Windows to transfer the sdcard.img file to your sdcard.
