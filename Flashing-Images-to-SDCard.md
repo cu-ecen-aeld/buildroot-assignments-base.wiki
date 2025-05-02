@@ -34,6 +34,12 @@ http://manpages.ubuntu.com/manpages/trusty/man1/bmaptool.1.html
 * The instructions will only work if you are on the VPN or CU lab network.
 * If you are using the vSphere platform for your development, you may not be able to use the DD utility.
 * If you are facing issues with flashing the image, you can follow this alternate method of using SCP to transfer your SD card image from your VMware Remote Console to your host machine.
+1. Install ‘openssh-server’ to remotely access your machine’s terminal from another computer over a network.
+ `sudo apt install openssh-server`
+2. Start the SSH server, allowing your machine to begin accepting SSH connections by using the command
+`sudo systemctl start ssh`
+3. Run this command to show a list of your device's network interfaces. 
+`ip a` 
 
 
 You can use [Rufus](https://rufus.ie/) on Windows to transfer the sdcard.img file to your sdcard.
