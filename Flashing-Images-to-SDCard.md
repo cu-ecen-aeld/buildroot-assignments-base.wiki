@@ -30,7 +30,14 @@ sudo bmaptool copy build/tmp/deploy/images/raspberrypi3/core-image-base-raspberr
 http://manpages.ubuntu.com/manpages/trusty/man1/bmaptool.1.html
 
 ## Windows Instructions
+### SCP utility: <br> 
+* The instructions will only work if you are on the VPN or CU lab network.
+* If you are using the vSphere platform for your development, you may not be able to use the DD utility.
+* If you are facing issues with flashing the image, you can follow this alternate method of using SCP to transfer your SD card image from your VMware Remote Console to your host machine.
+
+
 You can use [Rufus](https://rufus.ie/) on Windows to transfer the sdcard.img file to your sdcard.
+
 
 ### Troubleshooting
 
