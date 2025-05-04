@@ -1,4 +1,17 @@
+# Physical access
+
 For this step you will need an sdcard reader, either a USB version or one on your computer.
+
+You'll also need physical access to the image on the same machine which includes the SDCard reader.
+
+* If you are using the same machine to build your image you can directly use the instructions below to place the image on your machine.
+* If you are using a build machine in a virtual machine you can typically pass your SDCard into the VM instance.
+* If you are using a cloud hosted build runner, this means you'll need to scp the image from the cloud machine to your host machine.  See scp instructions below
+
+## scp to host with physical access.
+See the instructions for use of scp in assignment 4 content or [scp man page](https://linux.die.net/man/1/scp) but the basic format is `scp <user>@<source machine name or IP>:location <target machine path>` to copy from the source machine to your target.
+
+* When using a Windows host you can install [OpenSSH via powershell](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse?tabs=gui&pivots=windows-server-2025).
 
 ## Linux Instructions
 ### DD Utility: <br> 
@@ -30,46 +43,6 @@ sudo bmaptool copy build/tmp/deploy/images/raspberrypi3/core-image-base-raspberr
 http://manpages.ubuntu.com/manpages/trusty/man1/bmaptool.1.html
 
 ## Windows Instructions
-### SCP utility: <br> 
-* The instructions will only work if you are on the VPN or CU lab network.
-* If you are using the **vSphere** platform for your development, you may not be able to use the DD utility.
-* If you are facing issues with flashing the image, you can follow this alternate method of using SCP to transfer your SD card image from your **VMware** **Remote Console** to your host machine.
-
-### On VMware remote console run :
-1. Install ‘openssh-server’ to remotely access your machine’s terminal from another computer over a network<br>
- ```
-sudo apt install openssh-server
-```
-2. Start the SSH server, allowing your machine to begin accepting SSH connections by using the command<br>
-```
-sudo systemctl start ssh
-```
-3. Run this command to show a list of your device's network interfaces. 
-```
-ip a
-```
-
-![Screenshot 2025-04-30 151609](https://github.com/user-attachments/assets/de6378fb-f517-4bd3-97a7-324343700a83)
-
-4. The ‘ens160’ interface( in line number 2) displays the IPv4 address. In the line which starts “inet **10.224.78.18**/22 brd 10.224.79.255 scope global dynamic noprefixroute ens160” —your local IP address is **10.224.78.18**
-
-### On your Windows PowerShell run:
-1. Run the following command to use ‘scp ‘ to transfer the sdcard image from your Vsphere to your host machine. Verify your VMware ‘username’ (my username is ‘student’) , the path to your image, and the destination path to save the image on your host machine. The command format is “ scp<'space'>username@IP_address:path_to_sdcard_image<'space'> destination_path_on_host_machine"
-
-```
-scp student@10.224.78.18:/home/student/assignment-5-aysvarya-gopinath/buildroot/output/images/sdcard.img C:\Users\aysva\Downloads
-```
-
-![Screenshot 2025-04-30 153201](https://github.com/user-attachments/assets/652e7772-986a-45d1-8eca-1ba45ddf8232)
-
-2. Enter the login password of VMware, and the  SD card image will be downloaded into your host machine at the desired location. Use RUFUS to flash the image into the sdard.
-
-### On VMware remote console run :
-1. After the SD card image is downloaded, stop the SSH in your VMware using the following command<br>
-```
-sudo systemctl stop ssh
-```
-
 ### Rufus
 You can use [Rufus](https://rufus.ie/) on Windows to transfer the sdcard.img file to your sdcard.
 
