@@ -1,6 +1,6 @@
 # Physical access
 
-For this step you will need an sdcard reader, either a USB version or one on your computer.
+For this step you will need an sdcard reader, either a USB version or one built into your computer.
 
 You'll also need physical access to the image on the same machine which includes the SDCard reader.
 
