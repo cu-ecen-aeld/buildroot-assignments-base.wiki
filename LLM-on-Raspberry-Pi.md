@@ -53,9 +53,9 @@ wget https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/
   --prompt "Hello, how are you?" \
   -n 20
 ```
-![alt text](image-2.png)
-
-![alt text](image-3.png)
+<img width="1343" height="485" alt="image" src="https://github.com/user-attachments/assets/20551130-1f78-4634-b2b7-0f81b779d1ba" />
+<br><br>
+<img width="1057" height="208" alt="image" src="https://github.com/user-attachments/assets/bcec282b-6841-4186-b563-e59a6e463f28" />
 
 **If this doesn't work, fix it before proceeding to Buildroot!**
 
@@ -137,7 +137,7 @@ Target packages  --->
     Pi AI voice tutor  --->
         [*] llama-cpp
 ```
-![alt text](image.png)
+<img width="1138" height="476" alt="menu_config_llama" src="https://github.com/user-attachments/assets/6ecf1048-c06a-4e6f-8bfc-96bfa88a65e7" />
 
 ---
 
@@ -185,8 +185,7 @@ ls -lh output/target/usr/bin/llama-cli
 file output/target/usr/bin/llama-cli
 # Expected: ELF 64-bit LSB executable, ARM aarch64
 ```
-![alt text](image-1.png)
-
+<img width="1186" height="582" alt="image" src="https://github.com/user-attachments/assets/f5d6f286-897e-4126-9e2b-04792830cb4e" />
 
 ## Step 7: Flash SD Card
 Flash sdcard.img from out output/images/
@@ -208,7 +207,7 @@ which llama-cli
 llama-cli --help
 ```
 
-![alt text](pi_llama_buildroot.jpeg)
+![pi_llama_buildroot](https://github.com/user-attachments/assets/3d9c77df-10de-48e9-8dfa-bba205aaef00)
 
 ### 2. Test Basic Inference
 
@@ -220,7 +219,7 @@ llama-cli \
     -n 50
 ```
 
-![alt text](pi_llama_prompt_buildroot.jpeg)
+![pi_llama_prompt_buildroot](https://github.com/user-attachments/assets/508daf43-be1e-462e-bc54-2ce9dc62d156)
 
 **Expected behavior:**
 - Model loads (5-10 seconds)
