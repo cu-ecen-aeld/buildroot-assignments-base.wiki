@@ -237,7 +237,7 @@ file /usr/bin/llama-cli
 
 ## Integration with Your Application
 
-These examples can be used to use llama in your application code.
+These examples can be used to integrate llama in your application code.
 
 1. Loading llama in background script: https://github.com/hawa7555/final-project-assignment-hawa7555/blob/main/scripts/start_llama.sh
 
