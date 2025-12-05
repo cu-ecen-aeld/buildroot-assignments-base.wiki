@@ -53,8 +53,9 @@ wget https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/
   --prompt "Hello, how are you?" \
   -n 20
 ```
-
-<img width="1343" alt="Raspbian validation" src="https://github.com/user-attachments/assets/20551130-1f78-4634-b2b7-0f81b779d1ba" />
+<img width="1343" height="485" alt="image" src="https://github.com/user-attachments/assets/20551130-1f78-4634-b2b7-0f81b779d1ba" />
+<br><br>
+<img width="1057" height="208" alt="image" src="https://github.com/user-attachments/assets/bcec282b-6841-4186-b563-e59a6e463f28" />
 
 **If this doesn't work, fix it before proceeding to Buildroot!**
 
