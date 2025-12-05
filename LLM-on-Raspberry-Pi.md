@@ -9,12 +9,12 @@ This guide will help integrate llama.cpp (LLM inference engine) into your Buildr
 - **llama.cpp GitHub:** https://github.com/ggerganov/llama.cpp
 - **Buildroot Package Example:** https://github.com/cu-ecen-aeld/buildroot-assignments-base
 - **Model Downloads:** https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF
-
-- **Working Project repo:** [Buildroot repo](https://github.com/cu-ecen-aeld/final-project-hawa7555), [Application repo](https://github.com/hawa7555/final-project-assignment-hawa7555)
+- **Working Project Repo:** [Buildroot repo](https://github.com/cu-ecen-aeld/final-project-hawa7555), [Application repo](https://github.com/hawa7555/final-project-assignment-hawa7555)
 
 ---
 
 ## Requirements
+
 1. Raspberry Pi 4 (4GB+ RAM recommended)
 
 ---
@@ -53,9 +53,8 @@ wget https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/
   --prompt "Hello, how are you?" \
   -n 20
 ```
-<img width="1343" height="485" alt="image" src="https://github.com/user-attachments/assets/20551130-1f78-4634-b2b7-0f81b779d1ba" />
-<br><br>
-<img width="1057" height="208" alt="image" src="https://github.com/user-attachments/assets/bcec282b-6841-4186-b563-e59a6e463f28" />
+
+<img width="1343" alt="Raspbian validation" src="https://github.com/user-attachments/assets/20551130-1f78-4634-b2b7-0f81b779d1ba" />
 
 **If this doesn't work, fix it before proceeding to Buildroot!**
 
@@ -64,63 +63,27 @@ wget https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/
 ## Step 2: Create Buildroot Package
 
 ### 2.1 Create Directory Structure
-- In your project repo, get buildroot as a submodule (as done in assignment 5 and further or you can clone/download buildroot also, but recommeneded is to do submodule)
+
+In your project repo, get buildroot as a submodule (as done in assignment 5 and further).
 
 ```bash
 cd ~/buildroot-assignments-base
 mkdir -p base_external/package/llama-cpp
 ```
 
-### 2.2 Create `Config.in`
+### 2.2 Create Package Files
 
-Create file: `base_external/package/llama-cpp/Config.in`
+**Config.in:**  
+See: https://github.com/cu-ecen-aeld/final-project-hawa7555/blob/main/base_external/package/llama-cpp/Config.in
 
-```
-config BR2_PACKAGE_LLAMA_CPP
-	bool "llama-cpp"
-	help
-	  LLM inference
-```
+**llama-cpp.mk:**  
+See: https://github.com/cu-ecen-aeld/final-project-hawa7555/blob/main/base_external/package/llama-cpp/llama-cpp.mk
 
-### 2.3 Create `llama-cpp.mk`
 
-Create file: `base_external/package/llama-cpp/llama-cpp.mk`
+Above files are the minimal files needed to integrate llama in buildroot, for more systematic structure which can be use in application development. Please refer to this base external folder:
+https://github.com/cu-ecen-aeld/final-project-hawa7555/tree/main/base_external
 
-```
-LLAMA_CPP_VERSION = b4315
-LLAMA_CPP_SITE = $(call github,ggerganov,llama.cpp,$(LLAMA_CPP_VERSION))
-LLAMA_CPP_LICENSE = MIT
-LLAMA_CPP_INSTALL_STAGING = NO
-LLAMA_CPP_INSTALL_TARGET = YES
-
-LLAMA_CPP_CONF_OPTS = \
-	-DGGML_CUDA=OFF \
-	-DGGML_METAL=OFF \
-	-DLLAMA_CURL=OFF \
-	-DBUILD_SHARED_LIBS=OFF
-
-define LLAMA_CPP_INSTALL_TARGET_CMDS
-	$(INSTALL) -D -m 0755 $(@D)/bin/llama-cli $(TARGET_DIR)/usr/bin/llama-cli
-	$(INSTALL) -D -m 0755 $(@D)/bin/llama-server $(TARGET_DIR)/usr/bin/llama-server
-endef
-
-$(eval $(cmake-package))
-```
-
-### 2.4 Update Parent Config.in and external.desc
-
-Edit `base_external/Config.in` and add:
-
-```
-source "$BR2_EXTERNAL_project_base_PATH/package/llama-cpp/Config.in"
-```
-
-Add `base_external/external.desc` and add:
-
-```
-name: PIASSISTANT
-   desc: Pi AI voice tutor
-```
+(Refer to .mk files and Config.in files in the above base external folder and respective package folder that you want to intergrate, for scope of this document, llama has been shown, but steps will be similar for whisper & piper too which are speech-text and text-speech systems.)
 
 ---
 
@@ -130,36 +93,31 @@ name: PIASSISTANT
 cd ~/buildroot
 make menuconfig
 ```
+Use menuconfig to enable the llama-cpp package in your target packages menu.
 
-Navigate through the menu:
-```
-Target packages  --->
-    Pi AI voice tutor  --->
-        [*] llama-cpp
-```
-<img width="1138" height="476" alt="menu_config_llama" src="https://github.com/user-attachments/assets/6ecf1048-c06a-4e6f-8bfc-96bfa88a65e7" />
+<img width="1138" alt="menuconfig llama-cpp" src="https://github.com/user-attachments/assets/6ecf1048-c06a-4e6f-8bfc-96bfa88a65e7" />
 
 ---
 
 ## Step 4: Deploy Model File
 
-**Include in Image**
+**Include model in image:**
 
 ```bash
 # Create overlay directory
 mkdir -p base_external/rootfs_overlay/root/models
 
-# Download model (Tiny-1.1B is the smallest model)
+# Download model (TinyLlama-1.1B is smallest usable model)
 wget -O base_external/rootfs_overlay/root/models/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf \
   https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf
 
 # In menuconfig, set:
 # System configuration → Root filesystem overlay directories
-# Value: $(BR2_EXTERNAL_project_base_PATH)/rootfs_overlay
-
-# Rebuild
-make
+# to your rootfs_overlay path
 ```
+
+**Alternative:** Create a separate package for model downloads. See example:  
+https://github.com/cu-ecen-aeld/final-project-hawa7555/blob/main/base_external/package/ai-models/ai-models.mk
 
 ---
 
@@ -173,26 +131,11 @@ make -j$(nproc)
 
 **Build time:** 1-3 hours on first build.
 
----
-
-## Step 6: Verify Build Output (on host)
-
-```bash
-# Check binary exists
-ls -lh output/target/usr/bin/llama-cli
-
-# Verify it's ARM64
-file output/target/usr/bin/llama-cli
-# Expected: ELF 64-bit LSB executable, ARM aarch64
-```
-<img width="1186" height="582" alt="image" src="https://github.com/user-attachments/assets/f5d6f286-897e-4126-9e2b-04792830cb4e" />
-
-## Step 7: Flash SD Card
-Flash sdcard.img from out output/images/
+<img width="1186" alt="Build output" src="https://github.com/user-attachments/assets/f5d6f286-897e-4126-9e2b-04792830cb4e" />
 
 ---
 
-## Validation (on Pi)
+## Validation (on Raspberry Pi)
 
 ### 1. Boot and Check Installation
 
@@ -207,7 +150,7 @@ which llama-cli
 llama-cli --help
 ```
 
-![pi_llama_buildroot](https://github.com/user-attachments/assets/3d9c77df-10de-48e9-8dfa-bba205aaef00)
+![Pi llama buildroot](https://github.com/user-attachments/assets/3d9c77df-10de-48e9-8dfa-bba205aaef00)
 
 ### 2. Test Basic Inference
 
@@ -219,14 +162,14 @@ llama-cli \
     -n 50
 ```
 
-![pi_llama_prompt_buildroot](https://github.com/user-attachments/assets/508daf43-be1e-462e-bc54-2ce9dc62d156)
+![Pi llama prompt](https://github.com/user-attachments/assets/508daf43-be1e-462e-bc54-2ce9dc62d156)
 
 **Expected behavior:**
 - Model loads (5-10 seconds)
 - Text generation starts
-- No crash/Segmentation faults
+- No crash/segmentation faults
 
-### 4. Verify Architecture
+### 3. Verify Architecture
 
 ```bash
 file /usr/bin/llama-cli
@@ -237,14 +180,78 @@ file /usr/bin/llama-cli
 
 ## Integration with Your Application
 
-These examples can be used to integrate llama in your application code.
+Working examples from the reference implementation:
 
-1. Loading llama in background script: https://github.com/hawa7555/final-project-assignment-hawa7555/blob/main/scripts/start_llama.sh
+1. **Loading llama in background:**  
+   https://github.com/hawa7555/final-project-assignment-hawa7555/blob/main/scripts/start_llama.sh
 
-2. Response parser: https://github.com/hawa7555/final-project-assignment-hawa7555/blob/main/app/llm_interface.c
+2. **Response parser:**  
+   https://github.com/hawa7555/final-project-assignment-hawa7555/blob/main/app/llm_interface.c
 
-3. Testing LLM: https://github.com/hawa7555/final-project-assignment-hawa7555/blob/main/test/llm_test.c
+3. **Testing LLM:**  
+   https://github.com/hawa7555/final-project-assignment-hawa7555/blob/main/test/llm_test.c
 
-4. Recipe for downloading model: https://github.com/cu-ecen-aeld/final-project-hawa7555/blob/main/base_external/package/ai-models/ai-models.mk
+4. **Model download recipe:**  
+   https://github.com/cu-ecen-aeld/final-project-hawa7555/blob/main/base_external/package/ai-models/ai-models.mk
 
+---
 
+## Model Selection Guide
+
+### Why TinyLlama-1.1B-Q4_K_M?
+
+**Tested models on Raspberry Pi 4 (4GB):**
+
+| Model | Size | Load Time | Speed | Quality | Recommended |
+|-------|------|-----------|-------|--------|---------|
+| TinyLlama-Q2_K | 450MB | 3-4s | 8-10 tok/s | Good | Fast inference |
+| TinyLlama-Q4_K_M | 637MB | 5-7s | 6-8 tok/s | Better | Best balance |
+| TinyLlama-Q8_0 | 1.1GB | 8-10s | 4-6 tok/s | Best | For 8GB Pi only |
+
+**Selection criteria:**
+1. Less model size
+2. Q4_K_M quantization - best speed & quality tradeoff (balanced)
+3. Context length 512-1024 - sufficient for conversational AI
+4. TinyLlama architecture - optimized for low-resource inference
+
+---
+
+## Debuggig common issues
+
+| Issue | Cause | Solution |
+|-------|-------|----------|
+| "cannot execute binary file" | Binary is x86_64 | Verify cross compiling |
+| Very slow (<3 tok/s) | CPU throttling | Check governor: `scaling_governor` should be `performance` |
+| Model not found | Wrong path | Verify `/root/models/*.gguf` exists |
+
+---
+
+## Future Work & Improvements
+
+### Performance Optimizations
+1. **ARM NEON optimizations** - Enable SIMD instructions for faster inference
+2. **Model caching** - Keep model in memory for repeated queries
+3. **Quantization experiments** - Test Q3_K for better speed/quality balance
+4. **Streaming inference** - Return tokens as generated instead of batch
+
+### Feature Enhancements
+1. **Multi-turn conversations** - Implement context window management
+2. **Prompt templates** - Pre-defined templates for common queries
+3. **Model hot-swapping** - Switch models without reboot
+4. **GPU acceleration** - Future Pi models with better GPU support
+
+### System Integration
+1. **Systemd service** - Auto-start llama-server on boot
+2. **API endpoint** - RESTful API for application integration
+3. **Resource monitoring** - Track memory/CPU usage during inference
+4. **A/B testing** - Compare different models in production
+
+### Model Exploration
+1. **Phi-2 (2.7B)** - Test on 8GB Pi for better quality
+2. **CodeLlama** - Specialized for code generation tasks
+3. **Custom fine-tuning** - Domain-specific model training
+4. **GGML quantization tools** - Create custom quantizations
+
+---
+
+**Note:** This guide is working configuration as of December 2025. Future versions of llama.cpp or Buildroot may require some adjustments.
