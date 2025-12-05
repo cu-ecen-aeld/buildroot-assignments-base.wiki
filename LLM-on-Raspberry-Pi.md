@@ -227,30 +227,10 @@ Working examples from the reference implementation:
 ---
 
 ## Future Work & Improvements
-
-### Performance Optimizations
-1. **ARM NEON optimizations** - Enable SIMD instructions for faster inference
-2. **Model caching** - Keep model in memory for repeated queries
-3. **Quantization experiments** - Test Q3_K for better speed/quality balance
-4. **Streaming inference** - Return tokens as generated instead of batch
-
-### Feature Enhancements
-1. **Multi-turn conversations** - Implement context window management
-2. **Prompt templates** - Pre-defined templates for common queries
-3. **Model hot-swapping** - Switch models without reboot
-4. **GPU acceleration** - Future Pi models with better GPU support
-
-### System Integration
-1. **Systemd service** - Auto-start llama-server on boot
-2. **API endpoint** - RESTful API for application integration
-3. **Resource monitoring** - Track memory/CPU usage during inference
-4. **A/B testing** - Compare different models in production
-
-### Model Exploration
-1. **Phi-2 (2.7B)** - Test on 8GB Pi for better quality
-2. **CodeLlama** - Specialized for code generation tasks
-3. **Custom fine-tuning** - Domain-specific model training
-4. **GGML quantization tools** - Create custom quantizations
+1. **Prompt templates** - Pre-defined templates for common queries
+2. **GPU Support** - Future Pi models with better GPU support
+3. Test on 8GB Pi for better quality & speed
+4. **Fine-tuning Model** for specific application
 
 ---
 
