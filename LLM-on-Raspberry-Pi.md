@@ -217,7 +217,7 @@ Working examples from the reference implementation:
 
 ---
 
-## Debuggig common issues
+## Debugging common issues
 
 | Issue | Cause | Solution |
 |-------|-------|----------|
