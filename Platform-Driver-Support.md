@@ -48,7 +48,11 @@ For regular character drivers, the device driver is introduced in the system by 
 
 However, in the case of platform device drivers, the device registration is handled by `module_platform_driver()` function. The platform device gets registered as a misc device by default. Thus, simply running `insmod` or `modprobe` will complete the registration of the device.
 
-## Applying the Hardware Patch
+## Examples
+
+The sections below give some examples of using the platform driver
+
+### Applying a UART Hardware Patch on Beaglebone Black
 
 This is an example of applying the UART patch for platform device drivers to modify the `dtsi `file.
 
@@ -66,6 +70,10 @@ Here is a generic explanation of the code in the UART patch
 
 Along with this addition, we have also modified the numbers in the file to adjust the changes we have made. This was possible since there were only minor changes in the file. However, to generate an entire patch file from scratch please use the git diff utility.  
 
-# References
+#### References
 * Linux Device Drivers Development by John Madieu
 * Reference [blog](https://alexrhodes.io/blog/post/22/)
+
+### GPIO Platform Drivers on Raspberry Pi
+
+See the page at https://github.com/cu-ecen-aeld/final-project-prudhvibelide/wiki/Platform-Driver-Support-(Extended)
