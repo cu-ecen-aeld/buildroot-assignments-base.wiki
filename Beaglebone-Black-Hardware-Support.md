@@ -15,7 +15,7 @@ to merge in the changes.  If not in sync, you can copy the changes in manually b
 You can also build based on the completed buildroot implementation branch at [this link](https://github.com/cu-ecen-5013/buildroot-assignments-base/tree/hw-beaglebone-black-br-2019.05)
 
 ## Test Image
-To test your hardware, you can use the known working image at [this link](https://drive.google.com/file/d/10oP35JZO3mQI9Wn-MA8HfoJvBbpZ9ild/view?usp=sharing).  This should work with the instructions below.
+To test your hardware, you can use the known working image at [this link](https://o365coloradoedu-my.sharepoint.com/:u:/g/personal/anfe4291_colorado_edu/IQDc77cPqDGDS57Hka-DPNgiASBbY-eisxMGf9s9e5IEG24?e=MQegfR).  This should work with the instructions below.
 
 # Hardware Overview
 See the [System Reference Manual](https://github.com/beagleboard/beaglebone-black/wiki/System-Reference-Manual) for a detailed overview of the hardware platform.
