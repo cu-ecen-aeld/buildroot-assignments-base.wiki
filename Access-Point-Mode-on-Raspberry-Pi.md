@@ -139,3 +139,5 @@ Used for:
 If you would like to see a demo implementation of hostapd from an application use case perspective, please feel free to visit my final project where I have used all of the above mentioned packages and integrated it into one single gateway. My project also features DHCP linked with the wlan0 interface so you can have a user device successfully obtain an IP address and connect to the network as well.
 
 Embedded Linux based Wi-Fi Captive Gateway - Final Project : https://github.com/cu-ecen-aeld/final-project-pranavshastry16
+
+Quick link to view the demo video of my project which explains the gateway : https://drive.google.com/file/d/1KbEnH9M319t7DJrfrMjbSj4TdqALYMBG/view?usp=sharing
