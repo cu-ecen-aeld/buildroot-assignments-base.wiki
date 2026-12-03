@@ -26,7 +26,7 @@ In Buildroot I selected `BR2_PACKAGE_MOSQUITTO=y` and turned the broker off (`# 
 1. I opened the AWS IoT console, **Test → MQTT test client**.
 2. Under **Subscribe to a topic** I entered `demo/#` and clicked **Subscribe**.
 
-![The MQTT test client, Subscribe to a topic form](https://raw.githubusercontent.com/wiki/cu-ecen-aeld/final-project-sawa9885/images/aws-iot-mqtt-test-client-subscribe.png)
+![The MQTT test client, Subscribe to a topic form](https://github.com/user-attachments/assets/c7d3c1af-181b-4c1b-9aa9-ce0632e5cc96)
 
 ## 3. Publish one message
 
@@ -45,13 +45,13 @@ echo "exit status $?"
 
 On 2026-12-02 I ran exactly this command from a Linux PC (WSL), with the three files made on the [Manual provisioning](AWS‐IoT‐Manual‐Provisioning) page. It printed `exit status 0`, and the message showed up in the test client:
 
-![The hello message from pi-demo-1 in the MQTT test client](https://raw.githubusercontent.com/wiki/cu-ecen-aeld/final-project-sawa9885/images/aws-iot-mqtt-hello-received.png)
+![The hello message from pi-demo-1 in the MQTT test client](https://github.com/user-attachments/assets/b1d90020-1c62-45bb-9b16-fc63a7197245)
 
 The same command with `-t demo/other` printed `Error: The connection was lost.` and exit status 7, because the policy allows only the one topic.
 
 In my project, a daemon called gwmon runs `mosquitto_pub` every 5 minutes with a health report on standard input ([details](https://github.com/cu-ecen-aeld/final-project-sawa9885/blob/main/docs/issue13-health.md)). I subscribed to `aesd/gateway/+/health` in the test client and one of those reports arrived:
 
-![The health report from my project arriving in the AWS IoT MQTT test client](https://raw.githubusercontent.com/cu-ecen-aeld/final-project-sawa9885/main/docs/issue13-mqtt-test-client.png)
+![The health report from my project arriving in the AWS IoT MQTT test client](https://github.com/user-attachments/assets/47625c86-469f-41bc-92ce-008e6d6aa3c4)
 
 *The health report from my project arriving in the MQTT test client.*
 
