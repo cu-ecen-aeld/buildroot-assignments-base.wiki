@@ -1,0 +1,1 @@
+TODO: update from https://github.com/cu-ecen-aeld/final-project-sawa9885/wiki/Booting-Buildroot-on-a-Raspberry-Pi-5
