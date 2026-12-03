@@ -95,11 +95,11 @@ The first login used my key. The second had no key and was refused.
 
 The console can open the tunnel too: **Remote operations → Secure tunnels → Create tunnel**, quick setup, service SSH.
 
-![The Create tunnel page with Quick setup (SSH) selected](https://raw.githubusercontent.com/wiki/cu-ecen-aeld/final-project-sawa9885/images/aws-iot-create-tunnel.png)
+![The Create tunnel page with Quick setup (SSH) selected](https://github.com/user-attachments/assets/282eaf69-2bf2-4add-864c-239ca1ebf44f)
 
 While the session was open, the tunnel's page showed both ends connected:
 
-![The tunnel's page: source and destination connected, status Open](https://raw.githubusercontent.com/wiki/cu-ecen-aeld/final-project-sawa9885/images/aws-iot-tunnel-connected.png)
+![The tunnel's page: source and destination connected, status Open](https://github.com/user-attachments/assets/a7c4a441-4230-418d-ac21-e7d628367281)
 
 ## What I'd tell another student
 
