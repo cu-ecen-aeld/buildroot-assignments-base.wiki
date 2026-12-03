@@ -80,7 +80,7 @@ It was connected **14.5 s after the DHCP lease**, 28 s after the kernel started.
 
 My function registers a LoRaWAN gateway, so it shows up in the console under **Manage → LPWAN devices → Gateways**:
 
-![The LoRaWAN Gateways page in the AWS IoT console](https://raw.githubusercontent.com/wiki/cu-ecen-aeld/final-project-sawa9885/images/aws-iot-lorawan-gateways.png)
+![The LoRaWAN Gateways page in the AWS IoT console](https://github.com/user-attachments/assets/cbeaee3e-be1d-4afa-a002-2b34e89f335b)
 
 **4. I rebooted.** It logged `no provisioning request`. The function received 0 requests.
 
