@@ -1,3 +1,4 @@
+
 # AWS IoT Core on an embedded Linux device
 
 For my final project, [Raspberry Pi 5 LoRaWAN gateway](https://github.com/cu-ecen-aeld/final-project-sawa9885/wiki/Project-Overview), I connected a Pi 5 running Buildroot to AWS IoT Core. These pages show what I did, step by step. Where a step was not tried in exactly the form shown, the page says so.
@@ -15,11 +16,11 @@ flowchart LR
     broker --> app
 ```
 
-![The AWS IoT console home page with its left menu](https://raw.githubusercontent.com/wiki/cu-ecen-aeld/final-project-sawa9885/images/aws-iot-console-home.png)
+![The AWS IoT console home page with its left menu](https://github.com/user-attachments/assets/edfaadda-c721-4416-8583-98d01636b65e)
 
 The things list (**Manage → All devices → Things**) with the two things my project uses:
 
-![The Things list in the AWS IoT console](https://raw.githubusercontent.com/wiki/cu-ecen-aeld/final-project-sawa9885/images/aws-iot-things-list.png)
+![The Things list in the AWS IoT console](https://github.com/user-attachments/assets/79b2df1d-7b36-4615-9a40-12196a47b982)
 
 | Word | Meaning |
 |---|---|
